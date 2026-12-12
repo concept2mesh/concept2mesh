@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Note on Benchmark Dataset Assets:
-Source code, benchmark harnesses, tests, and procedural assets are licensed
-under the MIT License above. The benchmark input images and prompts listed in
-`paper/data/dataset_manifest.json` and documented in
-`benchmarks/dataset/PROVENANCE.md` are distributed under CC BY 4.0 (subject to
-the upstream generator terms noted therein).
