@@ -1,0 +1,65 @@
+# Python / packaging / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.blend1
+
+# Local CLI / agent tooling (never publish)
+.claude/
+.gemini/
+
+# Heavy transient benchmark scratch & ad-hoc CLI outputs
+benchmarks/_work/
+out/*
+!out/godot_demo/
+out/godot_demo/.godot/
+out/godot_demo/*.import
+out/godot_demo/*.png
+out/godot_demo/*.uid
+
+# LaTeX build intermediates & backup files
+paper/latex/*.aux
+paper/latex/*.bbl
+paper/latex/*.blg
+paper/latex/*.brf
+paper/latex/*.fdb_latexmk
+paper/latex/*.fls
+paper/latex/*.log
+paper/latex/*.out
+paper/latex/*.synctex.gz
+paper/latex/*.bak_*
+paper/latex/main.pdf
+
+# Internal diagram build workspaces & print previews (compiled PDFs remain tracked)
+paper/figures/diagrams/*/
+paper/figures/plots/*_print.png
+paper/figures/plots/*.png
+
+# Internal drafting / audit scratch docs (keep published paper/, data/, figures/ clean)
+paper/COORDINATION.md
+paper/HANDOFF.md
+paper/brief.md
+paper/inventory.md
+paper/audit_jcgt_exemplars.md
+paper/jcgt_conformance.md
+paper/facts.md
+paper/lint.json
+paper/lint.md
+paper/review_notes.md
+RESEARCH_LOG.md
+paper/data/archive/
+paper/data/derived_metrics.json
+paper/scripts/*
+!paper/scripts/build_paper_assets.py

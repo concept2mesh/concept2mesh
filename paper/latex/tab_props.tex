@@ -1,0 +1,19 @@
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Prop & Tris & Collider & Cut-out & Heightfield & Build & GLB (KB) \\
+    \midrule
+    Tree & 2,500 & 128 & 88 & 3.4 & 9.9 & 4,271 \\
+    Crystal & 2,500 & 128 & -- & 0.5 & 6.4 & 80 \\
+    Lantern & 2,500 & 128 & 50 & 0.6 & 6.4 & 323 \\
+    Shield & 2,500 & 128 & 56 & 1.1 & 7.4 & 746 \\
+    Potion & 2,500 & 128 & 44 & 0.6 & 6.4 & 323 \\
+    Chest & 2,498 & 128 & 33 & 0.6 & 7.1 & 419 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Relief props at a 2,500-triangle budget. Times are in seconds. \emph{Cut-out} is background removal, a single run that includes one-time model loading; the crystal is a procedural image with its own alpha channel and skips it. \emph{Heightfield} and \emph{Build} (Blender) are medians of five warm repeats. \emph{Collider} is the triangle count of the convex collider.}
+  \label{tab:props}
+\end{table}

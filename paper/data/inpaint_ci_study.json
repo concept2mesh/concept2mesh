@@ -1,0 +1,3714 @@
+{
+  "study": "ground_truth_inpainting_ci",
+  "n_scenes": 10,
+  "n_placements_per_scene": 30,
+  "total_trials_per_dilation": 300,
+  "base_seed": 20240,
+  "inpaint_radius_px": 7.0,
+  "dilations_px": [
+    7,
+    4
+  ],
+  "t_crit_scene_n30": 2.0452,
+  "z_crit_pooled_n300": 1.96,
+  "by_dilation": {
+    "7px": {
+      "dilation_px": 7,
+      "kernel_size": [
+        15,
+        15
+      ],
+      "matches_pipeline_inpaint_py": true,
+      "occluded_pct_mean": 1.284,
+      "pooled_300_trials": {
+        "methods": {
+          "no_inpaint": {
+            "delta_e76": {
+              "n": 300,
+              "mean": 40.6964,
+              "sd": 17.0609,
+              "ci95_low": 38.7657,
+              "ci95_high": 42.627,
+              "ci95_halfwidth": 1.9306,
+              "median": 39.6124,
+              "iqr": 25.7793
+            },
+            "psnr_db": {
+              "n": 300,
+              "mean": 10.155,
+              "sd": 4.2526,
+              "ci95_low": 9.6738,
+              "ci95_high": 10.6363,
+              "ci95_halfwidth": 0.4812,
+              "median": 9.6916,
+              "iqr": 5.235
+            },
+            "ssim": {
+              "n": 300,
+              "mean": 0.2622,
+              "sd": 0.1377,
+              "ci95_low": 0.2466,
+              "ci95_high": 0.2778,
+              "ci95_halfwidth": 0.0156,
+              "median": 0.2421,
+              "iqr": 0.1928
+            },
+            "runtime_s": {
+              "n": 300,
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "ci95_halfwidth": 0.0,
+              "median": 0.0,
+              "iqr": 0.0
+            }
+          },
+          "navier_stokes": {
+            "delta_e76": {
+              "n": 300,
+              "mean": 11.0458,
+              "sd": 4.5038,
+              "ci95_low": 10.5361,
+              "ci95_high": 11.5554,
+              "ci95_halfwidth": 0.5097,
+              "median": 10.7321,
+              "iqr": 6.4231
+            },
+            "psnr_db": {
+              "n": 300,
+              "mean": 19.6262,
+              "sd": 3.9964,
+              "ci95_low": 19.174,
+              "ci95_high": 20.0785,
+              "ci95_halfwidth": 0.4522,
+              "median": 18.8049,
+              "iqr": 4.9105
+            },
+            "ssim": {
+              "n": 300,
+              "mean": 0.5152,
+              "sd": 0.1896,
+              "ci95_low": 0.4937,
+              "ci95_high": 0.5366,
+              "ci95_halfwidth": 0.0215,
+              "median": 0.4927,
+              "iqr": 0.2572
+            },
+            "runtime_s": {
+              "n": 300,
+              "mean": 0.0871,
+              "sd": 0.0195,
+              "ci95_low": 0.0849,
+              "ci95_high": 0.0893,
+              "ci95_halfwidth": 0.0022,
+              "median": 0.0853,
+              "iqr": 0.027
+            }
+          },
+          "telea": {
+            "delta_e76": {
+              "n": 300,
+              "mean": 10.9512,
+              "sd": 4.4514,
+              "ci95_low": 10.4475,
+              "ci95_high": 11.4549,
+              "ci95_halfwidth": 0.5037,
+              "median": 10.593,
+              "iqr": 6.3359
+            },
+            "psnr_db": {
+              "n": 300,
+              "mean": 19.7319,
+              "sd": 3.9735,
+              "ci95_low": 19.2823,
+              "ci95_high": 20.1815,
+              "ci95_halfwidth": 0.4496,
+              "median": 19.0141,
+              "iqr": 4.7117
+            },
+            "ssim": {
+              "n": 300,
+              "mean": 0.5218,
+              "sd": 0.1915,
+              "ci95_low": 0.5001,
+              "ci95_high": 0.5435,
+              "ci95_halfwidth": 0.0217,
+              "median": 0.5013,
+              "iqr": 0.2615
+            },
+            "runtime_s": {
+              "n": 300,
+              "mean": 0.0825,
+              "sd": 0.0188,
+              "ci95_low": 0.0804,
+              "ci95_high": 0.0846,
+              "ci95_halfwidth": 0.0021,
+              "median": 0.0813,
+              "iqr": 0.0263
+            }
+          }
+        },
+        "paired_telea_minus_ns": {
+          "delta_e76": {
+            "n": 300,
+            "mean": -0.0946,
+            "sd": 0.6236,
+            "ci95_low": -0.1651,
+            "ci95_high": -0.024,
+            "ci95_halfwidth": 0.0706,
+            "median": -0.0832,
+            "iqr": 0.6283
+          },
+          "psnr_db": {
+            "n": 300,
+            "mean": 0.1057,
+            "sd": 0.5967,
+            "ci95_low": 0.0381,
+            "ci95_high": 0.1732,
+            "ci95_halfwidth": 0.0675,
+            "median": 0.0849,
+            "iqr": 0.6133
+          },
+          "ssim": {
+            "n": 300,
+            "mean": 0.0066,
+            "sd": 0.0169,
+            "ci95_low": 0.0047,
+            "ci95_high": 0.0086,
+            "ci95_halfwidth": 0.0019,
+            "median": 0.0076,
+            "iqr": 0.018
+          },
+          "telea_wins_delta_e76_pct": 56.3
+        }
+      },
+      "scene_clustered_n10": {
+        "t_crit_df9": 2.2622,
+        "paired_telea_minus_ns": {
+          "delta_e76": {
+            "n": 10,
+            "mean": -0.0946,
+            "sd": 0.1561,
+            "ci95_low": -0.2063,
+            "ci95_high": 0.0171,
+            "ci95_halfwidth": 0.1117,
+            "median": -0.0624,
+            "iqr": 0.1884
+          },
+          "psnr_db": {
+            "n": 10,
+            "mean": 0.1056,
+            "sd": 0.1162,
+            "ci95_low": 0.0225,
+            "ci95_high": 0.1888,
+            "ci95_halfwidth": 0.0831,
+            "median": 0.0616,
+            "iqr": 0.152
+          },
+          "ssim": {
+            "n": 10,
+            "mean": 0.0067,
+            "sd": 0.0054,
+            "ci95_low": 0.0028,
+            "ci95_high": 0.0105,
+            "ci95_halfwidth": 0.0039,
+            "median": 0.0075,
+            "iqr": 0.0077
+          }
+        }
+      },
+      "per_scene": {
+        "meadow": {
+          "occluded_pct_mean": 1.326,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 47.8343,
+                "sd": 13.8578,
+                "ci95_low": 42.6598,
+                "ci95_high": 53.0088,
+                "ci95_halfwidth": 5.1745,
+                "median": 47.0595,
+                "iqr": 19.0438
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 8.2027,
+                "sd": 2.6559,
+                "ci95_low": 7.211,
+                "ci95_high": 9.1944,
+                "ci95_halfwidth": 0.9917,
+                "median": 8.2345,
+                "iqr": 3.5293
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2463,
+                "sd": 0.1042,
+                "ci95_low": 0.2073,
+                "ci95_high": 0.2852,
+                "ci95_halfwidth": 0.0389,
+                "median": 0.2291,
+                "iqr": 0.1305
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 7.8475,
+                "sd": 4.5828,
+                "ci95_low": 6.1363,
+                "ci95_high": 9.5588,
+                "ci95_halfwidth": 1.7112,
+                "median": 6.6079,
+                "iqr": 4.3127
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 22.2936,
+                "sd": 4.7983,
+                "ci95_low": 20.5019,
+                "ci95_high": 24.0853,
+                "ci95_halfwidth": 1.7917,
+                "median": 22.8816,
+                "iqr": 5.9801
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.7073,
+                "sd": 0.1875,
+                "ci95_low": 0.6372,
+                "ci95_high": 0.7773,
+                "ci95_halfwidth": 0.07,
+                "median": 0.7432,
+                "iqr": 0.3011
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.088,
+                "sd": 0.0189,
+                "ci95_low": 0.081,
+                "ci95_high": 0.0951,
+                "ci95_halfwidth": 0.007,
+                "median": 0.0856,
+                "iqr": 0.0277
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 7.6786,
+                "sd": 4.2134,
+                "ci95_low": 6.1053,
+                "ci95_high": 9.2519,
+                "ci95_halfwidth": 1.5733,
+                "median": 6.388,
+                "iqr": 3.9138
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 22.3354,
+                "sd": 4.0956,
+                "ci95_low": 20.8061,
+                "ci95_high": 23.8648,
+                "ci95_halfwidth": 1.5293,
+                "median": 22.7697,
+                "iqr": 5.3269
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.7187,
+                "sd": 0.1844,
+                "ci95_low": 0.6498,
+                "ci95_high": 0.7876,
+                "ci95_halfwidth": 0.0689,
+                "median": 0.7751,
+                "iqr": 0.2888
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0856,
+                "sd": 0.0184,
+                "ci95_low": 0.0788,
+                "ci95_high": 0.0925,
+                "ci95_halfwidth": 0.0069,
+                "median": 0.0871,
+                "iqr": 0.0279
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.1689,
+              "sd": 0.9106,
+              "ci95_low": -0.509,
+              "ci95_high": 0.1711,
+              "ci95_halfwidth": 0.34,
+              "median": -0.0361,
+              "iqr": 0.4615
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0419,
+              "sd": 1.119,
+              "ci95_low": -0.376,
+              "ci95_high": 0.4597,
+              "ci95_halfwidth": 0.4178,
+              "median": 0.0598,
+              "iqr": 0.7488
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0114,
+              "sd": 0.0169,
+              "ci95_low": 0.0051,
+              "ci95_high": 0.0177,
+              "ci95_halfwidth": 0.0063,
+              "median": 0.0107,
+              "iqr": 0.0148
+            },
+            "telea_wins_delta_e76_pct": 56.7
+          }
+        },
+        "storm": {
+          "occluded_pct_mean": 1.308,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 27.4539,
+                "sd": 18.8243,
+                "ci95_low": 20.4249,
+                "ci95_high": 34.4829,
+                "ci95_halfwidth": 7.029,
+                "median": 18.7184,
+                "iqr": 22.5738
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 12.4509,
+                "sd": 5.1618,
+                "ci95_low": 10.5234,
+                "ci95_high": 14.3783,
+                "ci95_halfwidth": 1.9274,
+                "median": 13.79,
+                "iqr": 8.5057
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.302,
+                "sd": 0.1634,
+                "ci95_low": 0.241,
+                "ci95_high": 0.363,
+                "ci95_halfwidth": 0.061,
+                "median": 0.2831,
+                "iqr": 0.28
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 9.8113,
+                "sd": 4.9775,
+                "ci95_low": 7.9527,
+                "ci95_high": 11.6699,
+                "ci95_halfwidth": 1.8586,
+                "median": 9.2259,
+                "iqr": 4.3282
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.8041,
+                "sd": 5.567,
+                "ci95_low": 16.7254,
+                "ci95_high": 20.8829,
+                "ci95_halfwidth": 2.0787,
+                "median": 17.3557,
+                "iqr": 4.2697
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5418,
+                "sd": 0.1898,
+                "ci95_low": 0.4709,
+                "ci95_high": 0.6127,
+                "ci95_halfwidth": 0.0709,
+                "median": 0.5064,
+                "iqr": 0.2745
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0829,
+                "sd": 0.0153,
+                "ci95_low": 0.0771,
+                "ci95_high": 0.0886,
+                "ci95_halfwidth": 0.0057,
+                "median": 0.0837,
+                "iqr": 0.0203
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 9.758,
+                "sd": 5.0839,
+                "ci95_low": 7.8596,
+                "ci95_high": 11.6563,
+                "ci95_halfwidth": 1.8983,
+                "median": 9.0209,
+                "iqr": 4.4209
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 19.0437,
+                "sd": 5.8249,
+                "ci95_low": 16.8687,
+                "ci95_high": 21.2187,
+                "ci95_halfwidth": 2.175,
+                "median": 17.1605,
+                "iqr": 3.8066
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5404,
+                "sd": 0.1948,
+                "ci95_low": 0.4677,
+                "ci95_high": 0.6132,
+                "ci95_halfwidth": 0.0728,
+                "median": 0.5036,
+                "iqr": 0.2605
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0812,
+                "sd": 0.0145,
+                "ci95_low": 0.0758,
+                "ci95_high": 0.0866,
+                "ci95_halfwidth": 0.0054,
+                "median": 0.0822,
+                "iqr": 0.0213
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.0533,
+              "sd": 0.7872,
+              "ci95_low": -0.3473,
+              "ci95_high": 0.2406,
+              "ci95_halfwidth": 0.2939,
+              "median": -0.1195,
+              "iqr": 1.0671
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.2396,
+              "sd": 0.6778,
+              "ci95_low": -0.0135,
+              "ci95_high": 0.4927,
+              "ci95_halfwidth": 0.2531,
+              "median": 0.2851,
+              "iqr": 0.4609
+            },
+            "ssim": {
+              "n": 30,
+              "mean": -0.0014,
+              "sd": 0.032,
+              "ci95_low": -0.0133,
+              "ci95_high": 0.0106,
+              "ci95_halfwidth": 0.012,
+              "median": 0.0084,
+              "iqr": 0.0432
+            },
+            "telea_wins_delta_e76_pct": 60.0
+          }
+        },
+        "cave_arch": {
+          "occluded_pct_mean": 1.263,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 37.4831,
+                "sd": 8.7066,
+                "ci95_low": 34.232,
+                "ci95_high": 40.7341,
+                "ci95_halfwidth": 3.2511,
+                "median": 37.1329,
+                "iqr": 11.8038
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 10.1894,
+                "sd": 2.1645,
+                "ci95_low": 9.3812,
+                "ci95_high": 10.9976,
+                "ci95_halfwidth": 0.8082,
+                "median": 10.1011,
+                "iqr": 2.8349
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2963,
+                "sd": 0.1073,
+                "ci95_low": 0.2563,
+                "ci95_high": 0.3364,
+                "ci95_halfwidth": 0.0401,
+                "median": 0.2781,
+                "iqr": 0.1404
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.5921,
+                "sd": 3.1282,
+                "ci95_low": 10.424,
+                "ci95_high": 12.7601,
+                "ci95_halfwidth": 1.1681,
+                "median": 11.2663,
+                "iqr": 4.0736
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.6306,
+                "sd": 2.1702,
+                "ci95_low": 17.8203,
+                "ci95_high": 19.441,
+                "ci95_halfwidth": 0.8103,
+                "median": 18.7601,
+                "iqr": 2.9622
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5141,
+                "sd": 0.1263,
+                "ci95_low": 0.467,
+                "ci95_high": 0.5613,
+                "ci95_halfwidth": 0.0472,
+                "median": 0.5018,
+                "iqr": 0.1948
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0853,
+                "sd": 0.0197,
+                "ci95_low": 0.078,
+                "ci95_high": 0.0927,
+                "ci95_halfwidth": 0.0074,
+                "median": 0.0826,
+                "iqr": 0.0263
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.6263,
+                "sd": 3.1544,
+                "ci95_low": 10.4484,
+                "ci95_high": 12.8041,
+                "ci95_halfwidth": 1.1779,
+                "median": 11.0086,
+                "iqr": 4.2078
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.692,
+                "sd": 2.1536,
+                "ci95_low": 17.8879,
+                "ci95_high": 19.4962,
+                "ci95_halfwidth": 0.8041,
+                "median": 19.159,
+                "iqr": 3.3788
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5244,
+                "sd": 0.1263,
+                "ci95_low": 0.4772,
+                "ci95_high": 0.5715,
+                "ci95_halfwidth": 0.0471,
+                "median": 0.5151,
+                "iqr": 0.189
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0816,
+                "sd": 0.0203,
+                "ci95_low": 0.0741,
+                "ci95_high": 0.0892,
+                "ci95_halfwidth": 0.0076,
+                "median": 0.0788,
+                "iqr": 0.0241
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0342,
+              "sd": 0.5412,
+              "ci95_low": -0.1679,
+              "ci95_high": 0.2363,
+              "ci95_halfwidth": 0.2021,
+              "median": 0.0172,
+              "iqr": 0.5124
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0614,
+              "sd": 0.3643,
+              "ci95_low": -0.0746,
+              "ci95_high": 0.1975,
+              "ci95_halfwidth": 0.136,
+              "median": 0.046,
+              "iqr": 0.606
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0103,
+              "sd": 0.0151,
+              "ci95_low": 0.0046,
+              "ci95_high": 0.0159,
+              "ci95_halfwidth": 0.0057,
+              "median": 0.0099,
+              "iqr": 0.0216
+            },
+            "telea_wins_delta_e76_pct": 50.0
+          }
+        },
+        "cyber_alley": {
+          "occluded_pct_mean": 1.258,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 29.9438,
+                "sd": 11.4483,
+                "ci95_low": 25.669,
+                "ci95_high": 34.2186,
+                "ci95_halfwidth": 4.2748,
+                "median": 28.9301,
+                "iqr": 14.493
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 12.6369,
+                "sd": 3.9583,
+                "ci95_low": 11.1589,
+                "ci95_high": 14.1149,
+                "ci95_halfwidth": 1.478,
+                "median": 12.2506,
+                "iqr": 5.769
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2813,
+                "sd": 0.093,
+                "ci95_low": 0.2466,
+                "ci95_high": 0.316,
+                "ci95_halfwidth": 0.0347,
+                "median": 0.2732,
+                "iqr": 0.1047
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 12.1249,
+                "sd": 4.3774,
+                "ci95_low": 10.4904,
+                "ci95_high": 13.7594,
+                "ci95_halfwidth": 1.6345,
+                "median": 11.4722,
+                "iqr": 4.836
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.2816,
+                "sd": 2.865,
+                "ci95_low": 17.2118,
+                "ci95_high": 19.3514,
+                "ci95_halfwidth": 1.0698,
+                "median": 18.6273,
+                "iqr": 3.9857
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3855,
+                "sd": 0.0912,
+                "ci95_low": 0.3515,
+                "ci95_high": 0.4196,
+                "ci95_halfwidth": 0.0341,
+                "median": 0.3801,
+                "iqr": 0.0965
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0825,
+                "sd": 0.016,
+                "ci95_low": 0.0765,
+                "ci95_high": 0.0885,
+                "ci95_halfwidth": 0.006,
+                "median": 0.0842,
+                "iqr": 0.0203
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 12.1557,
+                "sd": 4.2607,
+                "ci95_low": 10.5648,
+                "ci95_high": 13.7467,
+                "ci95_halfwidth": 1.5909,
+                "median": 11.5508,
+                "iqr": 5.0856
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.2441,
+                "sd": 2.8292,
+                "ci95_low": 17.1876,
+                "ci95_high": 19.3005,
+                "ci95_halfwidth": 1.0564,
+                "median": 18.8634,
+                "iqr": 3.3984
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3885,
+                "sd": 0.0911,
+                "ci95_low": 0.3545,
+                "ci95_high": 0.4225,
+                "ci95_halfwidth": 0.034,
+                "median": 0.3871,
+                "iqr": 0.0866
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0758,
+                "sd": 0.0141,
+                "ci95_low": 0.0705,
+                "ci95_high": 0.0811,
+                "ci95_halfwidth": 0.0053,
+                "median": 0.0769,
+                "iqr": 0.0199
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0309,
+              "sd": 0.4004,
+              "ci95_low": -0.1186,
+              "ci95_high": 0.1804,
+              "ci95_halfwidth": 0.1495,
+              "median": 0.0271,
+              "iqr": 0.3486
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": -0.0376,
+              "sd": 0.3646,
+              "ci95_low": -0.1737,
+              "ci95_high": 0.0986,
+              "ci95_halfwidth": 0.1361,
+              "median": -0.0032,
+              "iqr": 0.3798
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.003,
+              "sd": 0.0094,
+              "ci95_low": -0.0005,
+              "ci95_high": 0.0065,
+              "ci95_halfwidth": 0.0035,
+              "median": 0.0055,
+              "iqr": 0.0128
+            },
+            "telea_wins_delta_e76_pct": 43.3
+          }
+        },
+        "desert_ruins": {
+          "occluded_pct_mean": 1.242,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 59.972,
+                "sd": 13.6485,
+                "ci95_low": 54.8756,
+                "ci95_high": 65.0684,
+                "ci95_halfwidth": 5.0964,
+                "median": 63.6144,
+                "iqr": 16.0293
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 6.4425,
+                "sd": 2.3269,
+                "ci95_low": 5.5736,
+                "ci95_high": 7.3114,
+                "ci95_halfwidth": 0.8689,
+                "median": 5.7072,
+                "iqr": 2.7334
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.1727,
+                "sd": 0.1096,
+                "ci95_low": 0.1318,
+                "ci95_high": 0.2137,
+                "ci95_halfwidth": 0.0409,
+                "median": 0.1498,
+                "iqr": 0.0842
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.1394,
+                "sd": 3.6534,
+                "ci95_low": 9.7752,
+                "ci95_high": 12.5036,
+                "ci95_halfwidth": 1.3642,
+                "median": 11.3845,
+                "iqr": 6.5572
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.6738,
+                "sd": 2.6928,
+                "ci95_low": 17.6683,
+                "ci95_high": 19.6793,
+                "ci95_halfwidth": 1.0055,
+                "median": 17.6004,
+                "iqr": 4.4058
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5031,
+                "sd": 0.1902,
+                "ci95_low": 0.4321,
+                "ci95_high": 0.5741,
+                "ci95_halfwidth": 0.071,
+                "median": 0.5034,
+                "iqr": 0.3288
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0834,
+                "sd": 0.018,
+                "ci95_low": 0.0767,
+                "ci95_high": 0.0901,
+                "ci95_halfwidth": 0.0067,
+                "median": 0.0842,
+                "iqr": 0.027
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.0678,
+                "sd": 3.3189,
+                "ci95_low": 9.8285,
+                "ci95_high": 12.3071,
+                "ci95_halfwidth": 1.2393,
+                "median": 11.6048,
+                "iqr": 6.1882
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.7355,
+                "sd": 2.61,
+                "ci95_low": 17.7609,
+                "ci95_high": 19.71,
+                "ci95_halfwidth": 0.9746,
+                "median": 17.6187,
+                "iqr": 3.7957
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5052,
+                "sd": 0.1874,
+                "ci95_low": 0.4352,
+                "ci95_high": 0.5752,
+                "ci95_halfwidth": 0.07,
+                "median": 0.5035,
+                "iqr": 0.3099
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.082,
+                "sd": 0.0214,
+                "ci95_low": 0.074,
+                "ci95_high": 0.09,
+                "ci95_halfwidth": 0.008,
+                "median": 0.0781,
+                "iqr": 0.0253
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.0716,
+              "sd": 0.6978,
+              "ci95_low": -0.3321,
+              "ci95_high": 0.189,
+              "ci95_halfwidth": 0.2606,
+              "median": -0.0553,
+              "iqr": 0.744
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0617,
+              "sd": 0.56,
+              "ci95_low": -0.1474,
+              "ci95_high": 0.2708,
+              "ci95_halfwidth": 0.2091,
+              "median": -0.0291,
+              "iqr": 0.6625
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0021,
+              "sd": 0.0139,
+              "ci95_low": -0.0031,
+              "ci95_high": 0.0073,
+              "ci95_halfwidth": 0.0052,
+              "median": 0.0028,
+              "iqr": 0.0196
+            },
+            "telea_wins_delta_e76_pct": 53.3
+          }
+        },
+        "snow_bridge": {
+          "occluded_pct_mean": 1.279,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 50.8814,
+                "sd": 14.9823,
+                "ci95_low": 45.287,
+                "ci95_high": 56.4758,
+                "ci95_halfwidth": 5.5944,
+                "median": 48.715,
+                "iqr": 25.2853
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 6.6827,
+                "sd": 2.7986,
+                "ci95_low": 5.6377,
+                "ci95_high": 7.7277,
+                "ci95_halfwidth": 1.045,
+                "median": 6.5977,
+                "iqr": 4.3959
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.1627,
+                "sd": 0.0813,
+                "ci95_low": 0.1324,
+                "ci95_high": 0.1931,
+                "ci95_halfwidth": 0.0304,
+                "median": 0.1286,
+                "iqr": 0.1247
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 12.7138,
+                "sd": 4.0503,
+                "ci95_low": 11.2014,
+                "ci95_high": 14.2262,
+                "ci95_halfwidth": 1.5124,
+                "median": 12.5487,
+                "iqr": 4.4907
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 17.2941,
+                "sd": 2.7051,
+                "ci95_low": 16.284,
+                "ci95_high": 18.3042,
+                "ci95_halfwidth": 1.0101,
+                "median": 16.8038,
+                "iqr": 3.204
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4596,
+                "sd": 0.1461,
+                "ci95_low": 0.4051,
+                "ci95_high": 0.5142,
+                "ci95_halfwidth": 0.0546,
+                "median": 0.49,
+                "iqr": 0.2039
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0901,
+                "sd": 0.0193,
+                "ci95_low": 0.0829,
+                "ci95_high": 0.0972,
+                "ci95_halfwidth": 0.0072,
+                "median": 0.0914,
+                "iqr": 0.0272
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 12.3605,
+                "sd": 4.1355,
+                "ci95_low": 10.8163,
+                "ci95_high": 13.9047,
+                "ci95_halfwidth": 1.5442,
+                "median": 12.4252,
+                "iqr": 5.2855
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 17.6271,
+                "sd": 2.9441,
+                "ci95_low": 16.5278,
+                "ci95_high": 18.7264,
+                "ci95_halfwidth": 1.0993,
+                "median": 17.1734,
+                "iqr": 3.4344
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4753,
+                "sd": 0.1506,
+                "ci95_low": 0.4191,
+                "ci95_high": 0.5316,
+                "ci95_halfwidth": 0.0562,
+                "median": 0.5065,
+                "iqr": 0.2203
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0847,
+                "sd": 0.0184,
+                "ci95_low": 0.0778,
+                "ci95_high": 0.0915,
+                "ci95_halfwidth": 0.0069,
+                "median": 0.0816,
+                "iqr": 0.0255
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.3533,
+              "sd": 0.6253,
+              "ci95_low": -0.5868,
+              "ci95_high": -0.1198,
+              "ci95_halfwidth": 0.2335,
+              "median": -0.2599,
+              "iqr": 0.6667
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.333,
+              "sd": 0.5823,
+              "ci95_low": 0.1156,
+              "ci95_high": 0.5504,
+              "ci95_halfwidth": 0.2174,
+              "median": 0.2102,
+              "iqr": 0.6031
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0157,
+              "sd": 0.0131,
+              "ci95_low": 0.0108,
+              "ci95_high": 0.0206,
+              "ci95_halfwidth": 0.0049,
+              "median": 0.0184,
+              "iqr": 0.0168
+            },
+            "telea_wins_delta_e76_pct": 76.7
+          }
+        },
+        "castle_hall": {
+          "occluded_pct_mean": 1.246,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 29.4278,
+                "sd": 17.4377,
+                "ci95_low": 22.9166,
+                "ci95_high": 35.9391,
+                "ci95_halfwidth": 6.5112,
+                "median": 24.5837,
+                "iqr": 30.7676
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 13.0517,
+                "sd": 5.8109,
+                "ci95_low": 10.8819,
+                "ci95_high": 15.2215,
+                "ci95_halfwidth": 2.1698,
+                "median": 13.5875,
+                "iqr": 9.3291
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2927,
+                "sd": 0.1848,
+                "ci95_low": 0.2237,
+                "ci95_high": 0.3617,
+                "ci95_halfwidth": 0.069,
+                "median": 0.2487,
+                "iqr": 0.3307
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 9.6852,
+                "sd": 2.7098,
+                "ci95_low": 8.6733,
+                "ci95_high": 10.697,
+                "ci95_halfwidth": 1.0119,
+                "median": 9.6928,
+                "iqr": 4.5713
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 20.425,
+                "sd": 3.0087,
+                "ci95_low": 19.3015,
+                "ci95_high": 21.5484,
+                "ci95_halfwidth": 1.1234,
+                "median": 19.6654,
+                "iqr": 4.891
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4072,
+                "sd": 0.129,
+                "ci95_low": 0.359,
+                "ci95_high": 0.4553,
+                "ci95_halfwidth": 0.0482,
+                "median": 0.4102,
+                "iqr": 0.2274
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0904,
+                "sd": 0.0218,
+                "ci95_low": 0.0823,
+                "ci95_high": 0.0986,
+                "ci95_halfwidth": 0.0082,
+                "median": 0.0871,
+                "iqr": 0.0162
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 9.7537,
+                "sd": 2.796,
+                "ci95_low": 8.7097,
+                "ci95_high": 10.7978,
+                "ci95_halfwidth": 1.044,
+                "median": 9.5471,
+                "iqr": 4.0582
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 20.4451,
+                "sd": 3.045,
+                "ci95_low": 19.3081,
+                "ci95_high": 21.5821,
+                "ci95_halfwidth": 1.137,
+                "median": 19.9463,
+                "iqr": 4.844
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4081,
+                "sd": 0.1328,
+                "ci95_low": 0.3585,
+                "ci95_high": 0.4577,
+                "ci95_halfwidth": 0.0496,
+                "median": 0.4255,
+                "iqr": 0.2367
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0832,
+                "sd": 0.0169,
+                "ci95_low": 0.0769,
+                "ci95_high": 0.0895,
+                "ci95_halfwidth": 0.0063,
+                "median": 0.0828,
+                "iqr": 0.0259
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0686,
+              "sd": 0.471,
+              "ci95_low": -0.1073,
+              "ci95_high": 0.2444,
+              "ci95_halfwidth": 0.1759,
+              "median": 0.1551,
+              "iqr": 0.5249
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0201,
+              "sd": 0.4444,
+              "ci95_low": -0.1458,
+              "ci95_high": 0.186,
+              "ci95_halfwidth": 0.1659,
+              "median": 0.0897,
+              "iqr": 0.6314
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.001,
+              "sd": 0.0126,
+              "ci95_low": -0.0037,
+              "ci95_high": 0.0057,
+              "ci95_halfwidth": 0.0047,
+              "median": -0.0006,
+              "iqr": 0.0153
+            },
+            "telea_wins_delta_e76_pct": 43.3
+          }
+        },
+        "coral_reef": {
+          "occluded_pct_mean": 1.367,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 40.9587,
+                "sd": 12.5664,
+                "ci95_low": 36.2664,
+                "ci95_high": 45.6511,
+                "ci95_halfwidth": 4.6923,
+                "median": 38.9801,
+                "iqr": 17.4151
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 10.5812,
+                "sd": 3.0663,
+                "ci95_low": 9.4362,
+                "ci95_high": 11.7262,
+                "ci95_halfwidth": 1.145,
+                "median": 10.8589,
+                "iqr": 4.3356
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3527,
+                "sd": 0.0949,
+                "ci95_low": 0.3173,
+                "ci95_high": 0.3882,
+                "ci95_halfwidth": 0.0355,
+                "median": 0.3364,
+                "iqr": 0.1007
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 7.6136,
+                "sd": 3.9953,
+                "ci95_low": 6.1218,
+                "ci95_high": 9.1055,
+                "ci95_halfwidth": 1.4918,
+                "median": 6.8858,
+                "iqr": 5.2501
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 23.9354,
+                "sd": 4.4045,
+                "ci95_low": 22.2908,
+                "ci95_high": 25.58,
+                "ci95_halfwidth": 1.6446,
+                "median": 23.7558,
+                "iqr": 7.0471
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.6965,
+                "sd": 0.1717,
+                "ci95_low": 0.6324,
+                "ci95_high": 0.7606,
+                "ci95_halfwidth": 0.0641,
+                "median": 0.6857,
+                "iqr": 0.2581
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0925,
+                "sd": 0.0241,
+                "ci95_low": 0.0834,
+                "ci95_high": 0.1015,
+                "ci95_halfwidth": 0.009,
+                "median": 0.0883,
+                "iqr": 0.0429
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 7.6502,
+                "sd": 4.1562,
+                "ci95_low": 6.0982,
+                "ci95_high": 9.2021,
+                "ci95_halfwidth": 1.5519,
+                "median": 6.9963,
+                "iqr": 5.6644
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 23.9571,
+                "sd": 4.6145,
+                "ci95_low": 22.2341,
+                "ci95_high": 25.6802,
+                "ci95_halfwidth": 1.7231,
+                "median": 23.6845,
+                "iqr": 6.7112
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.7027,
+                "sd": 0.1773,
+                "ci95_low": 0.6365,
+                "ci95_high": 0.7689,
+                "ci95_halfwidth": 0.0662,
+                "median": 0.705,
+                "iqr": 0.2672
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0868,
+                "sd": 0.0237,
+                "ci95_low": 0.078,
+                "ci95_high": 0.0957,
+                "ci95_halfwidth": 0.0089,
+                "median": 0.0843,
+                "iqr": 0.0332
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0365,
+              "sd": 0.4377,
+              "ci95_low": -0.1269,
+              "ci95_high": 0.2,
+              "ci95_halfwidth": 0.1635,
+              "median": 0.0371,
+              "iqr": 0.2901
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0217,
+              "sd": 0.5957,
+              "ci95_low": -0.2007,
+              "ci95_high": 0.2442,
+              "ci95_halfwidth": 0.2224,
+              "median": -0.0434,
+              "iqr": 0.623
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0062,
+              "sd": 0.015,
+              "ci95_low": 0.0006,
+              "ci95_high": 0.0118,
+              "ci95_halfwidth": 0.0056,
+              "median": 0.0084,
+              "iqr": 0.0094
+            },
+            "telea_wins_delta_e76_pct": 43.3
+          }
+        },
+        "autumn_forest": {
+          "occluded_pct_mean": 1.299,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 49.5395,
+                "sd": 10.5532,
+                "ci95_low": 45.5989,
+                "ci95_high": 53.4801,
+                "ci95_halfwidth": 3.9406,
+                "median": 50.2853,
+                "iqr": 12.0946
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 9.0903,
+                "sd": 2.7859,
+                "ci95_low": 8.05,
+                "ci95_high": 10.1305,
+                "ci95_halfwidth": 1.0402,
+                "median": 8.3926,
+                "iqr": 2.6509
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.1593,
+                "sd": 0.0859,
+                "ci95_low": 0.1272,
+                "ci95_high": 0.1914,
+                "ci95_halfwidth": 0.0321,
+                "median": 0.1482,
+                "iqr": 0.0652
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 16.4237,
+                "sd": 2.1918,
+                "ci95_low": 15.6053,
+                "ci95_high": 17.2421,
+                "ci95_halfwidth": 0.8184,
+                "median": 16.7619,
+                "iqr": 2.8984
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 17.472,
+                "sd": 1.343,
+                "ci95_low": 16.9705,
+                "ci95_high": 17.9734,
+                "ci95_halfwidth": 0.5015,
+                "median": 17.4282,
+                "iqr": 1.511
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3332,
+                "sd": 0.0856,
+                "ci95_low": 0.3013,
+                "ci95_high": 0.3652,
+                "ci95_halfwidth": 0.032,
+                "median": 0.3336,
+                "iqr": 0.1038
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0867,
+                "sd": 0.0209,
+                "ci95_low": 0.0789,
+                "ci95_high": 0.0945,
+                "ci95_halfwidth": 0.0078,
+                "median": 0.0831,
+                "iqr": 0.0307
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 16.068,
+                "sd": 2.3109,
+                "ci95_low": 15.2051,
+                "ci95_high": 16.9309,
+                "ci95_halfwidth": 0.8629,
+                "median": 16.4035,
+                "iqr": 2.598
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 17.6721,
+                "sd": 1.4039,
+                "ci95_low": 17.1479,
+                "ci95_high": 18.1963,
+                "ci95_halfwidth": 0.5242,
+                "median": 17.511,
+                "iqr": 1.5555
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3425,
+                "sd": 0.0897,
+                "ci95_low": 0.309,
+                "ci95_high": 0.376,
+                "ci95_halfwidth": 0.0335,
+                "median": 0.3378,
+                "iqr": 0.1082
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0821,
+                "sd": 0.0212,
+                "ci95_low": 0.0742,
+                "ci95_high": 0.0901,
+                "ci95_halfwidth": 0.0079,
+                "median": 0.076,
+                "iqr": 0.0188
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.3557,
+              "sd": 0.5928,
+              "ci95_low": -0.5771,
+              "ci95_high": -0.1343,
+              "ci95_halfwidth": 0.2214,
+              "median": -0.3651,
+              "iqr": 0.8229
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.2001,
+              "sd": 0.3296,
+              "ci95_low": 0.077,
+              "ci95_high": 0.3232,
+              "ci95_halfwidth": 0.1231,
+              "median": 0.2035,
+              "iqr": 0.3622
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0093,
+              "sd": 0.0128,
+              "ci95_low": 0.0045,
+              "ci95_high": 0.0141,
+              "ci95_halfwidth": 0.0048,
+              "median": 0.0084,
+              "iqr": 0.0157
+            },
+            "telea_wins_delta_e76_pct": 70.0
+          }
+        },
+        "volcano_citadel": {
+          "occluded_pct_mean": 1.251,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 33.4691,
+                "sd": 11.8849,
+                "ci95_low": 29.0312,
+                "ci95_high": 37.9069,
+                "ci95_halfwidth": 4.4378,
+                "median": 33.7989,
+                "iqr": 14.1402
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 12.2222,
+                "sd": 3.357,
+                "ci95_low": 10.9687,
+                "ci95_high": 13.4757,
+                "ci95_halfwidth": 1.2535,
+                "median": 11.5115,
+                "iqr": 4.2278
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3556,
+                "sd": 0.1311,
+                "ci95_low": 0.3066,
+                "ci95_high": 0.4045,
+                "ci95_halfwidth": 0.049,
+                "median": 0.3292,
+                "iqr": 0.1999
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.5061,
+                "sd": 3.9688,
+                "ci95_low": 10.0242,
+                "ci95_high": 12.9881,
+                "ci95_halfwidth": 1.482,
+                "median": 11.188,
+                "iqr": 4.3264
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 20.4522,
+                "sd": 3.1642,
+                "ci95_low": 19.2707,
+                "ci95_high": 21.6337,
+                "ci95_halfwidth": 1.1815,
+                "median": 20.0577,
+                "iqr": 3.4603
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.6034,
+                "sd": 0.1276,
+                "ci95_low": 0.5557,
+                "ci95_high": 0.651,
+                "ci95_halfwidth": 0.0476,
+                "median": 0.5829,
+                "iqr": 0.1408
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0891,
+                "sd": 0.0197,
+                "ci95_low": 0.0818,
+                "ci95_high": 0.0965,
+                "ci95_halfwidth": 0.0074,
+                "median": 0.0868,
+                "iqr": 0.0246
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.393,
+                "sd": 4.1722,
+                "ci95_low": 9.8351,
+                "ci95_high": 12.9508,
+                "ci95_halfwidth": 1.5579,
+                "median": 10.7412,
+                "iqr": 3.844
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 20.5668,
+                "sd": 3.2857,
+                "ci95_low": 19.3399,
+                "ci95_high": 21.7937,
+                "ci95_halfwidth": 1.2269,
+                "median": 20.4366,
+                "iqr": 3.5624
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.6122,
+                "sd": 0.1295,
+                "ci95_low": 0.5639,
+                "ci95_high": 0.6606,
+                "ci95_halfwidth": 0.0484,
+                "median": 0.6069,
+                "iqr": 0.1387
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0821,
+                "sd": 0.017,
+                "ci95_low": 0.0757,
+                "ci95_high": 0.0884,
+                "ci95_halfwidth": 0.0063,
+                "median": 0.079,
+                "iqr": 0.0226
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.1132,
+              "sd": 0.487,
+              "ci95_low": -0.295,
+              "ci95_high": 0.0687,
+              "ci95_halfwidth": 0.1819,
+              "median": -0.185,
+              "iqr": 0.724
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.1146,
+              "sd": 0.504,
+              "ci95_low": -0.0736,
+              "ci95_high": 0.3028,
+              "ci95_halfwidth": 0.1882,
+              "median": 0.0353,
+              "iqr": 0.5088
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0089,
+              "sd": 0.0116,
+              "ci95_low": 0.0045,
+              "ci95_high": 0.0132,
+              "ci95_halfwidth": 0.0043,
+              "median": 0.01,
+              "iqr": 0.0145
+            },
+            "telea_wins_delta_e76_pct": 66.7
+          }
+        }
+      }
+    },
+    "4px": {
+      "dilation_px": 4,
+      "kernel_size": [
+        9,
+        9
+      ],
+      "matches_pipeline_inpaint_py": false,
+      "occluded_pct_mean": 1.284,
+      "pooled_300_trials": {
+        "methods": {
+          "no_inpaint": {
+            "delta_e76": {
+              "n": 300,
+              "mean": 40.6964,
+              "sd": 17.0609,
+              "ci95_low": 38.7657,
+              "ci95_high": 42.627,
+              "ci95_halfwidth": 1.9306,
+              "median": 39.6124,
+              "iqr": 25.7793
+            },
+            "psnr_db": {
+              "n": 300,
+              "mean": 10.155,
+              "sd": 4.2526,
+              "ci95_low": 9.6738,
+              "ci95_high": 10.6363,
+              "ci95_halfwidth": 0.4812,
+              "median": 9.6916,
+              "iqr": 5.235
+            },
+            "ssim": {
+              "n": 300,
+              "mean": 0.2622,
+              "sd": 0.1377,
+              "ci95_low": 0.2466,
+              "ci95_high": 0.2778,
+              "ci95_halfwidth": 0.0156,
+              "median": 0.2421,
+              "iqr": 0.1928
+            },
+            "runtime_s": {
+              "n": 300,
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "ci95_halfwidth": 0.0,
+              "median": 0.0,
+              "iqr": 0.0
+            }
+          },
+          "navier_stokes": {
+            "delta_e76": {
+              "n": 300,
+              "mean": 10.0222,
+              "sd": 4.1575,
+              "ci95_low": 9.5517,
+              "ci95_high": 10.4927,
+              "ci95_halfwidth": 0.4705,
+              "median": 9.8898,
+              "iqr": 6.2372
+            },
+            "psnr_db": {
+              "n": 300,
+              "mean": 20.3158,
+              "sd": 4.1309,
+              "ci95_low": 19.8483,
+              "ci95_high": 20.7832,
+              "ci95_halfwidth": 0.4675,
+              "median": 19.5497,
+              "iqr": 4.8671
+            },
+            "ssim": {
+              "n": 300,
+              "mean": 0.5298,
+              "sd": 0.1894,
+              "ci95_low": 0.5084,
+              "ci95_high": 0.5513,
+              "ci95_halfwidth": 0.0214,
+              "median": 0.5088,
+              "iqr": 0.2644
+            },
+            "runtime_s": {
+              "n": 300,
+              "mean": 0.0777,
+              "sd": 0.0209,
+              "ci95_low": 0.0753,
+              "ci95_high": 0.08,
+              "ci95_halfwidth": 0.0024,
+              "median": 0.0744,
+              "iqr": 0.0265
+            }
+          },
+          "telea": {
+            "delta_e76": {
+              "n": 300,
+              "mean": 9.9937,
+              "sd": 4.1286,
+              "ci95_low": 9.5265,
+              "ci95_high": 10.4609,
+              "ci95_halfwidth": 0.4672,
+              "median": 9.7693,
+              "iqr": 5.9585
+            },
+            "psnr_db": {
+              "n": 300,
+              "mean": 20.3941,
+              "sd": 4.0835,
+              "ci95_low": 19.932,
+              "ci95_high": 20.8562,
+              "ci95_halfwidth": 0.4621,
+              "median": 19.7246,
+              "iqr": 4.8477
+            },
+            "ssim": {
+              "n": 300,
+              "mean": 0.5351,
+              "sd": 0.1909,
+              "ci95_low": 0.5135,
+              "ci95_high": 0.5567,
+              "ci95_halfwidth": 0.0216,
+              "median": 0.5174,
+              "iqr": 0.2615
+            },
+            "runtime_s": {
+              "n": 300,
+              "mean": 0.074,
+              "sd": 0.0183,
+              "ci95_low": 0.0719,
+              "ci95_high": 0.0761,
+              "ci95_halfwidth": 0.0021,
+              "median": 0.0706,
+              "iqr": 0.0254
+            }
+          }
+        },
+        "paired_telea_minus_ns": {
+          "delta_e76": {
+            "n": 300,
+            "mean": -0.0285,
+            "sd": 0.5435,
+            "ci95_low": -0.09,
+            "ci95_high": 0.033,
+            "ci95_halfwidth": 0.0615,
+            "median": -0.0443,
+            "iqr": 0.5555
+          },
+          "psnr_db": {
+            "n": 300,
+            "mean": 0.0783,
+            "sd": 0.5983,
+            "ci95_low": 0.0106,
+            "ci95_high": 0.146,
+            "ci95_halfwidth": 0.0677,
+            "median": 0.0866,
+            "iqr": 0.5184
+          },
+          "ssim": {
+            "n": 300,
+            "mean": 0.0053,
+            "sd": 0.0165,
+            "ci95_low": 0.0034,
+            "ci95_high": 0.0071,
+            "ci95_halfwidth": 0.0019,
+            "median": 0.0064,
+            "iqr": 0.0156
+          },
+          "telea_wins_delta_e76_pct": 52.3
+        }
+      },
+      "scene_clustered_n10": {
+        "t_crit_df9": 2.2622,
+        "paired_telea_minus_ns": {
+          "delta_e76": {
+            "n": 10,
+            "mean": -0.0285,
+            "sd": 0.1182,
+            "ci95_low": -0.113,
+            "ci95_high": 0.0561,
+            "ci95_halfwidth": 0.0846,
+            "median": -0.0048,
+            "iqr": 0.0902
+          },
+          "psnr_db": {
+            "n": 10,
+            "mean": 0.0783,
+            "sd": 0.1455,
+            "ci95_low": -0.0258,
+            "ci95_high": 0.1824,
+            "ci95_halfwidth": 0.1041,
+            "median": 0.019,
+            "iqr": 0.1421
+          },
+          "ssim": {
+            "n": 10,
+            "mean": 0.0053,
+            "sd": 0.0049,
+            "ci95_low": 0.0018,
+            "ci95_high": 0.0088,
+            "ci95_halfwidth": 0.0035,
+            "median": 0.0052,
+            "iqr": 0.0072
+          }
+        }
+      },
+      "per_scene": {
+        "meadow": {
+          "occluded_pct_mean": 1.326,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 47.8343,
+                "sd": 13.8578,
+                "ci95_low": 42.6598,
+                "ci95_high": 53.0088,
+                "ci95_halfwidth": 5.1745,
+                "median": 47.0595,
+                "iqr": 19.0438
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 8.2027,
+                "sd": 2.6559,
+                "ci95_low": 7.211,
+                "ci95_high": 9.1944,
+                "ci95_halfwidth": 0.9917,
+                "median": 8.2345,
+                "iqr": 3.5293
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2463,
+                "sd": 0.1042,
+                "ci95_low": 0.2073,
+                "ci95_high": 0.2852,
+                "ci95_halfwidth": 0.0389,
+                "median": 0.2291,
+                "iqr": 0.1305
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 6.6197,
+                "sd": 3.7644,
+                "ci95_low": 5.2141,
+                "ci95_high": 8.0253,
+                "ci95_halfwidth": 1.4056,
+                "median": 5.7237,
+                "iqr": 3.9135
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 23.4732,
+                "sd": 5.1062,
+                "ci95_low": 21.5665,
+                "ci95_high": 25.3799,
+                "ci95_halfwidth": 1.9067,
+                "median": 23.6346,
+                "iqr": 6.1095
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.7234,
+                "sd": 0.1841,
+                "ci95_low": 0.6546,
+                "ci95_high": 0.7921,
+                "ci95_halfwidth": 0.0688,
+                "median": 0.7685,
+                "iqr": 0.3027
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0858,
+                "sd": 0.0209,
+                "ci95_low": 0.078,
+                "ci95_high": 0.0936,
+                "ci95_halfwidth": 0.0078,
+                "median": 0.0838,
+                "iqr": 0.024
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 6.6285,
+                "sd": 3.65,
+                "ci95_low": 5.2655,
+                "ci95_high": 7.9914,
+                "ci95_halfwidth": 1.3629,
+                "median": 5.6528,
+                "iqr": 3.9273
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 23.3818,
+                "sd": 4.4072,
+                "ci95_low": 21.7361,
+                "ci95_high": 25.0274,
+                "ci95_halfwidth": 1.6456,
+                "median": 23.548,
+                "iqr": 5.6946
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.7315,
+                "sd": 0.1824,
+                "ci95_low": 0.6634,
+                "ci95_high": 0.7996,
+                "ci95_halfwidth": 0.0681,
+                "median": 0.7924,
+                "iqr": 0.3011
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0806,
+                "sd": 0.0194,
+                "ci95_low": 0.0733,
+                "ci95_high": 0.0878,
+                "ci95_halfwidth": 0.0072,
+                "median": 0.0799,
+                "iqr": 0.0289
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0088,
+              "sd": 0.7079,
+              "ci95_low": -0.2555,
+              "ci95_high": 0.2731,
+              "ci95_halfwidth": 0.2643,
+              "median": 0.1258,
+              "iqr": 0.3286
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": -0.0915,
+              "sd": 1.1502,
+              "ci95_low": -0.5209,
+              "ci95_high": 0.338,
+              "ci95_halfwidth": 0.4295,
+              "median": -0.1086,
+              "iqr": 0.6049
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0081,
+              "sd": 0.015,
+              "ci95_low": 0.0025,
+              "ci95_high": 0.0137,
+              "ci95_halfwidth": 0.0056,
+              "median": 0.0071,
+              "iqr": 0.011
+            },
+            "telea_wins_delta_e76_pct": 33.3
+          }
+        },
+        "storm": {
+          "occluded_pct_mean": 1.308,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 27.4539,
+                "sd": 18.8243,
+                "ci95_low": 20.4249,
+                "ci95_high": 34.4829,
+                "ci95_halfwidth": 7.029,
+                "median": 18.7184,
+                "iqr": 22.5738
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 12.4509,
+                "sd": 5.1618,
+                "ci95_low": 10.5234,
+                "ci95_high": 14.3783,
+                "ci95_halfwidth": 1.9274,
+                "median": 13.79,
+                "iqr": 8.5057
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.302,
+                "sd": 0.1634,
+                "ci95_low": 0.241,
+                "ci95_high": 0.363,
+                "ci95_halfwidth": 0.061,
+                "median": 0.2831,
+                "iqr": 0.28
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 8.6101,
+                "sd": 4.3394,
+                "ci95_low": 6.9897,
+                "ci95_high": 10.2304,
+                "ci95_halfwidth": 1.6203,
+                "median": 8.6285,
+                "iqr": 4.6528
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 19.7206,
+                "sd": 5.5744,
+                "ci95_low": 17.6391,
+                "ci95_high": 21.8021,
+                "ci95_halfwidth": 2.0815,
+                "median": 18.7095,
+                "iqr": 3.9522
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5675,
+                "sd": 0.1849,
+                "ci95_low": 0.4985,
+                "ci95_high": 0.6366,
+                "ci95_halfwidth": 0.069,
+                "median": 0.5287,
+                "iqr": 0.26
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0775,
+                "sd": 0.018,
+                "ci95_low": 0.0707,
+                "ci95_high": 0.0842,
+                "ci95_halfwidth": 0.0067,
+                "median": 0.0769,
+                "iqr": 0.0259
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 8.5906,
+                "sd": 4.5463,
+                "ci95_low": 6.8931,
+                "ci95_high": 10.2882,
+                "ci95_halfwidth": 1.6976,
+                "median": 8.4149,
+                "iqr": 4.3798
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 20.0331,
+                "sd": 5.8825,
+                "ci95_low": 17.8365,
+                "ci95_high": 22.2296,
+                "ci95_halfwidth": 2.1965,
+                "median": 18.8068,
+                "iqr": 3.8623
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5654,
+                "sd": 0.191,
+                "ci95_low": 0.4941,
+                "ci95_high": 0.6367,
+                "ci95_halfwidth": 0.0713,
+                "median": 0.5182,
+                "iqr": 0.2501
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0742,
+                "sd": 0.0198,
+                "ci95_low": 0.0669,
+                "ci95_high": 0.0816,
+                "ci95_halfwidth": 0.0074,
+                "median": 0.0678,
+                "iqr": 0.028
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.0194,
+              "sd": 0.7234,
+              "ci95_low": -0.2895,
+              "ci95_high": 0.2507,
+              "ci95_halfwidth": 0.2701,
+              "median": -0.1506,
+              "iqr": 0.5285
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.3125,
+              "sd": 0.7008,
+              "ci95_low": 0.0508,
+              "ci95_high": 0.5742,
+              "ci95_halfwidth": 0.2617,
+              "median": 0.2967,
+              "iqr": 0.5181
+            },
+            "ssim": {
+              "n": 30,
+              "mean": -0.0021,
+              "sd": 0.0331,
+              "ci95_low": -0.0145,
+              "ci95_high": 0.0103,
+              "ci95_halfwidth": 0.0124,
+              "median": 0.01,
+              "iqr": 0.0357
+            },
+            "telea_wins_delta_e76_pct": 63.3
+          }
+        },
+        "cave_arch": {
+          "occluded_pct_mean": 1.263,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 37.4831,
+                "sd": 8.7066,
+                "ci95_low": 34.232,
+                "ci95_high": 40.7341,
+                "ci95_halfwidth": 3.2511,
+                "median": 37.1329,
+                "iqr": 11.8038
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 10.1894,
+                "sd": 2.1645,
+                "ci95_low": 9.3812,
+                "ci95_high": 10.9976,
+                "ci95_halfwidth": 0.8082,
+                "median": 10.1011,
+                "iqr": 2.8349
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2963,
+                "sd": 0.1073,
+                "ci95_low": 0.2563,
+                "ci95_high": 0.3364,
+                "ci95_halfwidth": 0.0401,
+                "median": 0.2781,
+                "iqr": 0.1404
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 10.3699,
+                "sd": 2.9318,
+                "ci95_low": 9.2751,
+                "ci95_high": 11.4646,
+                "ci95_halfwidth": 1.0947,
+                "median": 9.8277,
+                "iqr": 4.424
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 19.3906,
+                "sd": 2.2601,
+                "ci95_low": 18.5467,
+                "ci95_high": 20.2345,
+                "ci95_halfwidth": 0.8439,
+                "median": 19.3037,
+                "iqr": 3.775
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5327,
+                "sd": 0.1274,
+                "ci95_low": 0.4852,
+                "ci95_high": 0.5803,
+                "ci95_halfwidth": 0.0476,
+                "median": 0.5199,
+                "iqr": 0.2015
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0796,
+                "sd": 0.0297,
+                "ci95_low": 0.0685,
+                "ci95_high": 0.0907,
+                "ci95_halfwidth": 0.0111,
+                "median": 0.0702,
+                "iqr": 0.0282
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 10.4662,
+                "sd": 2.9045,
+                "ci95_low": 9.3817,
+                "ci95_high": 11.5508,
+                "ci95_halfwidth": 1.0846,
+                "median": 9.6928,
+                "iqr": 4.5055
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 19.3797,
+                "sd": 2.1937,
+                "ci95_low": 18.5605,
+                "ci95_high": 20.1988,
+                "ci95_halfwidth": 0.8191,
+                "median": 19.7328,
+                "iqr": 3.9973
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5388,
+                "sd": 0.1282,
+                "ci95_low": 0.4909,
+                "ci95_high": 0.5866,
+                "ci95_halfwidth": 0.0479,
+                "median": 0.5304,
+                "iqr": 0.2059
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0753,
+                "sd": 0.0198,
+                "ci95_low": 0.0679,
+                "ci95_high": 0.0827,
+                "ci95_halfwidth": 0.0074,
+                "median": 0.0735,
+                "iqr": 0.025
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0963,
+              "sd": 0.4708,
+              "ci95_low": -0.0795,
+              "ci95_high": 0.2721,
+              "ci95_halfwidth": 0.1758,
+              "median": -0.0757,
+              "iqr": 0.5608
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": -0.0109,
+              "sd": 0.3876,
+              "ci95_low": -0.1557,
+              "ci95_high": 0.1338,
+              "ci95_halfwidth": 0.1447,
+              "median": 0.0467,
+              "iqr": 0.5093
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0061,
+              "sd": 0.011,
+              "ci95_low": 0.002,
+              "ci95_high": 0.0102,
+              "ci95_halfwidth": 0.0041,
+              "median": 0.0064,
+              "iqr": 0.0128
+            },
+            "telea_wins_delta_e76_pct": 53.3
+          }
+        },
+        "cyber_alley": {
+          "occluded_pct_mean": 1.258,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 29.9438,
+                "sd": 11.4483,
+                "ci95_low": 25.669,
+                "ci95_high": 34.2186,
+                "ci95_halfwidth": 4.2748,
+                "median": 28.9301,
+                "iqr": 14.493
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 12.6369,
+                "sd": 3.9583,
+                "ci95_low": 11.1589,
+                "ci95_high": 14.1149,
+                "ci95_halfwidth": 1.478,
+                "median": 12.2506,
+                "iqr": 5.769
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2813,
+                "sd": 0.093,
+                "ci95_low": 0.2466,
+                "ci95_high": 0.316,
+                "ci95_halfwidth": 0.0347,
+                "median": 0.2732,
+                "iqr": 0.1047
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.2034,
+                "sd": 3.7396,
+                "ci95_low": 9.807,
+                "ci95_high": 12.5998,
+                "ci95_halfwidth": 1.3964,
+                "median": 10.4298,
+                "iqr": 4.16
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.7951,
+                "sd": 2.781,
+                "ci95_low": 17.7567,
+                "ci95_high": 19.8335,
+                "ci95_halfwidth": 1.0384,
+                "median": 19.1983,
+                "iqr": 4.052
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3974,
+                "sd": 0.0935,
+                "ci95_low": 0.3625,
+                "ci95_high": 0.4323,
+                "ci95_halfwidth": 0.0349,
+                "median": 0.3941,
+                "iqr": 0.0931
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0753,
+                "sd": 0.0178,
+                "ci95_low": 0.0686,
+                "ci95_high": 0.082,
+                "ci95_halfwidth": 0.0067,
+                "median": 0.0724,
+                "iqr": 0.0186
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.2618,
+                "sd": 3.7113,
+                "ci95_low": 9.876,
+                "ci95_high": 12.6476,
+                "ci95_halfwidth": 1.3858,
+                "median": 10.6298,
+                "iqr": 3.9727
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.7576,
+                "sd": 2.7491,
+                "ci95_low": 17.731,
+                "ci95_high": 19.7841,
+                "ci95_halfwidth": 1.0265,
+                "median": 19.0386,
+                "iqr": 4.1171
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3993,
+                "sd": 0.0922,
+                "ci95_low": 0.3649,
+                "ci95_high": 0.4338,
+                "ci95_halfwidth": 0.0344,
+                "median": 0.403,
+                "iqr": 0.0816
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0727,
+                "sd": 0.0162,
+                "ci95_low": 0.0666,
+                "ci95_high": 0.0787,
+                "ci95_halfwidth": 0.006,
+                "median": 0.0714,
+                "iqr": 0.0219
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0584,
+              "sd": 0.366,
+              "ci95_low": -0.0782,
+              "ci95_high": 0.1951,
+              "ci95_halfwidth": 0.1367,
+              "median": 0.0787,
+              "iqr": 0.4124
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": -0.0375,
+              "sd": 0.3589,
+              "ci95_low": -0.1715,
+              "ci95_high": 0.0965,
+              "ci95_halfwidth": 0.134,
+              "median": 0.0103,
+              "iqr": 0.3587
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.002,
+              "sd": 0.011,
+              "ci95_low": -0.0021,
+              "ci95_high": 0.0061,
+              "ci95_halfwidth": 0.0041,
+              "median": 0.0041,
+              "iqr": 0.0155
+            },
+            "telea_wins_delta_e76_pct": 40.0
+          }
+        },
+        "desert_ruins": {
+          "occluded_pct_mean": 1.242,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 59.972,
+                "sd": 13.6485,
+                "ci95_low": 54.8756,
+                "ci95_high": 65.0684,
+                "ci95_halfwidth": 5.0964,
+                "median": 63.6144,
+                "iqr": 16.0293
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 6.4425,
+                "sd": 2.3269,
+                "ci95_low": 5.5736,
+                "ci95_high": 7.3114,
+                "ci95_halfwidth": 0.8689,
+                "median": 5.7072,
+                "iqr": 2.7334
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.1727,
+                "sd": 0.1096,
+                "ci95_low": 0.1318,
+                "ci95_high": 0.2137,
+                "ci95_halfwidth": 0.0409,
+                "median": 0.1498,
+                "iqr": 0.0842
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 10.2094,
+                "sd": 3.4734,
+                "ci95_low": 8.9125,
+                "ci95_high": 11.5064,
+                "ci95_halfwidth": 1.297,
+                "median": 10.1259,
+                "iqr": 6.7351
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 19.2849,
+                "sd": 2.7194,
+                "ci95_low": 18.2695,
+                "ci95_high": 20.3003,
+                "ci95_halfwidth": 1.0154,
+                "median": 18.3171,
+                "iqr": 4.9474
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5135,
+                "sd": 0.1881,
+                "ci95_low": 0.4432,
+                "ci95_high": 0.5837,
+                "ci95_halfwidth": 0.0702,
+                "median": 0.5109,
+                "iqr": 0.3257
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0813,
+                "sd": 0.0258,
+                "ci95_low": 0.0716,
+                "ci95_high": 0.0909,
+                "ci95_halfwidth": 0.0096,
+                "median": 0.0766,
+                "iqr": 0.0242
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 10.191,
+                "sd": 3.186,
+                "ci95_low": 9.0013,
+                "ci95_high": 11.3807,
+                "ci95_halfwidth": 1.1897,
+                "median": 10.4321,
+                "iqr": 5.6044
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 19.3106,
+                "sd": 2.6548,
+                "ci95_low": 18.3193,
+                "ci95_high": 20.3019,
+                "ci95_halfwidth": 0.9913,
+                "median": 18.387,
+                "iqr": 3.905
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.5145,
+                "sd": 0.1846,
+                "ci95_low": 0.4456,
+                "ci95_high": 0.5835,
+                "ci95_halfwidth": 0.0689,
+                "median": 0.5159,
+                "iqr": 0.32
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0772,
+                "sd": 0.0175,
+                "ci95_low": 0.0706,
+                "ci95_high": 0.0837,
+                "ci95_halfwidth": 0.0065,
+                "median": 0.0766,
+                "iqr": 0.023
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.0184,
+              "sd": 0.6292,
+              "ci95_low": -0.2534,
+              "ci95_high": 0.2165,
+              "ci95_halfwidth": 0.2349,
+              "median": 0.1291,
+              "iqr": 0.7745
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0257,
+              "sd": 0.552,
+              "ci95_low": -0.1804,
+              "ci95_high": 0.2318,
+              "ci95_halfwidth": 0.2061,
+              "median": -0.0132,
+              "iqr": 0.798
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0011,
+              "sd": 0.0135,
+              "ci95_low": -0.004,
+              "ci95_high": 0.0061,
+              "ci95_halfwidth": 0.005,
+              "median": 0.0027,
+              "iqr": 0.0208
+            },
+            "telea_wins_delta_e76_pct": 43.3
+          }
+        },
+        "snow_bridge": {
+          "occluded_pct_mean": 1.279,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 50.8814,
+                "sd": 14.9823,
+                "ci95_low": 45.287,
+                "ci95_high": 56.4758,
+                "ci95_halfwidth": 5.5944,
+                "median": 48.715,
+                "iqr": 25.2853
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 6.6827,
+                "sd": 2.7986,
+                "ci95_low": 5.6377,
+                "ci95_high": 7.7277,
+                "ci95_halfwidth": 1.045,
+                "median": 6.5977,
+                "iqr": 4.3959
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.1627,
+                "sd": 0.0813,
+                "ci95_low": 0.1324,
+                "ci95_high": 0.1931,
+                "ci95_halfwidth": 0.0304,
+                "median": 0.1286,
+                "iqr": 0.1247
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.5625,
+                "sd": 3.9632,
+                "ci95_low": 10.0826,
+                "ci95_high": 13.0423,
+                "ci95_halfwidth": 1.4799,
+                "median": 11.2634,
+                "iqr": 5.0797
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 17.913,
+                "sd": 2.9296,
+                "ci95_low": 16.819,
+                "ci95_high": 19.0069,
+                "ci95_halfwidth": 1.0939,
+                "median": 17.3768,
+                "iqr": 3.4385
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4772,
+                "sd": 0.1462,
+                "ci95_low": 0.4226,
+                "ci95_high": 0.5318,
+                "ci95_halfwidth": 0.0546,
+                "median": 0.5003,
+                "iqr": 0.2137
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0743,
+                "sd": 0.0171,
+                "ci95_low": 0.0679,
+                "ci95_high": 0.0807,
+                "ci95_halfwidth": 0.0064,
+                "median": 0.0741,
+                "iqr": 0.0313
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 11.2909,
+                "sd": 3.9398,
+                "ci95_low": 9.8198,
+                "ci95_high": 12.762,
+                "ci95_halfwidth": 1.4711,
+                "median": 11.1236,
+                "iqr": 5.3446
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.2499,
+                "sd": 3.0704,
+                "ci95_low": 17.1034,
+                "ci95_high": 19.3965,
+                "ci95_halfwidth": 1.1465,
+                "median": 17.818,
+                "iqr": 3.5224
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4908,
+                "sd": 0.1497,
+                "ci95_low": 0.4349,
+                "ci95_high": 0.5467,
+                "ci95_halfwidth": 0.0559,
+                "median": 0.5193,
+                "iqr": 0.2308
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0715,
+                "sd": 0.018,
+                "ci95_low": 0.0648,
+                "ci95_high": 0.0782,
+                "ci95_halfwidth": 0.0067,
+                "median": 0.0672,
+                "iqr": 0.0273
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.2716,
+              "sd": 0.4431,
+              "ci95_low": -0.437,
+              "ci95_high": -0.1061,
+              "ci95_halfwidth": 0.1655,
+              "median": -0.2242,
+              "iqr": 0.3437
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.337,
+              "sd": 0.4308,
+              "ci95_low": 0.1761,
+              "ci95_high": 0.4979,
+              "ci95_halfwidth": 0.1609,
+              "median": 0.2194,
+              "iqr": 0.4365
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0136,
+              "sd": 0.0118,
+              "ci95_low": 0.0092,
+              "ci95_high": 0.018,
+              "ci95_halfwidth": 0.0044,
+              "median": 0.0129,
+              "iqr": 0.0162
+            },
+            "telea_wins_delta_e76_pct": 83.3
+          }
+        },
+        "castle_hall": {
+          "occluded_pct_mean": 1.246,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 29.4278,
+                "sd": 17.4377,
+                "ci95_low": 22.9166,
+                "ci95_high": 35.9391,
+                "ci95_halfwidth": 6.5112,
+                "median": 24.5837,
+                "iqr": 30.7676
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 13.0517,
+                "sd": 5.8109,
+                "ci95_low": 10.8819,
+                "ci95_high": 15.2215,
+                "ci95_halfwidth": 2.1698,
+                "median": 13.5875,
+                "iqr": 9.3291
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.2927,
+                "sd": 0.1848,
+                "ci95_low": 0.2237,
+                "ci95_high": 0.3617,
+                "ci95_halfwidth": 0.069,
+                "median": 0.2487,
+                "iqr": 0.3307
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 9.1057,
+                "sd": 2.5783,
+                "ci95_low": 8.143,
+                "ci95_high": 10.0684,
+                "ci95_halfwidth": 0.9627,
+                "median": 8.7598,
+                "iqr": 3.6161
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 20.8296,
+                "sd": 2.9975,
+                "ci95_low": 19.7103,
+                "ci95_high": 21.9488,
+                "ci95_halfwidth": 1.1193,
+                "median": 20.307,
+                "iqr": 3.827
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4163,
+                "sd": 0.1285,
+                "ci95_low": 0.3683,
+                "ci95_high": 0.4643,
+                "ci95_halfwidth": 0.048,
+                "median": 0.4159,
+                "iqr": 0.2115
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0764,
+                "sd": 0.018,
+                "ci95_low": 0.0697,
+                "ci95_high": 0.0831,
+                "ci95_halfwidth": 0.0067,
+                "median": 0.0757,
+                "iqr": 0.0245
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 9.1754,
+                "sd": 2.5988,
+                "ci95_low": 8.205,
+                "ci95_high": 10.1458,
+                "ci95_halfwidth": 0.9704,
+                "median": 8.7244,
+                "iqr": 3.0029
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 20.8418,
+                "sd": 2.9756,
+                "ci95_low": 19.7307,
+                "ci95_high": 21.953,
+                "ci95_halfwidth": 1.1111,
+                "median": 20.3634,
+                "iqr": 4.5869
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.4175,
+                "sd": 0.1318,
+                "ci95_low": 0.3683,
+                "ci95_high": 0.4667,
+                "ci95_halfwidth": 0.0492,
+                "median": 0.4325,
+                "iqr": 0.2187
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0752,
+                "sd": 0.0197,
+                "ci95_low": 0.0678,
+                "ci95_high": 0.0825,
+                "ci95_halfwidth": 0.0074,
+                "median": 0.0735,
+                "iqr": 0.0246
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0698,
+              "sd": 0.4111,
+              "ci95_low": -0.0838,
+              "ci95_high": 0.2233,
+              "ci95_halfwidth": 0.1535,
+              "median": 0.0895,
+              "iqr": 0.615
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0123,
+              "sd": 0.4451,
+              "ci95_low": -0.1539,
+              "ci95_high": 0.1785,
+              "ci95_halfwidth": 0.1662,
+              "median": -0.0053,
+              "iqr": 0.6373
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0012,
+              "sd": 0.0122,
+              "ci95_low": -0.0034,
+              "ci95_high": 0.0057,
+              "ci95_halfwidth": 0.0046,
+              "median": 0.0017,
+              "iqr": 0.0164
+            },
+            "telea_wins_delta_e76_pct": 36.7
+          }
+        },
+        "coral_reef": {
+          "occluded_pct_mean": 1.367,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 40.9587,
+                "sd": 12.5664,
+                "ci95_low": 36.2664,
+                "ci95_high": 45.6511,
+                "ci95_halfwidth": 4.6923,
+                "median": 38.9801,
+                "iqr": 17.4151
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 10.5812,
+                "sd": 3.0663,
+                "ci95_low": 9.4362,
+                "ci95_high": 11.7262,
+                "ci95_halfwidth": 1.145,
+                "median": 10.8589,
+                "iqr": 4.3356
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3527,
+                "sd": 0.0949,
+                "ci95_low": 0.3173,
+                "ci95_high": 0.3882,
+                "ci95_halfwidth": 0.0355,
+                "median": 0.3364,
+                "iqr": 0.1007
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 7.0122,
+                "sd": 3.778,
+                "ci95_low": 5.6015,
+                "ci95_high": 8.4229,
+                "ci95_halfwidth": 1.4107,
+                "median": 6.5619,
+                "iqr": 5.1582
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 24.5969,
+                "sd": 4.6398,
+                "ci95_low": 22.8645,
+                "ci95_high": 26.3294,
+                "ci95_halfwidth": 1.7325,
+                "median": 24.1871,
+                "iqr": 7.1106
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.7065,
+                "sd": 0.1694,
+                "ci95_low": 0.6433,
+                "ci95_high": 0.7698,
+                "ci95_halfwidth": 0.0633,
+                "median": 0.7017,
+                "iqr": 0.2645
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0804,
+                "sd": 0.0228,
+                "ci95_low": 0.0719,
+                "ci95_high": 0.0889,
+                "ci95_halfwidth": 0.0085,
+                "median": 0.0758,
+                "iqr": 0.0295
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 7.045,
+                "sd": 3.8594,
+                "ci95_low": 5.6039,
+                "ci95_high": 8.4861,
+                "ci95_halfwidth": 1.4411,
+                "median": 6.5351,
+                "iqr": 4.7272
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 24.6049,
+                "sd": 4.8362,
+                "ci95_low": 22.7991,
+                "ci95_high": 26.4108,
+                "ci95_halfwidth": 1.8059,
+                "median": 24.4194,
+                "iqr": 6.9057
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.7108,
+                "sd": 0.1749,
+                "ci95_low": 0.6455,
+                "ci95_high": 0.7761,
+                "ci95_halfwidth": 0.0653,
+                "median": 0.7157,
+                "iqr": 0.2675
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0736,
+                "sd": 0.019,
+                "ci95_low": 0.0665,
+                "ci95_high": 0.0806,
+                "ci95_halfwidth": 0.0071,
+                "median": 0.0693,
+                "iqr": 0.0198
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": 0.0328,
+              "sd": 0.4942,
+              "ci95_low": -0.1517,
+              "ci95_high": 0.2174,
+              "ci95_halfwidth": 0.1845,
+              "median": -0.0467,
+              "iqr": 0.4295
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.008,
+              "sd": 0.5789,
+              "ci95_low": -0.2082,
+              "ci95_high": 0.2241,
+              "ci95_halfwidth": 0.2162,
+              "median": 0.1032,
+              "iqr": 0.5624
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0043,
+              "sd": 0.0157,
+              "ci95_low": -0.0016,
+              "ci95_high": 0.0102,
+              "ci95_halfwidth": 0.0059,
+              "median": 0.0072,
+              "iqr": 0.0104
+            },
+            "telea_wins_delta_e76_pct": 53.3
+          }
+        },
+        "autumn_forest": {
+          "occluded_pct_mean": 1.299,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 49.5395,
+                "sd": 10.5532,
+                "ci95_low": 45.5989,
+                "ci95_high": 53.4801,
+                "ci95_halfwidth": 3.9406,
+                "median": 50.2853,
+                "iqr": 12.0946
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 9.0903,
+                "sd": 2.7859,
+                "ci95_low": 8.05,
+                "ci95_high": 10.1305,
+                "ci95_halfwidth": 1.0402,
+                "median": 8.3926,
+                "iqr": 2.6509
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.1593,
+                "sd": 0.0859,
+                "ci95_low": 0.1272,
+                "ci95_high": 0.1914,
+                "ci95_halfwidth": 0.0321,
+                "median": 0.1482,
+                "iqr": 0.0652
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 15.2398,
+                "sd": 2.0951,
+                "ci95_low": 14.4575,
+                "ci95_high": 16.0222,
+                "ci95_halfwidth": 0.7823,
+                "median": 14.9114,
+                "iqr": 3.1764
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 17.9212,
+                "sd": 1.3904,
+                "ci95_low": 17.402,
+                "ci95_high": 18.4403,
+                "ci95_halfwidth": 0.5192,
+                "median": 17.8965,
+                "iqr": 2.0633
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3435,
+                "sd": 0.0877,
+                "ci95_low": 0.3107,
+                "ci95_high": 0.3762,
+                "ci95_halfwidth": 0.0327,
+                "median": 0.3383,
+                "iqr": 0.1162
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0741,
+                "sd": 0.0182,
+                "ci95_low": 0.0673,
+                "ci95_high": 0.0809,
+                "ci95_halfwidth": 0.0068,
+                "median": 0.072,
+                "iqr": 0.0329
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 15.0431,
+                "sd": 2.2125,
+                "ci95_low": 14.2169,
+                "ci95_high": 15.8692,
+                "ci95_halfwidth": 0.8262,
+                "median": 14.9771,
+                "iqr": 2.4997
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 18.0792,
+                "sd": 1.4699,
+                "ci95_low": 17.5303,
+                "ci95_high": 18.6281,
+                "ci95_halfwidth": 0.5489,
+                "median": 18.0605,
+                "iqr": 1.7096
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3534,
+                "sd": 0.0916,
+                "ci95_low": 0.3192,
+                "ci95_high": 0.3876,
+                "ci95_halfwidth": 0.0342,
+                "median": 0.3523,
+                "iqr": 0.1132
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0718,
+                "sd": 0.0174,
+                "ci95_low": 0.0653,
+                "ci95_high": 0.0783,
+                "ci95_halfwidth": 0.0065,
+                "median": 0.0658,
+                "iqr": 0.0246
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.1968,
+              "sd": 0.5523,
+              "ci95_low": -0.403,
+              "ci95_high": 0.0095,
+              "ci95_halfwidth": 0.2062,
+              "median": -0.2267,
+              "iqr": 0.6619
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.1581,
+              "sd": 0.376,
+              "ci95_low": 0.0176,
+              "ci95_high": 0.2985,
+              "ci95_halfwidth": 0.1404,
+              "median": 0.0733,
+              "iqr": 0.4572
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0099,
+              "sd": 0.0131,
+              "ci95_low": 0.005,
+              "ci95_high": 0.0148,
+              "ci95_halfwidth": 0.0049,
+              "median": 0.0066,
+              "iqr": 0.0166
+            },
+            "telea_wins_delta_e76_pct": 56.7
+          }
+        },
+        "volcano_citadel": {
+          "occluded_pct_mean": 1.251,
+          "methods": {
+            "no_inpaint": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 33.4691,
+                "sd": 11.8849,
+                "ci95_low": 29.0312,
+                "ci95_high": 37.9069,
+                "ci95_halfwidth": 4.4378,
+                "median": 33.7989,
+                "iqr": 14.1402
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 12.2222,
+                "sd": 3.357,
+                "ci95_low": 10.9687,
+                "ci95_high": 13.4757,
+                "ci95_halfwidth": 1.2535,
+                "median": 11.5115,
+                "iqr": 4.2278
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.3556,
+                "sd": 0.1311,
+                "ci95_low": 0.3066,
+                "ci95_high": 0.4045,
+                "ci95_halfwidth": 0.049,
+                "median": 0.3292,
+                "iqr": 0.1999
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0,
+                "sd": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "ci95_halfwidth": 0.0,
+                "median": 0.0,
+                "iqr": 0.0
+              }
+            },
+            "navier_stokes": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 10.2895,
+                "sd": 3.6023,
+                "ci95_low": 8.9444,
+                "ci95_high": 11.6345,
+                "ci95_halfwidth": 1.3451,
+                "median": 10.1879,
+                "iqr": 4.0307
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 21.233,
+                "sd": 3.2338,
+                "ci95_low": 20.0255,
+                "ci95_high": 22.4405,
+                "ci95_halfwidth": 1.2075,
+                "median": 20.2113,
+                "iqr": 4.1167
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.6202,
+                "sd": 0.1256,
+                "ci95_low": 0.5733,
+                "ci95_high": 0.6671,
+                "ci95_halfwidth": 0.0469,
+                "median": 0.6016,
+                "iqr": 0.1581
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.0721,
+                "sd": 0.0157,
+                "ci95_low": 0.0662,
+                "ci95_high": 0.078,
+                "ci95_halfwidth": 0.0059,
+                "median": 0.0691,
+                "iqr": 0.0188
+              }
+            },
+            "telea": {
+              "delta_e76": {
+                "n": 30,
+                "mean": 10.2449,
+                "sd": 3.7113,
+                "ci95_low": 8.8591,
+                "ci95_high": 11.6307,
+                "ci95_halfwidth": 1.3858,
+                "median": 10.0755,
+                "iqr": 3.2898
+              },
+              "psnr_db": {
+                "n": 30,
+                "mean": 21.3024,
+                "sd": 3.2444,
+                "ci95_low": 20.0909,
+                "ci95_high": 22.5138,
+                "ci95_halfwidth": 1.2115,
+                "median": 20.8147,
+                "iqr": 3.4124
+              },
+              "ssim": {
+                "n": 30,
+                "mean": 0.629,
+                "sd": 0.1274,
+                "ci95_low": 0.5814,
+                "ci95_high": 0.6766,
+                "ci95_halfwidth": 0.0476,
+                "median": 0.6211,
+                "iqr": 0.1371
+              },
+              "runtime_s": {
+                "n": 30,
+                "mean": 0.068,
+                "sd": 0.0155,
+                "ci95_low": 0.0622,
+                "ci95_high": 0.0738,
+                "ci95_halfwidth": 0.0058,
+                "median": 0.0682,
+                "iqr": 0.015
+              }
+            }
+          },
+          "paired_telea_minus_ns": {
+            "delta_e76": {
+              "n": 30,
+              "mean": -0.0445,
+              "sd": 0.4737,
+              "ci95_low": -0.2214,
+              "ci95_high": 0.1324,
+              "ci95_halfwidth": 0.1769,
+              "median": -0.0669,
+              "iqr": 0.6095
+            },
+            "psnr_db": {
+              "n": 30,
+              "mean": 0.0694,
+              "sd": 0.4855,
+              "ci95_low": -0.1119,
+              "ci95_high": 0.2507,
+              "ci95_halfwidth": 0.1813,
+              "median": 0.0231,
+              "iqr": 0.4792
+            },
+            "ssim": {
+              "n": 30,
+              "mean": 0.0088,
+              "sd": 0.0113,
+              "ci95_low": 0.0045,
+              "ci95_high": 0.013,
+              "ci95_halfwidth": 0.0042,
+              "median": 0.0096,
+              "iqr": 0.0106
+            },
+            "telea_wins_delta_e76_pct": 60.0
+          }
+        }
+      }
+    }
+  }
+}

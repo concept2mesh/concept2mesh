@@ -1,0 +1,24 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Triangles} & \multicolumn{2}{c}{Total $\pm15^\circ$} & \multicolumn{2}{c}{Interior $\pm15^\circ$} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(l){6-7}
+    Scene & Ours & Dense & Ours & Dense & Ours & Dense \\
+    \midrule
+    Meadow & 1,116 & 70,695 & 14.5 & 15.5 & 0.44 & 2.07 \\
+    Storm & 1,592 & 70,073 & 15.7 & 17.0 & 0.89 & 3.68 \\
+    Cave arch & 2,900 & 68,582 & 17.8 & 19.2 & 1.12 & 5.87 \\
+    Cyber alley & 3,236 & 67,787 & 17.2 & 19.2 & 2.51 & 3.58 \\
+    Desert ruins & 3,220 & 68,678 & 18.0 & 20.3 & 2.24 & 3.22 \\
+    Snow bridge & 4,108 & 65,539 & 17.2 & 23.5 & 1.66 & 8.22 \\
+    Castle hall & 3,316 & 67,751 & 22.2 & 25.3 & 2.65 & 3.17 \\
+    Coral reef & 4,838 & 65,454 & 19.5 & 23.6 & 0.99 & 4.04 \\
+    Autumn forest & 6,544 & 63,283 & 16.2 & 24.7 & 4.37 & 9.00 \\
+    Volcano citadel & 2,156 & 70,618 & 17.1 & 19.1 & 2.11 & 4.90 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Every scene, our pipeline against the dense depth mesh. Total and Interior are percentages of the viewport that stay uncovered at $\pm15^\circ$ (averaged over both directions), as in Table~\ref{tab:ablation}.}
+  \label{tab:perscene}
+\end{table}

@@ -1,0 +1,450 @@
+{
+  "study": "public_domain_human_paintings_validation",
+  "excluded_from_n10_aggregates": true,
+  "paintings": {
+    "sierra_nevada": {
+      "metadata": {
+        "id": "sierra_nevada",
+        "title": "Among the Sierra Nevada, California",
+        "artist": "Albert Bierstadt",
+        "year": "1868",
+        "museum": "Smithsonian American Art Museum",
+        "license": "Public Domain (PD-US-expired / PD-Art-100)",
+        "commons_file": "Bierstadt - Among the Sierra Nevada Mountains - 1868.jpg",
+        "commons_url": "https://commons.wikimedia.org/wiki/File:Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg",
+        "notes": "Wide painterly landscape with foreground deer/trees, sunlit lake cliffs, and misty alpine peaks.",
+        "path": "benchmarks/dataset/public_domain/sierra_nevada.png",
+        "resolved_download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg/1280px-Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+        "size": [
+          1024,
+          614
+        ],
+        "aspect_ratio": 1.668,
+        "sha256": "98fe0a357af4b5f4a74b654103379e335c1db0c9ead525bacdae4fbd4be7a430"
+      },
+      "ours": {
+        "layers": 5,
+        "total_tris": 1504,
+        "total_verts": 0,
+        "glb_size_kb": 4501.6,
+        "timings_s": {
+          "depth": 49.669,
+          "depth_includes_cold_model_load": true,
+          "segment": 0.414,
+          "vectorize_and_inpaint": 5.411,
+          "blender_build": 7.95,
+          "total_post_depth": 13.775
+        },
+        "blender_build_rss_mb": 276.63,
+        "pan_camera": {
+          "pivot_layer_index": 1,
+          "pivot_layer_id": "layer_01_playable_terrain",
+          "pivot_y_m": 3.1237,
+          "orbit_radius_m": 12.8459,
+          "camera_base_y_m": -9.7222,
+          "camera_z_m": 2.998,
+          "lens_mm": 35.0,
+          "sensor_width_mm": 36.0
+        },
+        "gaps_by_angle": {
+          "0": {
+            "total_gap_pct": 0.436,
+            "border_gap_pct": 0.234,
+            "interior_gap_pct": 0.202
+          },
+          "-10": {
+            "total_gap_pct": 9.122,
+            "border_gap_pct": 8.252,
+            "interior_gap_pct": 0.87
+          },
+          "10": {
+            "total_gap_pct": 9.063,
+            "border_gap_pct": 8.363,
+            "interior_gap_pct": 0.699
+          },
+          "-15": {
+            "total_gap_pct": 13.476,
+            "border_gap_pct": 11.987,
+            "interior_gap_pct": 1.489
+          },
+          "15": {
+            "total_gap_pct": 13.524,
+            "border_gap_pct": 12.585,
+            "interior_gap_pct": 0.938
+          }
+        },
+        "gaps_symmetric": {
+          "0": {
+            "total_gap_pct": 0.436,
+            "border_gap_pct": 0.234,
+            "interior_gap_pct": 0.202
+          },
+          "10": {
+            "total_gap_pct": 9.093,
+            "border_gap_pct": 8.308,
+            "interior_gap_pct": 0.784
+          },
+          "15": {
+            "total_gap_pct": 13.5,
+            "border_gap_pct": 12.286,
+            "interior_gap_pct": 1.214
+          }
+        }
+      },
+      "dense_depth_baseline": {
+        "grid_dims": [
+          256,
+          154
+        ],
+        "total_tris": 76066,
+        "tri_reduction_vs_256grid": 50.58,
+        "gaps_by_angle": {
+          "0": {
+            "total_gap_pct": 3.487,
+            "border_gap_pct": 1.577,
+            "interior_gap_pct": 1.91
+          },
+          "-10": {
+            "total_gap_pct": 12.029,
+            "border_gap_pct": 8.788,
+            "interior_gap_pct": 3.242
+          },
+          "10": {
+            "total_gap_pct": 12.233,
+            "border_gap_pct": 8.767,
+            "interior_gap_pct": 3.466
+          },
+          "-15": {
+            "total_gap_pct": 16.16,
+            "border_gap_pct": 12.812,
+            "interior_gap_pct": 3.348
+          },
+          "15": {
+            "total_gap_pct": 16.52,
+            "border_gap_pct": 13.419,
+            "interior_gap_pct": 3.101
+          }
+        },
+        "gaps_symmetric": {
+          "0": {
+            "total_gap_pct": 3.487,
+            "border_gap_pct": 1.577,
+            "interior_gap_pct": 1.91
+          },
+          "10": {
+            "total_gap_pct": 12.131,
+            "border_gap_pct": 8.777,
+            "interior_gap_pct": 3.354
+          },
+          "15": {
+            "total_gap_pct": 16.34,
+            "border_gap_pct": 13.116,
+            "interior_gap_pct": 3.224
+          }
+        }
+      },
+      "renders": {
+        "source": "paper/figures/raw/pd_sierra_nevada_source.png",
+        "full_00": "paper/figures/raw/pd_sierra_nevada_full_pan_00.png",
+        "full_p10": "paper/figures/raw/pd_sierra_nevada_full_pan_p10.png",
+        "ldi_p10": "paper/figures/raw/pd_sierra_nevada_baseline_ldi_pan_p10.png"
+      }
+    },
+    "the_oxbow": {
+      "metadata": {
+        "id": "the_oxbow",
+        "title": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow)",
+        "artist": "Thomas Cole",
+        "year": "1836",
+        "museum": "Metropolitan Museum of Art",
+        "license": "Public Domain (CC0 / PD-US-expired / PD-Art-100)",
+        "commons_file": "Cole Thomas The Oxbow (The Connecticut River near Northampton 1836).jpg",
+        "commons_url": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Oxbow_(The_Connecticut_River_near_Northampton_1836).jpg",
+        "notes": "Oil-on-canvas landscape (~1.48:1) with dramatic dark foreground cliff/trees, valley midground, distant hills.",
+        "path": "benchmarks/dataset/public_domain/the_oxbow.png",
+        "resolved_download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Cole_Thomas_The_Oxbow_%28The_Connecticut_River_near_Northampton_1836%29.jpg/1280px-Cole_Thomas_The_Oxbow_%28The_Connecticut_River_near_Northampton_1836%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+        "size": [
+          1024,
+          696
+        ],
+        "aspect_ratio": 1.471,
+        "sha256": "aac95c9eba5ce8ed72389a934248e541d3c7c76cdd02e614b0b6a403ebd7882d"
+      },
+      "ours": {
+        "layers": 5,
+        "total_tris": 2580,
+        "total_verts": 0,
+        "glb_size_kb": 5372.1,
+        "timings_s": {
+          "depth": 1.436,
+          "depth_includes_cold_model_load": false,
+          "segment": 0.443,
+          "vectorize_and_inpaint": 7.703,
+          "blender_build": 7.678,
+          "total_post_depth": 15.824
+        },
+        "blender_build_rss_mb": 279.37,
+        "pan_camera": {
+          "pivot_layer_index": 1,
+          "pivot_layer_id": "layer_01_playable_terrain",
+          "pivot_y_m": 2.3084,
+          "orbit_radius_m": 12.0306,
+          "camera_base_y_m": -9.7222,
+          "camera_z_m": 3.3984,
+          "lens_mm": 35.0,
+          "sensor_width_mm": 36.0
+        },
+        "gaps_by_angle": {
+          "0": {
+            "total_gap_pct": 1.453,
+            "border_gap_pct": 0.376,
+            "interior_gap_pct": 1.077
+          },
+          "-10": {
+            "total_gap_pct": 13.783,
+            "border_gap_pct": 11.753,
+            "interior_gap_pct": 2.029
+          },
+          "10": {
+            "total_gap_pct": 11.893,
+            "border_gap_pct": 6.362,
+            "interior_gap_pct": 5.531
+          },
+          "-15": {
+            "total_gap_pct": 18.812,
+            "border_gap_pct": 16.56,
+            "interior_gap_pct": 2.252
+          },
+          "15": {
+            "total_gap_pct": 16.459,
+            "border_gap_pct": 13.114,
+            "interior_gap_pct": 3.345
+          }
+        },
+        "gaps_symmetric": {
+          "0": {
+            "total_gap_pct": 1.453,
+            "border_gap_pct": 0.376,
+            "interior_gap_pct": 1.077
+          },
+          "10": {
+            "total_gap_pct": 12.838,
+            "border_gap_pct": 9.058,
+            "interior_gap_pct": 3.78
+          },
+          "15": {
+            "total_gap_pct": 17.636,
+            "border_gap_pct": 14.837,
+            "interior_gap_pct": 2.798
+          }
+        }
+      },
+      "dense_depth_baseline": {
+        "grid_dims": [
+          256,
+          174
+        ],
+        "total_tris": 84404,
+        "tri_reduction_vs_256grid": 32.71,
+        "gaps_by_angle": {
+          "0": {
+            "total_gap_pct": 5.171,
+            "border_gap_pct": 4.593,
+            "interior_gap_pct": 0.578
+          },
+          "-10": {
+            "total_gap_pct": 15.844,
+            "border_gap_pct": 11.85,
+            "interior_gap_pct": 3.994
+          },
+          "10": {
+            "total_gap_pct": 15.424,
+            "border_gap_pct": 8.939,
+            "interior_gap_pct": 6.485
+          },
+          "-15": {
+            "total_gap_pct": 20.23,
+            "border_gap_pct": 16.754,
+            "interior_gap_pct": 3.476
+          },
+          "15": {
+            "total_gap_pct": 19.454,
+            "border_gap_pct": 12.27,
+            "interior_gap_pct": 7.184
+          }
+        },
+        "gaps_symmetric": {
+          "0": {
+            "total_gap_pct": 5.171,
+            "border_gap_pct": 4.593,
+            "interior_gap_pct": 0.578
+          },
+          "10": {
+            "total_gap_pct": 15.634,
+            "border_gap_pct": 10.395,
+            "interior_gap_pct": 5.24
+          },
+          "15": {
+            "total_gap_pct": 19.842,
+            "border_gap_pct": 14.512,
+            "interior_gap_pct": 5.33
+          }
+        }
+      },
+      "renders": {
+        "source": "paper/figures/raw/pd_the_oxbow_source.png",
+        "full_00": "paper/figures/raw/pd_the_oxbow_full_pan_00.png",
+        "full_p10": "paper/figures/raw/pd_the_oxbow_full_pan_p10.png",
+        "ldi_p10": "paper/figures/raw/pd_the_oxbow_baseline_ldi_pan_p10.png"
+      }
+    },
+    "wanderer_fog": {
+      "metadata": {
+        "id": "wanderer_fog",
+        "title": "Wanderer above the Sea of Fog (Der Wanderer \u00fcber dem Nebelmeer)",
+        "artist": "Caspar David Friedrich",
+        "year": "c. 1818",
+        "museum": "Hamburger Kunsthalle",
+        "license": "Public Domain (PD-US-expired / PD-Art-100)",
+        "commons_file": "Caspar David Friedrich - Wanderer above the sea of fog.jpg",
+        "commons_url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+        "notes": "Portrait aspect ratio (~0.78:1) oil painting with dark foreground rock/figure, misty crags, distant mountains.",
+        "path": "benchmarks/dataset/public_domain/wanderer_fog.png",
+        "resolved_download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/1280px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+        "size": [
+          800,
+          1024
+        ],
+        "aspect_ratio": 0.781,
+        "sha256": "4d387493a77ae358e34863960adb9bf946449e7de21149d3c8edb1072081c479"
+      },
+      "ours": {
+        "layers": 5,
+        "total_tris": 1428,
+        "total_verts": 0,
+        "glb_size_kb": 5864.8,
+        "timings_s": {
+          "depth": 1.294,
+          "depth_includes_cold_model_load": false,
+          "segment": 0.428,
+          "vectorize_and_inpaint": 7.057,
+          "blender_build": 6.645,
+          "total_post_depth": 14.13
+        },
+        "blender_build_rss_mb": 282.35,
+        "pan_camera": {
+          "pivot_layer_index": 1,
+          "pivot_layer_id": "layer_01_playable_terrain",
+          "pivot_y_m": 1.5823,
+          "orbit_radius_m": 11.3045,
+          "camera_base_y_m": -9.7222,
+          "camera_z_m": 6.4,
+          "lens_mm": 35.0,
+          "sensor_width_mm": 36.0
+        },
+        "gaps_by_angle": {
+          "0": {
+            "total_gap_pct": 0.092,
+            "border_gap_pct": 0.072,
+            "interior_gap_pct": 0.02
+          },
+          "-10": {
+            "total_gap_pct": 13.176,
+            "border_gap_pct": 10.674,
+            "interior_gap_pct": 2.501
+          },
+          "10": {
+            "total_gap_pct": 13.278,
+            "border_gap_pct": 10.759,
+            "interior_gap_pct": 2.518
+          },
+          "-15": {
+            "total_gap_pct": 19.2,
+            "border_gap_pct": 15.412,
+            "interior_gap_pct": 3.788
+          },
+          "15": {
+            "total_gap_pct": 19.482,
+            "border_gap_pct": 15.49,
+            "interior_gap_pct": 3.992
+          }
+        },
+        "gaps_symmetric": {
+          "0": {
+            "total_gap_pct": 0.092,
+            "border_gap_pct": 0.072,
+            "interior_gap_pct": 0.02
+          },
+          "10": {
+            "total_gap_pct": 13.227,
+            "border_gap_pct": 10.716,
+            "interior_gap_pct": 2.51
+          },
+          "15": {
+            "total_gap_pct": 19.341,
+            "border_gap_pct": 15.451,
+            "interior_gap_pct": 3.89
+          }
+        }
+      },
+      "dense_depth_baseline": {
+        "grid_dims": [
+          256,
+          328
+        ],
+        "total_tris": 165087,
+        "tri_reduction_vs_256grid": 115.61,
+        "gaps_by_angle": {
+          "0": {
+            "total_gap_pct": 1.66,
+            "border_gap_pct": 1.234,
+            "interior_gap_pct": 0.426
+          },
+          "-10": {
+            "total_gap_pct": 13.4,
+            "border_gap_pct": 10.393,
+            "interior_gap_pct": 3.007
+          },
+          "10": {
+            "total_gap_pct": 13.79,
+            "border_gap_pct": 10.551,
+            "interior_gap_pct": 3.239
+          },
+          "-15": {
+            "total_gap_pct": 18.719,
+            "border_gap_pct": 14.857,
+            "interior_gap_pct": 3.862
+          },
+          "15": {
+            "total_gap_pct": 19.42,
+            "border_gap_pct": 15.203,
+            "interior_gap_pct": 4.217
+          }
+        },
+        "gaps_symmetric": {
+          "0": {
+            "total_gap_pct": 1.66,
+            "border_gap_pct": 1.234,
+            "interior_gap_pct": 0.426
+          },
+          "10": {
+            "total_gap_pct": 13.595,
+            "border_gap_pct": 10.472,
+            "interior_gap_pct": 3.123
+          },
+          "15": {
+            "total_gap_pct": 19.07,
+            "border_gap_pct": 15.03,
+            "interior_gap_pct": 4.04
+          }
+        }
+      },
+      "renders": {
+        "source": "paper/figures/raw/pd_wanderer_fog_source.png",
+        "full_00": "paper/figures/raw/pd_wanderer_fog_full_pan_00.png",
+        "full_p10": "paper/figures/raw/pd_wanderer_fog_full_pan_p10.png",
+        "ldi_p10": "paper/figures/raw/pd_wanderer_fog_baseline_ldi_pan_p10.png"
+      }
+    }
+  }
+}

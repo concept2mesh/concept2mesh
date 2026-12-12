@@ -1,0 +1,17 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Method & $\Delta E_{76}$ & PSNR (dB) & SSIM \\
+    \midrule
+    No inpainting & 40.7 [32.8, 48.6] & 10.2 [8.4, 11.9] & 0.26 [0.21, 0.32] \\
+    Navier--Stokes & 11.0 [9.2, 12.9] & 19.6 [18.1, 21.2] & 0.52 [0.42, 0.61] \\
+    Telea & 11.0 [9.2, 12.7] & 19.7 [18.2, 21.2] & 0.52 [0.43, 0.61] \\
+    \midrule
+    Telea $-$ Navier--Stokes & $-$0.09 [$-$0.21, 0.02] & 0.11 [0.02, 0.19] & 0.007 [0.003, 0.010] \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recovery of known hidden pixels, mean [95\% interval] over the 10 scenes. Each scene contributes 30 random dark occluders (a branch-like ellipse plus a blob, 1.28\% of the image on average), removed by inpainting after growing the mask by 7\,px, as the pipeline does, with radius 7\,px. Scores are computed on the true pixels under the occluders and the intervals use the ten scene means (Student $t$, 9 degrees of freedom). Lower $\Delta E_{76}$ and higher PSNR and SSIM are better; the last row is the paired difference.}
+  \label{tab:gt_inpaint}
+\end{table}

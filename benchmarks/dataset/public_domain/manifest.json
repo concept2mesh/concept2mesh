@@ -1,0 +1,61 @@
+{
+  "paintings": [
+    {
+      "id": "sierra_nevada",
+      "title": "Among the Sierra Nevada, California",
+      "artist": "Albert Bierstadt",
+      "year": "1868",
+      "museum": "Smithsonian American Art Museum",
+      "license": "Public Domain (PD-US-expired / PD-Art-100)",
+      "commons_file": "Bierstadt - Among the Sierra Nevada Mountains - 1868.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg",
+      "notes": "Wide painterly landscape with foreground deer/trees, sunlit lake cliffs, and misty alpine peaks.",
+      "path": "benchmarks/dataset/public_domain/sierra_nevada.png",
+      "resolved_download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg/1280px-Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+      "size": [
+        1024,
+        614
+      ],
+      "aspect_ratio": 1.668,
+      "sha256": "98fe0a357af4b5f4a74b654103379e335c1db0c9ead525bacdae4fbd4be7a430"
+    },
+    {
+      "id": "the_oxbow",
+      "title": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow)",
+      "artist": "Thomas Cole",
+      "year": "1836",
+      "museum": "Metropolitan Museum of Art",
+      "license": "Public Domain (CC0 / PD-US-expired / PD-Art-100)",
+      "commons_file": "Cole Thomas The Oxbow (The Connecticut River near Northampton 1836).jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Oxbow_(The_Connecticut_River_near_Northampton_1836).jpg",
+      "notes": "Oil-on-canvas landscape (~1.48:1) with dramatic dark foreground cliff/trees, valley midground, distant hills.",
+      "path": "benchmarks/dataset/public_domain/the_oxbow.png",
+      "resolved_download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Cole_Thomas_The_Oxbow_%28The_Connecticut_River_near_Northampton_1836%29.jpg/1280px-Cole_Thomas_The_Oxbow_%28The_Connecticut_River_near_Northampton_1836%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+      "size": [
+        1024,
+        696
+      ],
+      "aspect_ratio": 1.471,
+      "sha256": "aac95c9eba5ce8ed72389a934248e541d3c7c76cdd02e614b0b6a403ebd7882d"
+    },
+    {
+      "id": "wanderer_fog",
+      "title": "Wanderer above the Sea of Fog (Der Wanderer \u00fcber dem Nebelmeer)",
+      "artist": "Caspar David Friedrich",
+      "year": "c. 1818",
+      "museum": "Hamburger Kunsthalle",
+      "license": "Public Domain (PD-US-expired / PD-Art-100)",
+      "commons_file": "Caspar David Friedrich - Wanderer above the sea of fog.jpg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+      "notes": "Portrait aspect ratio (~0.78:1) oil painting with dark foreground rock/figure, misty crags, distant mountains.",
+      "path": "benchmarks/dataset/public_domain/wanderer_fog.png",
+      "resolved_download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/1280px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+      "size": [
+        800,
+        1024
+      ],
+      "aspect_ratio": 0.781,
+      "sha256": "4d387493a77ae358e34863960adb9bf946449e7de21149d3c8edb1072081c479"
+    }
+  ]
+}

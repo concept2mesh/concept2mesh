@@ -1,0 +1,27 @@
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}rrrrrrrr@{}}
+    \toprule
+    & & & & \multicolumn{1}{c}{$0^\circ$} & \multicolumn{2}{c}{$\pm15^\circ$} & \\
+    \cmidrule(lr){5-5} \cmidrule(lr){6-7}
+    Grid & Tear & Tris & $\times$ ours & Total & Total & Interior & Ours lower \\
+    \midrule
+    ours & -- & 3,228 & 1.0 & 1.0 & 17.2 & 1.88 & -- \\
+    128$\times$72 & 2.5\% & 14,029 & 4.4 & 23.8 & 33.5 & 4.74 & 9/10 \\
+    128$\times$72 & 4.5\% & 15,845 & 5.0 & 13.9 & 24.8 & 5.44 & 10/10 \\
+    128$\times$72 & 9\% & 17,005 & 5.3 & 7.7 & 19.7 & 3.38 & 9/10 \\
+    \midrule
+    256$\times$144 & 2.5\% & 65,188 & 20.3 & 11.4 & 22.6 & 4.92 & 10/10 \\
+    256$\times$144 & 4.5\% & 68,184 & 21.1 & 7.4 & 19.7 & 3.65 & 10/10 \\
+    256$\times$144 & 9\% & 70,190 & 21.7 & 4.7 & 17.9 & 3.11 & 8/10 \\
+    \midrule
+    512$\times$288 & 2.5\% & 277,408 & 85.7 & 5.8 & 19.1 & 4.03 & 10/10 \\
+    512$\times$288 & 4.5\% & 282,502 & 87.4 & 4.1 & 18.0 & 3.23 & 9/10 \\
+    512$\times$288 & 9\% & 286,816 & 88.9 & 2.7 & 16.3 & 2.83 & 8/10 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The dense depth mesh at three grid sizes and three tearing thresholds (share of the depth span), median over the ten scenes; percentages are the uncovered share of the viewport as in Table~\ref{tab:ablation}. The ratio column is the dense mesh's triangle count divided by ours, and the last column counts the scenes in which ours leaves fewer interior cracks at $\pm15^\circ$. These renders used 4 samples per pixel instead of 8, so the $256\times144$, 4.5\% row differs slightly from Table~\ref{tab:ablation}.}
+  \label{tab:basesweep}
+\end{table}

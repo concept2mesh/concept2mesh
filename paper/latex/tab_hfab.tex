@@ -1,0 +1,18 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Mean over meshes} & \multicolumn{2}{c}{Median over meshes} \\
+    \cmidrule(lr){2-3} \cmidrule(l){4-5}
+    Height rule & IoU & Depth error (m) & IoU & Depth error (m) \\
+    \midrule
+    Silhouette only, $h=p$ & 0.891 & 0.108 & 0.915 & 0.047 \\
+    Blend (default), $0.6\,p+0.4\,R\sqrt{p}$ & 0.889 & 0.103 & 0.891 & 0.069 \\
+    Depth, tapered, $R\sqrt{p}$ & 0.867 & 0.125 & 0.840 & 0.106 \\
+    Depth, untapered, $R$ & 0.878 & 0.118 & 0.859 & 0.105 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Four height rules on the five reference meshes, scored as in Figure~\ref{fig:envelope} and averaged over azimuths from $0^\circ$ to $90^\circ$. $p$ is the silhouette profile and $R$ the estimated depth relief. The relief is estimated from untextured grey renders of the meshes.}
+  \label{tab:hfab}
+\end{table}

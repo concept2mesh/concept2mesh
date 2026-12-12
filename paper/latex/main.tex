@@ -1,0 +1,415 @@
+% concept2mesh -- JCGT manuscript (category: Implementation and case studies). TRIAL DRAFT, see the box on page 1.
+% Class files (jcgt.cls, jcgt.bst, ORCIDlogo.pdf) are the unmodified official template from jcgt.org.
+% Numbers come from paper/data/benchmark_results.json via paper/scripts/build_paper_assets.py (tables_generated.tex, facts.md).
+\documentclass{jcgt}
+\usepackage{booktabs}
+% lets TeX stretch the word spaces a little more instead of overfilling a line that holds unbreakable option names
+\setlength{\emergencystretch}{2em}
+
+\graphicspath{{../figures/}{../figures/diagrams/}{../figures/plots/}}
+
+% Pending figures draw a labelled box instead of failing the build; none may remain in a submitted PDF.
+\newcommand{\figplaceholder}[2]{%
+  \IfFileExists{../figures/diagrams/#1.pdf}{\includegraphics[width=\linewidth]{#1.pdf}}{%
+    \fbox{\parbox[c][#2][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\small\textbf{FIGURE PENDING:} \texttt{\detokenize{#1}}}}}}
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
+\setciteauthor{Mattar}
+\setcitetitle{concept2mesh: Layered 2.5D Parallax Stages and Relief Props from a Single Concept-Art Image on the CPU}
+\submitted{\today}
+% After acceptance the editor supplies these values; keep this line commented at submission.
+%\accepted{yyyy-mm-dd}{yyyy-mm-dd}{yyyy-mm-dd}{Editor Name}{volume}{issue}{1}{6}{yyyy}
+\seturl{http://jcgt.org/published/vol/issue/num/}
+
+\begin{document}
+
+\title{concept2mesh: Layered 2.5D Parallax Stages and\\Relief Props from a Single Concept-Art Image on the CPU}
+
+% Single-blind review: author names and affiliations are shown.
+\author{Romeo Mattar\\Independent researcher}
+
+\teaser{
+  \includegraphics[width=0.49\textwidth]{fig_teaser_00.png}\hfill
+  \includegraphics[width=0.49\textwidth]{fig_teaser_p10.png}
+  \caption{\label{fig:teaser}A generated meadow painting rebuilt by concept2mesh as five extruded layers, shown at the front view (left) and after a $10^\circ$ camera orbit (right). Dark grey marks viewport pixels that no layer covers, which at $10^\circ$ are mostly regions beyond the layer canvases at the left and right edges. Both frames are Cycles renders of the exported scene.}
+}
+
+\maketitle
+% \thispagestyle{firstpagestyle} is defined by jcgt.cls only inside \accepted{...} (jcgt.cls:63), so it is omitted at
+% submission, when \accepted stays commented out. Re-enable it together with \accepted after acceptance.
+
+\noindent\fbox{\parbox{0.97\textwidth}{\small\textbf{TRIAL DRAFT -- NOT FOR SUBMISSION.} Gates failed: no approved \texttt{spec.md}; \texttt{/review} not run; the repository is not yet populated or tagged and the Nano Banana terms for redistribution are unconfirmed; venue profile provisional (no JCGT corpus measured).}}
+
+\begin{abstract}
+\small
+Turning one piece of concept art into a layered parallax stage for a game engine takes manual cutting, hole filling and tagging. concept2mesh is an open-source command-line tool that does this on a CPU and also turns isolated objects into relief props. Monocular depth is clustered into five layers, each traced into a low-vertex polygon, and an editable JSON manifest drives a headless Blender build that exports glTF with colliders and layer metadata. Scaling each layer by its distance to the camera leaves a median of 1.0\% of the viewport uncovered at the front view, and inpainting keeps foreground colour off the deeper layers. On ten generated images the pipeline takes a median of 16\,s once the depth model is loaded and yields a median of 3,228 triangles, 21 times fewer than a dense depth mesh, which has more interior cracks on every scene at a $\pm15^\circ$ orbit. About 15\% of the viewport still lies beyond the layer canvases at that angle. The exported files import into Godot 4.8 with collision shapes. Six relief props are watertight but thin from the side. We compared no learned method; the ten benchmark images are generated, and three public-domain paintings were checked separately. Code and benchmark are MIT licensed.
+\end{abstract}
+
+%-------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:introduction}
+
+Cutting a painting into parallax layers by hand is slow, and much of the time goes into pixels that nobody sees at first. Every layer has to be traced, pushed back to the right distance, and given a plausible texture behind whatever stood in front of it. Skip that last step and the first camera move shows a ghost of the foreground on the layer behind, or a hairline gap where two layers meet. Props that follow painted silhouettes need the same care, plus a thickness and a collision shape. None of this is hard to do once, but each step fails in a way that only appears when the camera moves, and each one has to be repeated whenever the painting changes.
+
+Learned single-image methods address the view-synthesis half of this problem. Layered depth images, multiplane images, layered depth inpainting and the 3D Ken Burns effect all produce plausible novel views from one picture \citep{Shade:1998:LDI,Zhou:2018:SM,Shih:2020:3DP,Niklaus:2019:3DKB}. They aim at rendered views. They do not produce a handful of low-triangle layers with colliders and per-layer metadata that an artist can edit, and the fill depends on trained networks. We did not compare against them (Section~\ref{sec:limitations}).
+
+concept2mesh makes the opposite trade-off. It runs on a CPU, uses classical image processing wherever a learned model is not needed, and writes an editable intermediate file between the vision stages and the 3D assembly. A validated JSON manifest describes the scene, so an edit to extrusion, colour, role or collider is rebuilt in seconds without repeating depth estimation. Each depth layer is scaled by its distance to the camera and gets its own inpainted texture, which reduces the two artefacts a naive stack of extruded layers shows. Standalone props are inflated from a single cut-out into a watertight shell with a fixed triangle budget and a bottom-centre pivot.
+
+This article is an implementation and case study, and its main contribution is measured behaviour. On ten generated images we quantify what the pipeline costs, compare it with a dense depth mesh built from the same depth map, and separate the uncovered viewport into cracks between layers and the view leaving the layer canvases. We also report where it breaks: the props at a side view, the texture on the back of a relief, and the limits of classical inpainting. The code, the manifest schema and the benchmark scripts that regenerate every number in this paper are released under the MIT licence (see the Index of Supplemental Materials).
+
+\subsection{Related Work}
+\label{sec:relatedwork}
+
+The closest alternatives are the learned methods above. Layered depth images store several depth samples per pixel \citep{Shade:1998:LDI}; multiplane images predict a stack of fronto-parallel RGBA planes \citep{Zhou:2018:SM}; \citet{Shih:2020:3DP} inpaint colour and depth behind depth discontinuities with learned networks; and \citet{Niklaus:2019:3DKB} combine learned depth and inpainting for a camera move from one image. We expect their fills to be better than ours on large occluded regions, since we use a classical inpainter \citep{Telea:2004:FMM}, but this is untested. Our implementation aims at a different output, an engine scene with few triangles, colliders and an editable file, and it needs no GPU; we did not test whether that is preferable to the methods above for any task. Mobile 3D-photo systems turn phone images into layered textured meshes \citep{Hedman:2018:Instant,Kopf:2020:OneShot}, and sketch-based modelling inflates a silhouette into a closed surface \citep{Igarashi:1999:Teddy,Dvoroznak:2020:MonsterMash}, which is the idea behind our relief props. We compared against neither. We use Depth Anything V2 for relative depth \citep{Yang:2024:DAV2} and compare Telea with Navier--Stokes inpainting \citep{Bertalmio:2001:NS}.
+
+%-------------------------------------------------------------------------
+\section{System Overview and the Scene Manifest}
+\label{sec:system}
+
+The tool has three commands used in this paper. \texttt{concept2mesh scene} runs four stages on a painting: depth estimation, depth-plane segmentation, vectorisation with manifest writing, and a headless Blender build that exports \texttt{scene.glb} and \texttt{scene.blend}. \texttt{concept2mesh build} repeats only the last stage from an existing manifest, and \texttt{concept2mesh prop} converts an isolated object into a relief prop (Section~\ref{sec:prop}). Figure~\ref{fig:pipeline} shows how the stages connect.
+
+A typical call is \texttt{concept2mesh scene painting.png -{}-out out/} or \texttt{concept2mesh prop crate.png -{}-out crate/}. The scene command takes \texttt{-{}-layers} (default 5, from 1 to 24), \texttt{-{}-world-width} (10.0\,m) and \texttt{-{}-depth-span} (8.0\,m). With \texttt{-{}-project-texture}, which is on by default, each layer's texture is mapped onto its geometry with planar UVs over the layer's frustum-scaled canvas, so the artwork stays aligned with the camera rays. The prop command takes \texttt{-{}-height} (2.0\,m), \texttt{-{}-thickness} (0.35\,m) and \texttt{-{}-target-tris} (2,500).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_architecture.pdf}
+  \caption{\label{fig:pipeline}Pipeline overview. (a) The scene command analyses the painting with CPU image processing, writes a JSON manifest with the layer outlines, depths, thicknesses, roles and textures, and builds the 3D layers in headless Blender. Stage times are medians of five runs on the meadow scene. Only the manifest connects the two halves, so after an edit by an artist or a script the rebuild skips the analysis. (b) The prop command follows the same split: it cuts out the object, extends its edge colours, builds a height map from distance and depth, and inflates it into a closed mesh that is simplified in Blender and given a pivot and a collision shape.}
+\end{figure}
+
+The manifest is the contract between the computer-vision stages and Blender. It is a Pydantic model with a scene configuration (world width 10\,m, depth span 8\,m, shading parameters, style preset, engine target) and an ordered list of layers. Listing~\ref{lst:manifest} shows the configuration and the first two layers of the meadow scene as written by the tool. Because the Blender stage reads only the manifest, the SVG polygons and the textures, an edit followed by a rebuild skips depth estimation, segmentation and inpainting: on the meadow scene a rebuild costs one Blender build, 7.14\,s for the edit of Section~\ref{sec:edit} (median of five runs).
+
+\begin{lstlisting}[caption={Manifest of the meadow scene (excerpt, as written by the tool; paths and the last three layers omitted).}, label={lst:manifest}, float, basicstyle=\scriptsize\ttfamily]
+{ "schema_version": "1.0",
+  "image_size": {"width": 1024, "height": 572},
+  "config": {"world_width_meters": 10.0, "depth_span_meters": 8.0,
+             "roughness": 0.85, "metallic": 0.0, "flat_shading": true,
+             "frustum_scaling": true, "style": "seamless",
+             "engine": "generic"},
+  "layers": [
+    {"id": "layer_00_foreground_silhouette", "mean_depth": 0.2127,
+     "z_offset": 0.0, "extrude_depth": 0.03, "bevel_width": 0.0,
+     "base_color_hex": "#0B0C09", "role": "foreground_silhouette",
+     "collider": false, "vertex_count": 105, "contour_count": 4},
+    {"id": "layer_01_playable_terrain", "mean_depth": 0.4804,
+     "z_offset": 2.9547, "extrude_depth": 0.05, "bevel_width": 0.0,
+     "base_color_hex": "#0C0D0D", "role": "playable_terrain",
+     "collider": true, "vertex_count": 19, "contour_count": 1} ] }
+\end{lstlisting}
+
+%-------------------------------------------------------------------------
+\section{Parallax Scene Pipeline}
+\label{sec:scene}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_scene_stages.pdf}
+  \caption{\label{fig:scenestages}The meadow scene, stage by stage. (a) The painting. (b) The estimated depth, where light is far. (c) The rebuilt scene at the front view. Below, the five layers extracted from (b), from near to far; dark marks the pixels of each layer, and the label gives the number of polygon vertices the layer ends up with.}
+\end{figure}
+
+\subsection{Depth planes}
+Depth Anything V2 (small variant, run on the CPU) predicts relative disparity, which we invert and normalise to $[0,1]$ with 0 for the nearest surface. We cluster the normalised depth values of the image with one-dimensional k-means using k-means++ initialisation \citep{Arthur:2007:KMPP}, five attempts, at most 30 iterations and at most 50,000 sampled values, and assign each pixel to the nearest sorted centre. The default is five layers. Each class becomes a binary mask that is cleaned with a morphological opening and closing (elliptical kernel of $k=\max(3,\mathrm{round}(0.008\,s))$ pixels for a shorter image side of $s$ pixels, raised by one if even), and components smaller than 0.2\% of the image area (and at least 16\,px) are dropped. Layers are then sorted from near to far by median depth. The nearest layer is the foreground silhouette, the second nearest is the playable terrain and carries a collider flag, the farthest is the background and the rest are midground. Figure~\ref{fig:scenestages} shows these stages for the meadow scene.
+
+Every layer except the nearest is dilated by 4\,px so that a small camera move does not open hairline gaps where two layers meet. Dilation moves the polygon under the closer layer, so the deeper layer's texture would show the foreground there; Section~\ref{sec:inpaint} removes that.
+
+The clustering uses OpenCV's random number generator, whose state persists between calls. Early in this work, six identical calls in one process on the meadow depth map produced two different sets of masks, and the four ablation conditions of Section~\ref{sec:eval} could therefore have been built from different partitions. We now reset the generator to a fixed seed (20240) before every k-means call and keep a regression test that perturbs the generator state between calls.
+
+\subsection{Polygons, depth placement and extrusion}
+Each mask is traced with \texttt{findContours} in two-level mode, so interior holes such as arches are kept, and simplified with \texttt{approxPolyDP} using a tolerance of $\max(0.5\,\mathrm{px},\ \varepsilon\,P)$, where $P$ is the contour perimeter and $\varepsilon=0.002$ by default. The tolerance is a fraction of the perimeter, so the vertex count follows contour length and is independent of image size. On the meadow scene the five layers have 105, 19, 61, 40 and 54 vertices.
+
+Layer $i$ is placed at a depth offset $y_i$ (the manifest's \texttt{z\_offset}) obtained by mapping the layers' mean depths linearly onto the interval from 0 (nearest layer) to the depth span of 8\,m (farthest layer). Consecutive layers are kept apart by at least half the sum of their extrusion depths plus both bevel widths, so extruded slabs never intersect. The \lstinline{seamless} preset extrudes the four roles by 0.03, 0.05, 0.04 and 0.02\,m with no bevel, which yields thin parallax cards. The \lstinline{diorama} preset uses 0.15, 0.35, 0.25 and 0.05\,m with bevels of 0.012, 0.020 and 0.015\,m on the first three roles, which yields chunky shadow-box slabs.
+
+\subsection{Frustum scaling}
+\label{sec:frustum}
+A layer traced from the painting has the same canvas size whatever its depth. Seen through a perspective camera, a layer farther away therefore covers a smaller part of the image, and a stack of extruded layers fills only the middle of the frame. We scale each layer so that it subtends the same image-plane extent as the nearest layer. The camera uses a focal length $f=35$\,mm and a sensor width $b=36$\,mm and is placed so that the nearest layer, at depth offset $y_0$, exactly spans the world width $w$:
+\begin{equation}
+  c_y = y_0 - w\,\frac{f}{b}, \qquad
+  d_\mathrm{ref} = y_0 - c_y, \qquad
+  s_i = \max\!\left(0.05,\ \frac{|y_i - c_y|}{d_\mathrm{ref}}\right).
+  \label{eq:frustum}
+\end{equation}
+Figure~\ref{fig:frustum} shows the geometry. For $w=10$\,m the camera is $9.72$\,m in front of the nearest layer, and the five meadow layers receive scales 1.00, 1.30, 1.43, 1.66 and 1.82. The floor of 0.05 guards against layers placed at or behind the camera. The scale is applied before extrusion and bevelling, so extrusion depths stay in metres. One Blender detail makes this work. Applying a scale to a curve object also multiplies every spline point's radius by $\sqrt{(s_x^2+s_y^2+s_z^2)/3}$, and with \lstinline{use_radius} enabled that radius scales extrusion and bevel, so layer thickness no longer matches the manifest. The Blender stage applies the scale first, resets every point's radius to 1 and sets \lstinline{use_radius} to false.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_frustum_scaling.pdf}
+  \caption{\label{fig:frustum}Top-down view of the camera frustum (schematic; the lateral axis is compressed). A layer traced from the painting has the same width $w$ at every depth (dark). Scaling it by $s_i=d_i/d_\mathrm{ref}$ lets it reach the frustum edges (blue extension). Layers 2 and 4 are from the meadow scene, with scales 1.43 and 1.82; for $w=10$\,m the camera is $d_\mathrm{ref}=9.72$\,m from layer 0.}
+\end{figure}
+
+\subsection{Per-layer occlusion inpainting}
+\label{sec:inpaint}
+For layer $i>0$ we form the union of the original (undilated) masks of layers $0,\dots,i-1$, dilate it with a 15\,px elliptical kernel (radius 7\,px) and fill those pixels of the source painting with Telea inpainting \citep{Telea:2004:FMM} using radius 7\,px. The result is the texture of layer $i$, so deeper layers sample plausible background where a closer layer stood, and the tucked-under border no longer shows foreground colour. Layer 0 keeps the source image. Figure~\ref{fig:occluder} shows the steps for one layer. Inpainting is the largest stage of the pipeline (Table~\ref{tab:timing}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_inpaint_occluder.pdf}
+  \caption{\label{fig:occluder}Filling the pixels that closer layers hide, for layer 3 of the meadow scene. Left to right: the painting; the layers closer than layer 3 (dark); the same area grown by 7\,px, with the added ring in blue; and the texture assigned to layer 3 after Telea inpainting (radius 7\,px) has filled the grown area from its surroundings.}
+\end{figure}
+
+\subsection{Engine metadata}
+The exported glTF 2.0 file \citep{Khronos:2021:glTF} carries \lstinline{layer_id}, \lstinline{role}, \lstinline{collider}, \lstinline{z_offset}, \lstinline{mean_depth} and \lstinline{frustum_scale} for each layer as custom properties (extras). With the Godot target, the name of every layer flagged as a collider gets a \lstinline{-col} suffix, which Godot's importer uses to generate a collision shape while keeping the visible mesh \citep{Godot:2026:Suffix}. These two features are covered by unit tests, and Section~\ref{sec:godot} reports an import into Godot.
+
+%-------------------------------------------------------------------------
+\section{Relief Prop Pipeline}
+\label{sec:prop}
+
+A prop starts from an isolated object. Background removal runs \lstinline{rembg} on the CPU with the \lstinline{birefnet-general-lite} model \citep{Zheng:2024:BiRefNet}, falling back to \lstinline{u2net} \citep{Qin:2020:U2Net}; it is skipped when the input already has a clean alpha channel. The image is cropped to the foreground (alpha $\ge 128$) with a 16\,px transparent margin. To prevent coloured halos at the silhouette, the albedo is extended outward for up to 12 iterations of a $3\times3$ neighbour average, and any texel still uncovered receives the median foreground colour.
+
+Figure~\ref{fig:propstages} shows the intermediate images for the tree.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_prop_stages.pdf}
+  \caption{\label{fig:propstages}The tree prop, stage by stage. (a) The cut-out with its edge colours extended into the transparent margin. (b) The height map, where light is higher. (c) The rebuilt prop with the view turned by $20^\circ$.}
+\end{figure}
+
+Inflation uses a heightfield that blends a distance-transform profile with monocular depth. Let $D$ be the Euclidean distance transform of the foreground mask normalised to $[0,1]$ and $p=\sqrt{D}$, which rounds the silhouette like a pillow. If depth is available, $R\in[0,1]$ is the Depth Anything relief of the cut-out, normalised by its 2nd and 98th foreground percentiles, and the height is
+\begin{equation}
+  h = 0.60\,p + 0.40\,R\sqrt{p},
+  \label{eq:height}
+\end{equation}
+so that the depth term vanishes at the silhouette. The field is blurred with a Gaussian of $\sigma=\max(1,\,0.008\,\min(H,W))$ pixels, multiplied by the mask, normalised by its peak and stored as a 16-bit PNG. If depth is unavailable the height is $p$ alone.
+
+Figure~\ref{fig:propheight} shows the height profile and the resulting shell for the lantern. The shell is built on a grid with 128 cells along the longer image side. A cell is kept when its bilinear alpha is at least 0.5, and $2\times2$ checkerboard configurations are filled in (up to 8 passes) so that every boundary vertex has exactly two boundary edges. Front and back vertices are placed at $y=\mp\max(\delta,\ \tfrac12 t\,h)$ in local units, where $t$ is the requested thickness and $\delta=\max(1.5\times10^{-3},\ 0.04\cdot\tfrac12 t)$ keeps the two surfaces apart along the rim; every exposed perimeter edge is closed by a ribbon quad. Two Laplacian smoothing passes (factor 0.35) round the staircase silhouette, and a collapse decimation with UVs preserved brings the mesh to the target triangle count (2,500 in all our experiments). Weighted normals and smooth shading follow, the mesh is scaled uniformly to the requested height, and its origin is moved to the bottom centre ($X=Y=0$, $Z_{\min}=0$). For Godot a convex-hull collider is added. If its hull has more than 66 vertices, 66 are kept by farthest-point sampling and the hull is recomputed, so that the collider has at most 128 triangles; it is then an inner approximation, because the dropped vertices lie outside it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_heightfield_real.pdf}
+  \caption{\label{fig:propheight}Height profile and shell of the lantern prop. (a) The albedo and the image row that is plotted. (b) Height along that row, relative to the peak over the whole prop: the silhouette-only profile $p$ (dashed) and the height stored in the height map, which adds the depth relief $R$ of the cut-out as $h=0.60\,p+0.40\,R\sqrt{p}$ and is then blurred (blue). (c) The shell this height gives along the same row at true size, before smoothing and decimation: the front and back surfaces mirror each other and stay a small offset apart at the rim.}
+\end{figure}
+
+The back of the shell mirrors the front geometry and reuses the front planar UV mapping, so the texture on the back is the front texture projected along the depth axis.
+%-------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Setup}
+\label{sec:setup}
+All runs used one machine: an AMD64 Family 25 Model 68 CPU with 16 logical cores and no GPU, Windows 11, Python 3.12.13, Blender 5.2.2, PyTorch 2.15.0 (CPU), OpenCV 5.1.0.95, \lstinline{rembg} 2.0.92 and the Depth Anything V2 small checkpoint (\path{depth-anything/Depth-Anything-V2-Small-hf}, revision \lstinline{5426e4f0}). The run is recorded in \lstinline{paper/data/benchmark_results.json} together with a SHA-256 of the source tree (\lstinline{9da80941...}) and the package versions; this file, the renders and the script that regenerates them are part of the supplemental material (see the Index of Supplemental Materials).
+
+\emph{Data.} The benchmark has ten scenes, six props and five reference meshes. Two scenes (\emph{meadow} and \emph{storm}) are $1024\times572$ pixels and eight (\emph{cave arch}, \emph{cyber alley}, \emph{desert ruins}, \emph{snow bridge}, \emph{castle hall}, \emph{coral reef}, \emph{autumn forest} and \emph{volcano citadel}) are $1024\times576$. The props are a tree, a lantern, a shield, a potion bottle and a chest, all images, and a crystal that the benchmark script draws procedurally. The reference meshes are a boulder, Suzanne with two subdivision levels, a torus arch, a lantern and a column, created in Blender with a fixed seed. Every scene image and every prop image except the crystal was produced by an image generator (Google Nano Banana, used through the Antigravity image-generator tool, which reports a product name but no checkpoint identifier or seed). Eight scenes and four props were generated once each on 12~December 2026, and none was regenerated or dropped; their prompts are listed in the provenance file of the supplemental material. Each of the eight scene prompts we kept asks for a dark foreground, a lit midground and a hazy background with "clear" or "strong multi-plane depth separation". That wording favours a layer-based method, so these scenes are probably easier than typical concept art. The meadow, storm and tree images come from an earlier use of the same generator, and their prompts and dates were not kept. The images are released with the benchmark under CC~BY~4.0, and Google's terms govern the generated outputs.
+
+With ten scenes we report medians and ranges and run no significance test beyond one sign test. We did not preregister any hypothesis, and some metrics took their final form after the first runs (see the changes listed below). The scenes cover caves, an alley, desert ruins, a mountain gorge, two interiors, an underwater trench, a forest and a volcano, but they were picked for variety and are not a random sample, so the ranges describe these ten images only. Timing uses one discarded warm-up followed by five timed repeats of the complete pipeline; ablation variants, the dense baseline and the cut-out step were run once. Pan renders use Cycles on the CPU with 8 samples (4 in the baseline sweep and the painted images).
+
+\emph{Camera orbit.} A pan of angle $\theta$ is a camera orbit about the vertical axis through the second-nearest layer, at the radius of that layer, with the camera looking at the pivot point. A pure rotation would show no parallax. We render $0^\circ$ and $\pm5^\circ$, $\pm10^\circ$, $\pm15^\circ$ and average the two directions. A viewport pixel is \emph{uncovered} if its rendered alpha is below 0.5. An uncovered connected component that touches the viewport border is \emph{edge} exposure (the view has left the layer canvases); one that does not is an \emph{interior} crack between layers.
+
+We compare four conditions. \emph{Raw} uses neither frustum scaling nor dilation. \emph{Frustum scaling} adds scaling. \emph{Frustum + dilation} adds the 4\,px dilation, and the full pipeline adds per-layer Telea inpainting on top of that.
+
+\emph{Baseline.} As a comparison we built a dense depth mesh from the same depth map. A $256\times144$ grid of vertices is placed on the camera rays at the normalised depth of each grid point, triangles whose depth range exceeds 4.5\% of the depth span are removed so that foreground edges are not stretched over the background, and the source image is the texture. It is rendered with the same camera orbit. We wrote it for this comparison as a stand-in for displaced-mesh parallax; it does not reimplement a published method. We chose the grid size and the threshold ourselves and vary both in the sweep of Table~\ref{tab:basesweep}.
+
+The first runs of this benchmark exposed several problems that we fixed before the results reported here. The k-means seeding was unpinned (Section~\ref{sec:scene}). A mesh audit of the first-pass props found boundary and non-manifold edges (tree: 820 and 508; crystal: 234 and 120), caused by zero-thickness seams that collapsed during welding and decimation; the shell construction of Section~\ref{sec:prop} (rim offset, checkerboard repair, perimeter ribbons) was written in response. The first memory figures were also a lifetime peak of the parent process and are now measured per stage in subprocesses. A later run stopped on the benchmark's own check that colliders stay within 128 triangles, because the crystal's convex hull had 183; the collider is now an inner approximation capped at 128. The inpainting test was first run with three fixed occluders per image and a mask growth of 4\,px, unlike the pipeline's 7\,px, so we replaced it by the randomised test of Section~\ref{sec:evalinpaint}. The watertightness reported below is therefore a property of the repaired construction; we did not discover it independently.
+
+\subsection{Frame coverage and layer cracks}
+\input{tab_ablation.tex}
+Table~\ref{tab:ablation} gives medians over the ten scenes and Figure~\ref{fig:pan} shows the meadow. Without frustum scaling the deeper layers shrink, and a median of 51.8\% of the viewport (range 43.7 to 56.5\%) is uncovered at the front view. Scaling brings that to a median of 3.5\% and dilation to 1.0\% (at most 4.8\%). Scaling alone is not always enough: on the desert-ruins scene it leaves 27.1\% uncovered at the front view, and the 4\,px dilation of the non-nearest layers brings that to 1.2\%.
+
+Dilation lowers interior cracks on most scenes, but not on all of them. At $\pm15^\circ$ the median interior share falls from 2.45\% to 1.88\%, a median reduction of 38\% per scene; the change over the scenes ranges from a 64\% reduction to a 22\% increase, and at $\pm10^\circ$ one scene gets 52\% worse. For the full pipeline the median interior share is 0.56\% at the front view, 1.99\% at $\pm5^\circ$, 2.66\% at $\pm10^\circ$ and 1.88\% at $\pm15^\circ$, and the largest value on any scene and angle is 5.2\% (at $\pm5^\circ$). The autumn-forest scene, which also has the most triangles (6,544), reaches 4.4\% at $\pm15^\circ$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_gap_by_angle.pdf}
+  \caption{\label{fig:gapangle}Uncovered viewport against camera orbit angle over the ten scenes: median (marker) and interquartile range (bar) for each condition and for the dense depth mesh. (a)~All uncovered pixels. (b)~Only the cracks between layers; the unscaled stack is left out because it leaves half the frame empty. At every angle the median of our pipeline is below that of the dense mesh in both panels.}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{@{}r ccc@{}}
+    & $-15^\circ$ & $0^\circ$ & $+15^\circ$ \\
+    \raisebox{0.8cm}{\scriptsize Raw} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_raw_m15.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_raw_00.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_raw_p15.png}\\
+    \raisebox{0.8cm}{\scriptsize Frustum$+$dil.} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_frustum_only_m15.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_frustum_only_00.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_frustum_only_p15.png}\\
+    \raisebox{0.8cm}{\scriptsize Full} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_full_m15.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_full_00.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_full_p15.png}\\
+    \raisebox{0.8cm}{\scriptsize Dense mesh} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_dense_m15.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_dense_00.png} & \includegraphics[width=0.28\linewidth]{fig_pan_meadow_dense_p15.png}\\
+  \end{tabular}
+  \caption{\label{fig:pan}Meadow scene under camera orbits of $-15^\circ$, $0^\circ$ and $+15^\circ$ for three conditions and the dense depth mesh. Dark grey marks uncovered viewport pixels. Without frustum scaling the stack fills only the middle of the frame; with it, the uncovered area at $\pm15^\circ$ lies at the viewport edges. The dense mesh covers the same view with about 63 times as many triangles on this scene.}
+\end{figure}
+
+Edge exposure grows by a median of 0.99 percentage points per degree (range 0.77 to 1.27) and reaches a median of 15.3\% (range 11.8 to 19.5\%) at $\pm15^\circ$, which is a median of 89\% of all uncovered pixels (range 73 to 97\%). On most scenes the usable orbit range therefore depends on how much empty border the application accepts, far more than on cracks between layers; on the scene at the low end of that range, cracks make up more than a quarter of the uncovered area. Frustum + dilation and the full pipeline have identical coverage by construction, since inpainting only changes texture colour. A coverage metric cannot rate inpainting, so Section~\ref{sec:evalinpaint} uses a different test.
+
+\emph{Against a dense mesh.} The dense depth mesh has a median of 68,184 triangles, 21 times our median of 3,228 (the ratio ranges from 9.7 to 63.3), and Table~\ref{tab:perscene} lists every scene. On all ten scenes it leaves more interior cracks at $\pm15^\circ$ than our pipeline (median 3.86\% against 1.88\%; a two-sided sign test gives $p=0.002$, which we read as descriptive for ten hand-picked scenes) and a larger total uncovered area (19.8\% against 17.2\%). At the front view it already leaves a median of 7.4\% uncovered, because torn triangles open holes before the camera moves. The comparison has limits, because the baseline is a mesh we built ourselves, so we varied its two parameters (Table~\ref{tab:basesweep}). Across grids from $128\times72$ to $512\times288$ and tearing thresholds from 2.5\% to 9\% of the depth span, the dense mesh has a median of 14,029 to 286,816 triangles, between 4.4 and 88.9 times ours. Its median interior share at $\pm15^\circ$ stays between 2.83\% and 5.44\%, above our 1.88\%, and ours is lower on 8 to 10 of the ten scenes in every setting. Coarser grids and tighter tearing leave more of the front view uncovered, up to a median of 23.8\% against our 1.0\%. Total coverage at $\pm15^\circ$ is closer. Only the finest grid with the loosest threshold, at 286,816 triangles, leaves less of the viewport uncovered than our pipeline does (16.3\% against 17.2\%).
+
+\input{tab_basesweep.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_tris_vs_cracks.pdf}
+  \caption{\label{fig:trisvscracks}Triangles against cracks between layers at $\pm15^\circ$, one point per scene and method: our pipeline (circles) and the dense depth mesh (squares). Table~\ref{tab:perscene} gives the pairs.}
+\end{figure}
+
+\input{tab_perscene.tex}
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular}{@{}ccc@{}}
+    \includegraphics[width=0.325\linewidth]{fig_gallery_storm.png} & \includegraphics[width=0.325\linewidth]{fig_gallery_cave_arch.png} & \includegraphics[width=0.325\linewidth]{fig_gallery_cyber_alley.png}\\
+    {\small storm} & {\small cave arch} & {\small cyber alley}\\[3pt]
+    \includegraphics[width=0.325\linewidth]{fig_gallery_desert_ruins.png} & \includegraphics[width=0.325\linewidth]{fig_gallery_snow_bridge.png} & \includegraphics[width=0.325\linewidth]{fig_gallery_castle_hall.png}\\
+    {\small desert ruins} & {\small snow bridge} & {\small castle hall}\\[3pt]
+    \includegraphics[width=0.325\linewidth]{fig_gallery_coral_reef.png} & \includegraphics[width=0.325\linewidth]{fig_gallery_autumn_forest.png} & \includegraphics[width=0.325\linewidth]{fig_gallery_volcano_citadel.png}\\
+    {\small coral reef} & {\small autumn forest} & {\small volcano citadel}\\
+  \end{tabular}
+  \caption{\label{fig:gallery}The other nine scenes, rebuilt by the full pipeline and rendered at a $10^\circ$ orbit (the meadow is in Figures~\ref{fig:teaser} and~\ref{fig:pan}). Dark grey marks uncovered viewport pixels. The scenes range from open landscapes to interiors, an underwater trench and a rainy alley.}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular}{@{}rcc@{}}
+    & Ours & Dense depth mesh \\
+    \raisebox{0.9cm}{\small storm} & \includegraphics[width=0.4\linewidth]{fig_gallery_storm.png} & \includegraphics[width=0.4\linewidth]{fig_gallery_dense_storm.png}\\
+    \raisebox{0.9cm}{\small cave arch} & \includegraphics[width=0.4\linewidth]{fig_gallery_cave_arch.png} & \includegraphics[width=0.4\linewidth]{fig_gallery_dense_cave_arch.png}\\
+    \raisebox{0.9cm}{\small cyber alley} & \includegraphics[width=0.4\linewidth]{fig_gallery_cyber_alley.png} & \includegraphics[width=0.4\linewidth]{fig_gallery_dense_cyber_alley.png}\\
+  \end{tabular}
+  \caption{\label{fig:densecmp}Our pipeline (left) and the dense depth mesh (right) at a $10^\circ$ orbit on three scenes. The dense mesh uses 21 to 44 times as many triangles on these scenes, and its $256\times144$ grid gives stair-stepped silhouettes and breaks up thin structures such as the cables in the alley. Our pipeline keeps clean silhouettes, but the edge of a layer canvas is visible in both.}
+\end{figure}
+
+\subsection{Painted images}
+\label{sec:painted}
+The ten benchmark scenes are generated, so we also ran the scene pipeline on three public-domain oil paintings: Bierstadt's \emph{Among the Sierra Nevada, California} (1868), Cole's \emph{The Oxbow} (1836) and Friedrich's \emph{Wanderer above the Sea of Fog} (c.~1818). A script in the repository fetches them from Wikimedia Commons, and the provenance file lists their file pages, museums and hashes. They add real brushwork, haze and, for the Friedrich, a portrait format ($800\times1024$). They are kept out of every median above, and three images do not make a sample. Table~\ref{tab:pd} and Figure~\ref{fig:paintings} give the results. Our pipeline again needs far fewer triangles (1,428 to 2,580 against 76,066 to 165,087) and leaves fewer interior cracks at $\pm15^\circ$ on all three, but the margin varies: 1.21\% against 3.22\% on the Bierstadt, 2.80\% against 5.33\% on the Cole, and only 3.89\% against 4.04\% on the Friedrich, where the dense mesh also leaves slightly less of the viewport uncovered (19.1\% against 19.3\%). On the Cole the dense mesh has fewer cracks at the front view (0.58\% against 1.08\%).
+
+\input{tab_pd.tex}
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular}{@{}rccc@{}}
+    & Painting & Ours & Dense mesh \\
+    \raisebox{0.8cm}{\small Bierstadt} & \includegraphics[height=2.15cm]{fig_pd_sierra_nevada_source.png} & \includegraphics[height=2.15cm]{fig_pd_sierra_nevada_ours.png} & \includegraphics[height=2.15cm]{fig_pd_sierra_nevada_dense.png}\\
+    \raisebox{0.9cm}{\small Cole} & \includegraphics[height=2.15cm]{fig_pd_the_oxbow_source.png} & \includegraphics[height=2.15cm]{fig_pd_the_oxbow_ours.png} & \includegraphics[height=2.15cm]{fig_pd_the_oxbow_dense.png}\\
+    \raisebox{0.9cm}{\small Friedrich} & \includegraphics[height=2.15cm]{fig_pd_wanderer_fog_source.png} & \includegraphics[height=2.15cm]{fig_pd_wanderer_fog_ours.png} & \includegraphics[height=2.15cm]{fig_pd_wanderer_fog_dense.png}\\
+  \end{tabular}
+  \caption{\label{fig:paintings}Three public-domain paintings (left), our pipeline at a $10^\circ$ orbit (middle) and the dense depth mesh at the same orbit (right). Dark grey marks uncovered viewport pixels. Albert Bierstadt, \emph{Among the Sierra Nevada, California}, 1868, Smithsonian American Art Museum; Thomas Cole, \emph{View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow)}, 1836, Metropolitan Museum of Art; Caspar David Friedrich, \emph{Wanderer above the Sea of Fog}, c.~1818, Hamburger Kunsthalle. Images from Wikimedia Commons, public domain.}
+\end{figure}
+
+\subsection{Inpainting against known pixels}
+\label{sec:evalinpaint}
+\input{tab_gt_inpaint.tex}
+Telea inpainting fills the pixels a layer hides, so its quality is only visible against known content. In every scene we paste 30 random dark occluders (a branch-like ellipse with a second blob, 1.28\% of the image on average), remove each by inpainting with radius 7\,px after growing the mask by 7\,px, as the pipeline does, and score the recovered pixels against the originals (Table~\ref{tab:gt_inpaint}). Without inpainting the mean colour difference $\Delta E_{76}$ (CIE76) is 40.7 (95\% interval over the ten scenes 32.8 to 48.6) and the mean peak signal-to-noise ratio (PSNR) is 10.2\,dB. With Telea they are 11.0 (9.2 to 12.7) and 19.7\,dB. Navier--Stokes inpainting \citep{Bertalmio:2001:NS} is nearly identical. The paired difference in $\Delta E_{76}$ (Telea minus Navier--Stokes) is $-0.09$ with an interval of $-0.21$ to $0.02$, which includes zero; PSNR and the structural similarity index (SSIM) \citep{Wang:2004:SSIM} favour Telea by 0.11\,dB and 0.007, and their intervals exclude zero. Pooling all 300 trials narrows the $\Delta E_{76}$ interval to $-0.17$ to $-0.02$, but trials in one scene share content, so we report intervals over scene means. Growing the mask by only 4\,px gives a mean $\Delta E_{76}$ of 10.0 for both methods and a paired difference of $-0.03$ ($-0.11$ to 0.06). We use Telea because it is never clearly worse, and the difference is too small to matter in practice. A $\Delta E_{76}$ of 11 is far from exact. What the fill buys is the removal of the dark foreground ghost; it does not restore the hidden painting. Figure~\ref{fig:plate} shows the filled texture of the deepest layer of the meadow.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{fig_plate_source.png}\hfill
+  \includegraphics[width=0.49\linewidth]{fig_plate_inpainted.png}
+  \caption{\label{fig:plate}Meadow. Source painting (left) and the texture assigned to the deepest layer after per-layer Telea inpainting (right). Pixels covered by closer layers, such as the character and the foreground grass, are filled from their surroundings; the fills are smooth and carry no detail.}
+\end{figure}
+
+\subsection{Cost}
+\label{sec:cost}
+\input{tab_timing.tex}
+Table~\ref{tab:timing} gives per-stage wall-clock time. Over the ten scenes the sum of stage medians is a median of 16.1\,s (range 13.4 to 19.3\,s) per image. Inpainting (7.35\,s, one fill for each layer except the nearest) and the Blender build (6.84\,s) dominate; depth estimation takes 1.63\,s, segmentation 0.32\,s and vectorisation 0.04\,s. The first depth call in a fresh process also loads the model: it took 25.7\,s on the meadow, which ran first, and 1.6 to 2.0\,s on the other scenes, where the model was already resident. Peak resident memory is 804 to 805\,MB in the depth stage and 82\,MB in the remaining Python stages (probed on the meadow and storm scenes only), a median of 272\,MB in the Blender build and a median of 347\,MB during rendering. The full scene has a median of 3,228 triangles (range 1,116 to 6,544) and a GLB file of a median 4,104\,KB (range 2,728 to 5,014\,KB), most of it the inpainted layer textures.
+
+\subsection{Editing the manifest}
+\label{sec:edit}
+To see what an edit costs, we changed the manifest of the meadow scene: we switched the style from \lstinline{seamless} to \lstinline{diorama}, set the engine target to Godot, moved the terrain layer from 2.95 to 2.20\,m, marked the second midground layer as a collider and set the extrusion and bevel of every layer. The rebuild ran only the Blender stage and skipped depth estimation, segmentation and inpainting. Five rebuilds took a median of 7.14\,s (IQR 0.62\,s), against 13.39\,s for the warm full pipeline on the same scene, and produced byte-identical GLB files. The triangle count rose from 1,116 to 2,912 with the thicker, bevelled slabs, and the file now carries two collider nodes (Figure~\ref{fig:edit}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{fig_case_before_p10.png}\hfill
+  \includegraphics[width=0.49\linewidth]{fig_case_after_p10.png}
+  \caption{\label{fig:edit}Meadow at a $10^\circ$ orbit before (left) and after (right) the manifest edit described in the text. Only the Blender stage was rerun.}
+\end{figure}
+
+\subsection{Engine import}
+\label{sec:godot}
+We first read the exported binary glTF files back. The meadow scene exported for Godot holds five meshes with embedded textures, and every layer node carries its identifier, role, collider flag, offset, mean depth and frustum scale as extras. The terrain collider is the 72-triangle terrain layer itself, whose node is named \path{layer_01_playable_terrain-col}; Godot's importer turns nodes with the \lstinline{-col} suffix into collision shapes \citep{Godot:2026:Suffix}. The lantern prop is different: it exports a 2,500-triangle mesh and a separate 128-triangle \lstinline{lantern-col} node. That checks the file contents but not an importer.
+
+We then opened the Godot project that the harness stages for the meadow scene and the lantern in Godot 4.8 on Windows, without converting anything by hand. The six embedded textures were extracted, the five layers stand upright and separated in depth, and the lantern sits with its bottom-centre pivot on the ground plane. The importer turned \path{layer_01_playable_terrain-col} into a \texttt{StaticBody3D} with a \texttt{CollisionShape3D} and kept the textured terrain mesh, and it built the same pair for the lantern's collider (Figure~\ref{fig:godot}). The lantern showed one problem. Its collider is a separate hull mesh named \path{lantern-col}, and Godot kept that untextured hull visible on top of the lantern until we hid it in the scene tree. For a separate collider mesh the \texttt{-colonly} suffix, which drops the mesh and keeps the shape, is the right choice. The version of the tool benchmarked here still writes \texttt{-col} for props. We checked the import by eye and ran no physics or collision queries in the engine.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[height=4.2cm]{fig_godot_view.jpg}\hfill
+  \includegraphics[height=4.2cm]{fig_godot_tree.png}
+  \caption{\label{fig:godot}The exported meadow scene and lantern after import into Godot 4.8. Left: the five layers and the lantern in the 3D viewport, with the terrain collision shape drawn as a blue-green wireframe; the lantern's untextured collider hull was hidden for this view. Right: the scene tree, where the importer added a \texttt{StaticBody3D} with a \texttt{CollisionShape3D} under the terrain layer and under the lantern.}
+\end{figure}
+
+\subsection{Parameters}
+\label{sec:params}
+\input{tab_sweeps.tex}
+We varied three parameters one at a time on four scenes (meadow, storm, cave arch and cyber alley); Table~\ref{tab:sweeps} gives the medians. The polygon tolerance $\varepsilon$ trades triangles for outline fidelity: from 0.001 to 0.010 the median triangle count falls from 3,320 to 834 and the median over scenes of the mean intersection over union between the traced polygons and the layer masks (averaged over the five layers of each scene) from 0.987 to 0.901. The default of 0.002 gives 2,246 triangles and an IoU of 0.975. Fewer layers give fewer cracks and fewer triangles at the price of fewer depth planes: three layers have a median interior share of 0.79\% at $\pm15^\circ$ (1,082 triangles), five have 1.00\% (2,246) and seven have 1.33\% (3,278). The number of layers is therefore a trade between parallax detail and triangle count; it does not remove artefacts. Ground layers, which extend the terrain and midground masks to the bottom edge, are off by default; turning them on lowers the median interior share at $\pm15^\circ$ from 1.00\% to 0.82\% and the median total uncovered area at $\pm10^\circ$ from 10.7\% to 8.2\%. Four scenes are too few to choose defaults from.
+
+\subsection{Reproducibility}
+Five repeats of the complete scene pipeline on the meadow image, including the depth model, produced byte-identical depth maps, manifests, mask sets and GLB files. This holds on one machine with one software stack; other hardware, other operating systems and other versions of PyTorch or the depth model were not tried, and we do not claim it for them. The pinned seed is a free parameter. Across ten seeds the layer areas take five distinct partitions, and the area of any layer differs by at most 0.58\% between seeds (per layer 0.018, 0.578, 0.473, 0.178 and 0.004\%).
+
+\subsection{Props}
+\label{sec:props-eval}
+\input{tab_props.tex}
+After the shell repair all six props are within the 2,500-triangle budget (five have 2,500 triangles and the chest 2,498), with zero boundary edges, zero non-manifold edges and a bottom-centre pivot at the origin (Table~\ref{tab:props}). Heights are 2.0\,m, except the tree at 2.5\,m, thicknesses are 0.40\,m (tree, lantern, shield) or 0.45\,m (crystal, potion, chest) against a default of 0.35\,m, and widths run from 1.24\,m (lantern) to 2.82\,m (chest). All six colliders reach the 128-triangle cap of Section~\ref{sec:prop}, so the identical counts tell us nothing about their shape. Background removal takes 32.5 to 87.7\,s per image and dominates preparation; the heightfield takes 0.5 to 3.4\,s and the Blender build 6.4 to 9.9\,s. The tree, the largest crop at $1632\times2011$, is the slowest at every step, and its Blender build peaks at 825\,MB against 240 to 301\,MB for the others. Each cut-out ran once and creates a new model session, so every cut-out time includes loading the model.
+
+Figure~\ref{fig:orbit} shows the failure modes. At $20^\circ$ and $45^\circ$ the silhouettes hold; the tree keeps its outline with faceted foliage. At $90^\circ$ every prop is a thin sliver, because a relief has no geometry behind the visible surface, and the texture is the front image smeared along the depth axis and mirrored. The tree, with its lacy outline, loses the most.
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{@{}r cccc@{}}
+    & $0^\circ$ & $20^\circ$ & $45^\circ$ & $90^\circ$ \\
+    \raisebox{0.6cm}{\scriptsize Tree} & \includegraphics[width=0.2\linewidth]{fig_orbit_tree_00.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_tree_20.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_tree_45.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_tree_90.png}\\
+    \raisebox{0.6cm}{\scriptsize Crystal} & \includegraphics[width=0.2\linewidth]{fig_orbit_crystal_00.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_crystal_20.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_crystal_45.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_crystal_90.png}\\
+    \raisebox{0.6cm}{\scriptsize Lantern} & \includegraphics[width=0.2\linewidth]{fig_orbit_lantern_00.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_lantern_20.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_lantern_45.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_lantern_90.png}\\
+    \raisebox{0.6cm}{\scriptsize Shield} & \includegraphics[width=0.2\linewidth]{fig_orbit_shield_00.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_shield_20.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_shield_45.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_shield_90.png}\\
+    \raisebox{0.6cm}{\scriptsize Potion} & \includegraphics[width=0.2\linewidth]{fig_orbit_potion_00.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_potion_20.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_potion_45.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_potion_90.png}\\
+    \raisebox{0.6cm}{\scriptsize Chest} & \includegraphics[width=0.2\linewidth]{fig_orbit_chest_00.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_chest_20.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_chest_45.png} & \includegraphics[width=0.2\linewidth]{fig_orbit_chest_90.png}\\
+  \end{tabular}
+  \caption{\label{fig:orbit}The six relief props at azimuths of $0^\circ$, $20^\circ$, $45^\circ$ and $90^\circ$ on a light grey backdrop. At $90^\circ$ every prop is a thin sliver with mirrored, smeared texture.}
+\end{figure}
+
+Figure~\ref{fig:envelope} measures the fidelity against five known meshes. The boulder keeps a silhouette IoU between 0.94 and 0.99 up to $90^\circ$, and its depth error rises from 0.032 to 0.071\,m for a true depth of 0.89\,m; the torus arch stays between 0.89 and 0.98 with a depth error of 0.039 to 0.051\,m (true depth 0.50\,m). The lantern falls from 0.95 at the source view to 0.87 at $45^\circ$ and 0.75 at $90^\circ$, and the column from 0.91 to 0.87 and 0.81. Suzanne is the hardest case: the IoU is 0.89 at the source view, 0.81 at $20^\circ$, 0.69 at $45^\circ$ and 0.63 at $60^\circ$, and the depth error is between 0.26 and 0.36\,m for a true depth of 1.68\,m. It drops below 0.80 between $20^\circ$ and $25^\circ$. We do not name a usable angle; the curves are in Figure~\ref{fig:envelope} and the right cut-off depends on the shape and on the application. The IoU below 1 at $0^\circ$ shows that the test itself is imperfect: the source image is orthographic and the evaluation camera is a perspective camera at 5\,m, and we did not separate that effect from the reconstruction error. The boulder and the torus arch are convex or nearly so, which makes them easy cases.
+
+The height field blends the silhouette profile with the estimated depth relief, using weights of 0.60 and 0.40 that we chose by eye. To see what the depth term buys, we rebuilt the five reference meshes with four height rules and scored them as above (Table~\ref{tab:hfab}). The blend is not a clear improvement over the silhouette profile alone. Its mean depth error is slightly lower (0.103\,m against 0.108\,m) and its mean IoU the same (0.889 against 0.891). It is better on three meshes (boulder, Suzanne and column) and worse on two (torus arch and lantern), and on the median mesh it does worse (0.069\,m against 0.047\,m). Untapered depth alone is the best rule for Suzanne (IoU 0.81, error 11\% of the true depth) and the worst for the lantern (27\%). Two caveats apply: the relief is estimated from untextured grey renders, which is not what the depth model sees on painted art, and five meshes are few. We keep the blend as the default, but we have not shown that it beats the simpler rule.
+
+\input{tab_hfab.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_envelope.pdf}
+  \caption{\label{fig:envelope}Relief props against five known meshes, each rendered from the front, rebuilt from that single image with the thickness set to the true depth, and compared with ray-cast silhouettes and depths from a perspective camera (50\,mm, 5\,m) orbiting at the given azimuth. (a)~Silhouette intersection over union. (b)~Depth error as a percentage of the mesh's true depth. The source image is orthographic and the evaluation camera is not, so the score at $0^\circ$ is not perfect.}
+\end{figure}
+
+%-------------------------------------------------------------------------
+\section{Limitations and Failure Cases}
+\label{sec:limitations}
+
+We tested ten scenes, six props and five reference meshes, mostly in one configuration, so the numbers show how the tool behaves on these inputs and do not predict performance elsewhere. Every scene image and every prop image except the crystal comes from one image generator and is not production concept art or a game asset, so the results say little about production material or other painting styles. The eight scene prompts we kept asked for clear depth separation, which favours a layered method and probably makes these scenes easier than typical concept art. The three public-domain paintings of Section~\ref{sec:painted} are old landscapes and too few to change that. No learned method ran on the same inputs, and the only baseline is a dense depth mesh that we built ourselves, at three grid sizes and three tearing thresholds. We expect learned inpainting to beat our fills on large or textured occlusions: the mean $\Delta E_{76}$ of 11.0 and the smear in Figure~\ref{fig:plate} are examples. Inpainting is also the slowest scene stage (7.35\,s of 16.1\,s), and we did not try it at reduced resolution or with a small learned inpainter on the CPU. Our inpainting test pastes synthetic dark occluders onto generated images, so it cannot say how the fills look under real occlusion, and the parameter sweeps cover only four scenes. Layer assignment relies on monocular depth and a hard one-dimensional slicing, which turns a sloping ground plane into a few flat cards. The first run in a process also pays about 26\,s and 805\,MB for the depth model.
+
+Cracks between layers do not go away. In the full pipeline they cover a median of 1.9\% of the viewport at $\pm15^\circ$ and up to 4.4\% on the busiest scene, and dilation made them worse on some scenes and angles. They are smaller than those of the dense baseline we built, but they stay visible. Edge exposure is the larger effect. A single image cannot show what lies beyond the canvas, a median of 15\% of the viewport is empty at $\pm15^\circ$, and the pipeline has no outpainting, so an application has to limit the camera, extend the layers or accept the border.
+
+Props have no geometry behind the visible surface. The back mirrors the front and reuses its texture, so side views show smeared, mirrored texture and almost no volume (Figure~\ref{fig:orbit}), and Suzanne's silhouette IoU is already 0.89 at the source view. The reference-mesh test also gives the reconstruction the true thickness of each mesh, which a user would not know. Background removal is the slowest prop step, 32.5 to 87.7\,s per image on the CPU, and those times are single runs that include loading the model. The collider is an inner approximation capped at 128 triangles and can sit inside the visible silhouette. The depth term of the height field showed no clear gain over the silhouette profile on the reference meshes (Section~\ref{sec:props-eval}).
+
+Layer base colours come from a small k-means over each layer's masked pixels and can be nearly black (the meadow terrain is \lstinline{#0C0D0D}). They colour only the side faces of extruded layers, which are barely visible in the \lstinline{seamless} preset and may matter more in \lstinline{diorama}. Unity, SAM~2 refinement and the ONNX depth backend are untested, ground filling was tried only in the four-scene sweep, and our engine test covers only Godot 4.8, by eye, without running any physics. Byte-identical output, including the depth model, was shown on one scene, one machine and one software stack.
+
+%-------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+concept2mesh turns one painting into a collider-tagged layered stage in a median of 16\,s on a CPU (warm, ten scenes) and one cut-out into a watertight relief of at most 2,500 triangles, and it makes every intermediate choice editable in a manifest. On the ten scenes tested, frustum scaling and dilation leave a median of 1.0\% of the viewport uncovered at the front view, the layers have fewer interior cracks at $\pm15^\circ$ than a dense depth mesh on every scene with a median of 21 times fewer triangles, and the orbit range is limited mostly by edge exposure of a median 15\% and less by cracks of a median 1.9\%. Still missing are a fill beyond the canvas edges, a comparison with a learned method, a physics test of the colliders and an import into engines other than Godot.
+
+\small
+\bibliographystyle{jcgt}
+\bibliography{refs}
+
+\section*{Index of Supplemental Materials}
+All supplemental material is in the project repository (\url{https://github.com/concept2mesh/concept2mesh}). The code and the procedural assets are released under the MIT licence and the dataset images and prompts under CC~BY~4.0.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \path{src/concept2mesh/}: the library and command-line tool.
+\item \path{benchmarks/run_benchmarks.py}: the main benchmark. Running \texttt{python benchmarks/run\_benchmarks.py} regenerates the scene, baseline, sweep, determinism, prop and reference-mesh results and renders.
+\item \path{benchmarks/run_inpaint_ci_study.py}, \path{benchmarks/run_ir_case_study.py}, \path{benchmarks/export_godot_demo.py}, \path{benchmarks/run_baseline_sweep.py}, \path{benchmarks/fetch_public_domain.py} and \path{benchmarks/run_public_domain_eval.py}: the randomised inpainting study, the manifest-edit experiment, the glTF audit and the Godot project used for the import test, the dense-mesh sweep and the painted-image check, each run on its own.
+\item \path{benchmarks/dataset/}: the generated images, and \path{PROVENANCE.md} with the verbatim prompts, hashes and terms. The meadow, storm and tree images are \path{target_R0_meadow.png}, \path{target_R3_storm.png} and \path{tree.jpeg} in the repository root.
+\item \path{paper/data/dataset_manifest.json}: the list of scenes and props with sizes, sources and licences.
+\item \path{paper/data/benchmark_results.json}, \path{baseline_sweep.json}, \path{public_domain_eval.json}, \path{inpaint_ci_study.json}, \path{ir_case_study.json} and \path{godot_glb_audit.json}: all measurements and the run environment.
+\item \path{paper/figures/raw/}: the Cycles renders and the Godot screenshots.
+\item \path{tests/}: the 15 unit and regression tests.
+\item \path{requirements-lock.txt}: the pinned package versions.
+\end{itemize}
+
+\section*{Author Contact Information}
+
+\hspace{-2mm}\begin{tabular}{p{0.47\textwidth}p{0.47\textwidth}}
+Romeo Mattar \newline
+Independent researcher \newline
+Nof HaGalil, Israel \newline
+\path{concept2mesh.tool@gmail.com}
+&
+\end{tabular}
+
+\afterdoc
+
+\end{document}

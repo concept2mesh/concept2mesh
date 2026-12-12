@@ -1,0 +1,238 @@
+{
+  "case_study": "deterministic_json_ir_iteration",
+  "scene": "meadow",
+  "cv_reinference_performed": false,
+  "edits_applied": {
+    "config.style": [
+      "seamless",
+      "diorama"
+    ],
+    "config.engine": [
+      "generic",
+      "godot"
+    ],
+    "layer_01_playable_terrain.z_offset": [
+      2.9547,
+      2.2
+    ],
+    "layer_02_midground.collider": [
+      false,
+      true
+    ],
+    "extrude_and_bevel_m": {
+      "layer_00_foreground_silhouette": {
+        "extrude_depth": 0.22,
+        "bevel_width": 0.015
+      },
+      "layer_01_playable_terrain": {
+        "extrude_depth": 0.35,
+        "bevel_width": 0.02
+      },
+      "layer_02_midground": {
+        "extrude_depth": 0.25,
+        "bevel_width": 0.015
+      },
+      "layer_03_midground": {
+        "extrude_depth": 0.2,
+        "bevel_width": 0.012
+      },
+      "layer_04_background": {
+        "extrude_depth": 0.05,
+        "bevel_width": 0.0
+      }
+    }
+  },
+  "rebuild_timings_s": {
+    "median": 7.1367,
+    "iqr": 0.62,
+    "min": 6.5582,
+    "max": 7.4149,
+    "n": 5
+  },
+  "rebuild_peak_rss_mb": {
+    "median": 258.91,
+    "iqr": 0.54,
+    "min": 258.62,
+    "max": 259.6,
+    "n": 5
+  },
+  "speedup_comparison": {
+    "ir_only_rebuild_median_s": 7.1367,
+    "full_pipeline_warm_median_s": 13.393,
+    "full_pipeline_cold_cli_est_s": 37.512,
+    "speedup_vs_warm_full": 1.88,
+    "speedup_vs_cold_cli": 5.26
+  },
+  "rebuild_determinism": {
+    "repeats": 5,
+    "glb_all_identical": true,
+    "glb_sha256": "4276f60e2e9b88053297fde397367bb107af1fcd643d17b7df3510a98e45efab"
+  },
+  "before_mesh_summary": {
+    "total_tris": 1116,
+    "glb_audit": {
+      "glb_version": 2,
+      "file_size_kb": 2727.64,
+      "sha256": "100c0ce35737f0b1a8b2673b74f00debdfd6ba8c656f465dfd8ff625c4255652",
+      "mesh_count": 5,
+      "material_count": 10,
+      "embedded_image_count": 5,
+      "nodes": [
+        {
+          "name": "layer_00_foreground_silhouette",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_00_foreground_silhouette",
+            "role": "foreground_silhouette",
+            "collider": false,
+            "z_offset": 0.0,
+            "mean_depth": 0.2127,
+            "frustum_scale": 1.0
+          }
+        },
+        {
+          "name": "layer_01_playable_terrain",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_01_playable_terrain",
+            "role": "playable_terrain",
+            "collider": true,
+            "z_offset": 2.9547,
+            "mean_depth": 0.4804,
+            "frustum_scale": 1.3039
+          }
+        },
+        {
+          "name": "layer_02_midground",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_02_midground",
+            "role": "midground",
+            "collider": false,
+            "z_offset": 4.1556,
+            "mean_depth": 0.5892,
+            "frustum_scale": 1.4274
+          }
+        },
+        {
+          "name": "layer_03_midground",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_03_midground",
+            "role": "midground",
+            "collider": false,
+            "z_offset": 6.4294,
+            "mean_depth": 0.7952,
+            "frustum_scale": 1.6613
+          }
+        },
+        {
+          "name": "layer_04_background",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_04_background",
+            "role": "background",
+            "collider": false,
+            "z_offset": 8.0,
+            "mean_depth": 0.9375,
+            "frustum_scale": 1.8229
+          }
+        }
+      ],
+      "godot_col_nodes": []
+    }
+  },
+  "after_mesh_summary": {
+    "total_tris": 2912,
+    "total_verts": null,
+    "glb_audit": {
+      "glb_version": 2,
+      "file_size_kb": 2850.27,
+      "sha256": "4276f60e2e9b88053297fde397367bb107af1fcd643d17b7df3510a98e45efab",
+      "mesh_count": 5,
+      "material_count": 10,
+      "embedded_image_count": 5,
+      "nodes": [
+        {
+          "name": "layer_00_foreground_silhouette",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_00_foreground_silhouette",
+            "role": "foreground_silhouette",
+            "collider": false,
+            "z_offset": 0.0,
+            "mean_depth": 0.2127,
+            "frustum_scale": 1.0
+          }
+        },
+        {
+          "name": "layer_01_playable_terrain-col",
+          "has_mesh": true,
+          "is_godot_col": true,
+          "extras": {
+            "layer_id": "layer_01_playable_terrain",
+            "role": "playable_terrain",
+            "collider": true,
+            "z_offset": 2.2,
+            "mean_depth": 0.4804,
+            "frustum_scale": 1.2263
+          }
+        },
+        {
+          "name": "layer_02_midground-col",
+          "has_mesh": true,
+          "is_godot_col": true,
+          "extras": {
+            "layer_id": "layer_02_midground",
+            "role": "midground",
+            "collider": true,
+            "z_offset": 4.1556,
+            "mean_depth": 0.5892,
+            "frustum_scale": 1.4274
+          }
+        },
+        {
+          "name": "layer_03_midground",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_03_midground",
+            "role": "midground",
+            "collider": false,
+            "z_offset": 6.4294,
+            "mean_depth": 0.7952,
+            "frustum_scale": 1.6613
+          }
+        },
+        {
+          "name": "layer_04_background",
+          "has_mesh": true,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_04_background",
+            "role": "background",
+            "collider": false,
+            "z_offset": 8.0,
+            "mean_depth": 0.9375,
+            "frustum_scale": 1.8229
+          }
+        }
+      ],
+      "godot_col_nodes": [
+        "layer_01_playable_terrain-col",
+        "layer_02_midground-col"
+      ]
+    }
+  },
+  "renders": {
+    "before_p10": "paper/figures/raw/case_study_ir_before_p10.png",
+    "after_00": "paper/figures/raw/case_study_ir_after_00.png",
+    "after_p10": "paper/figures/raw/case_study_ir_after_p10.png"
+  }
+}

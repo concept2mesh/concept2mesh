@@ -1,0 +1,19 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Stage & Seconds \\
+    \midrule
+    Depth estimation & 1.63 [1.57, 1.90] \\
+    Segmentation & 0.32 [0.28, 0.36] \\
+    Inpainting & 7.35 [5.09, 9.56] \\
+    Vectorisation & 0.04 [0.03, 0.05] \\
+    Blender build & 6.84 [5.76, 7.62] \\
+    \midrule
+    Total (sum of stage medians) & 16.1 [13.4, 19.3] \\
+    \bottomrule
+  \end{tabular}
+  \caption{CPU wall-clock time of the full scene pipeline: median [minimum, maximum] over 10 scenes of each scene's median of five repeats, after one discarded warm-up run. The first depth call in a fresh process additionally loads the model; see the text.}
+  \label{tab:timing}
+\end{table}

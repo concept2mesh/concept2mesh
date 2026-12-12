@@ -1,0 +1,19 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    & & \multicolumn{1}{c}{$0^\circ$} & \multicolumn{3}{c}{$\pm 15^\circ$} \\
+    \cmidrule(lr){3-3} \cmidrule(l){4-6}
+    Condition & Tris & Total & Total & Edge & Interior \\
+    \midrule
+    Raw extrusion & 3,769 & 51.8 & 54.0 & 50.9 & 2.03 \\
+    Frustum scaling & 3,769 & 3.5 & 21.8 & 18.6 & 2.45 \\
+    Frustum + dilation (ours) & 3,228 & 1.0 & 17.2 & 15.3 & 1.88 \\
+    \midrule
+    Dense depth mesh & 68,184 & 7.4 & 19.8 & 15.5 & 3.86 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Median over 10 scenes. Percentages are the share of rendered viewport pixels with $\alpha<0.5$ (uncovered) under a camera orbit; $\pm15^\circ$ values average the two directions. \emph{Edge} counts uncovered pixels connected to the viewport border (the view leaves the layer canvases); \emph{Interior} counts uncovered components that do not touch the border (cracks between layers). Edge plus interior equals total in each scene, but the medians in a row need not add up. Inpainting changes texture colour only, so the last pipeline row also stands for the pipeline without inpainting. The dense row is a displaced pixel-grid mesh with torn depth discontinuities, built from the same depth map.}
+  \label{tab:ablation}
+\end{table}

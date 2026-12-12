@@ -1,0 +1,237 @@
+{
+  "metadata": {
+    "generator": "Google Nano Banana (product identifier only; no checkpoint ID or seed exposed)",
+    "dataset_images_and_prompts_license": "CC BY 4.0",
+    "code_and_procedural_assets_license": "MIT",
+    "terms_note": "Google's Generative AI / Gemini Terms of Service govern the Nano Banana outputs.",
+    "provenance_doc": "benchmarks/dataset/PROVENANCE.md"
+  },
+  "scenes": [
+    {
+      "id": "meadow",
+      "path": "target_R0_meadow.png",
+      "size": [
+        1024,
+        572
+      ],
+      "category": "meadow_exterior",
+      "source": "nano_banana_earlier",
+      "prompt_status": "prompt not retained",
+      "license": "CC BY 4.0",
+      "description": "Sunlit meadow hillside with dark foreground framing trees, walking character, distant mountains",
+      "sha256": "8a224b5f5f68c050a5c0ece47d3178f3d98957183133b78057c69ebcc8a70bbf"
+    },
+    {
+      "id": "storm",
+      "path": "target_R3_storm.png",
+      "size": [
+        1024,
+        572
+      ],
+      "category": "storm_cliff",
+      "source": "nano_banana_earlier",
+      "prompt_status": "prompt not retained",
+      "license": "CC BY 4.0",
+      "description": "Stormy cliff chasm with dark foreground rocks, jumping character, lightning sky",
+      "sha256": "24bca99c36a4170c7b7cdaf5712edba427b82273ab836da2cc28909485ac170b"
+    },
+    {
+      "id": "cave_arch",
+      "path": "benchmarks/dataset/scenes/cave_arch.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "interior_overhang",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Bioluminescent cavern with foreground stone arch, midground crystal bridge, distant stalactites",
+      "sha256": "88298d02e086b7737ac438643549b8e478f58c055a4b3d7174fc75a3be3923f6"
+    },
+    {
+      "id": "cyber_alley",
+      "path": "benchmarks/dataset/scenes/cyber_alley.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "urban_architecture",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Rainy cyberpunk alley with foreground pipes/fire escapes, neon walkway, megastructures in mist",
+      "sha256": "117791a2074a8dba42ad5c8f5520a081cafcbfd9ee302e241efdc9060a769adc"
+    },
+    {
+      "id": "desert_ruins",
+      "path": "benchmarks/dataset/scenes/desert_ruins.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "arid_exterior",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Desert canyon with foreground sandstone columns, midground temple steps, layered red mesas",
+      "sha256": "420f3f4188dec2c15f465524e08313ca46d776a7efd74db2ee5ce4c5356aa696"
+    },
+    {
+      "id": "snow_bridge",
+      "path": "benchmarks/dataset/scenes/snow_bridge.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "alpine_exterior",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Nordic alpine gorge with foreground pine branches, wooden suspension bridge, glacier peaks",
+      "sha256": "b28e924bf472121165d115bc108bb2df0ed6e2abc2a33a8906ff07b63d0e3a63"
+    },
+    {
+      "id": "castle_hall",
+      "path": "benchmarks/dataset/scenes/castle_hall.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "interior_architecture",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Gothic castle hall with foreground stone columns, midground grand staircase, stained-glass background",
+      "sha256": "387e471e6b31880236299e8af41180943d52e1203ea1d62c4f63af11a3e88bb6"
+    },
+    {
+      "id": "coral_reef",
+      "path": "benchmarks/dataset/scenes/coral_reef.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "underwater_organic",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Underwater coral trench with foreground kelp/coral, sunken ship hull, deep-blue reef ridges",
+      "sha256": "08c77276211bb0ca722ba50467cafe051f0bb15edc6779076fb5913893d68011"
+    },
+    {
+      "id": "autumn_forest",
+      "path": "benchmarks/dataset/scenes/autumn_forest.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "foliage_exterior",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Autumn woodland path with foreground gnarled roots, golden clearing with stone shrine, misty ridges",
+      "sha256": "017ab07a078720c3a7cc4e538a8733a3855e965ba438aab7065688944f20f0dd"
+    },
+    {
+      "id": "volcano_citadel",
+      "path": "benchmarks/dataset/scenes/volcano_citadel.png",
+      "size": [
+        1024,
+        576
+      ],
+      "category": "high_contrast_exterior",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Volcanic gorge with foreground obsidian spikes, magma-lit basalt ledges, distant caldera fortress",
+      "sha256": "a6b19d24e6b86fa507fc40bcef3d95329c1af3244aafd22aae092cf888daa50a"
+    }
+  ],
+  "props": [
+    {
+      "id": "tree",
+      "path": "tree.jpeg",
+      "size": [
+        1752,
+        2336
+      ],
+      "category": "lacy_foliage_boundary",
+      "source": "nano_banana_earlier",
+      "prompt_status": "prompt not retained",
+      "license": "CC BY 4.0",
+      "description": "Oak tree on white background (honest lacy foliage boundary case)",
+      "sha256": "44918a8790779c417635e4da855a0596847842356438f1c766b70b9db2f7bdc9"
+    },
+    {
+      "id": "crystal",
+      "path": "benchmarks/assets/stylized_crystal_prop.png",
+      "size": [
+        512,
+        512
+      ],
+      "category": "procedural_stylized",
+      "source": "procedural_script",
+      "prompt_status": "not applicable (procedural)",
+      "license": "MIT",
+      "description": "Deterministic procedural faceted RPG crystal cluster (RGBA)",
+      "sha256": "0fe04ee3732ac89e46147e5e0d816e8cbe4bbfab5fd7fcdc5fc03deea1414875"
+    },
+    {
+      "id": "lantern",
+      "path": "benchmarks/dataset/props/lantern.png",
+      "size": [
+        768,
+        768
+      ],
+      "category": "architectural_prop",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Medieval wrought-iron street lantern with glowing amber glass",
+      "sha256": "bfae0a5426f59b9804cce7ae654205eb0c78ac3142534f2f31d8a3d72c6613e8"
+    },
+    {
+      "id": "shield",
+      "path": "benchmarks/dataset/props/shield.png",
+      "size": [
+        768,
+        768
+      ],
+      "category": "equipment_prop",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Viking round wooden-and-iron shield with teal knotwork",
+      "sha256": "0bcd55681c17f08df360ea1dccae5113b9ab660f6806a245b0dae95449a72c0d"
+    },
+    {
+      "id": "potion",
+      "path": "benchmarks/dataset/props/potion.png",
+      "size": [
+        768,
+        768
+      ],
+      "category": "consumable_prop",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "RPG glass alchemy potion bottle with glowing emerald liquid",
+      "sha256": "183a10f3787b1140d2ba4b8dbdd29dd06b01ec6c1b6c4cded2126b7c14414321"
+    },
+    {
+      "id": "chest",
+      "path": "benchmarks/dataset/props/chest.png",
+      "size": [
+        768,
+        768
+      ],
+      "category": "container_prop",
+      "source": "nano_banana_v3",
+      "prompt_status": "retained in benchmarks/dataset/PROVENANCE.md",
+      "license": "CC BY 4.0",
+      "description": "Wooden RPG treasure chest with dark iron bands and brass lockplate",
+      "sha256": "bb5040bffabb837db15ecaaf4cc39a19cff1ec95f2757022434aa69f42b8be05"
+    }
+  ]
+}

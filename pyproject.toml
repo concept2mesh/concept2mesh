@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "concept2mesh"
+version = "0.1.0"
+description = "Local-first CLI tool that converts 2D concept art into clean, low-poly 3D scenes (.glb/.blend) and optimizes high-poly 3D meshes via headless Blender."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Romeo Mattar", email = "concept2mesh.tool@gmail.com" },
+]
+keywords = [
+    "3d",
+    "blender",
+    "concept-art",
+    "low-poly",
+    "gltf",
+    "glb",
+    "depth-estimation",
+    "retopology",
+    "game-dev",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "pillow>=10.0.0",
+    "pydantic>=2.5.0",
+    "typer>=0.12.0",
+    "transformers>=4.40.0",
+    "torch>=2.1.0",
+    "vtracer>=0.6.11",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnxruntime>=1.17.0",
+]
+sam2 = [
+    "sam2>=1.0.0",
+]
+svg = [
+    "rapidocr-onnxruntime",
+]
+prop = [
+    "rembg[cpu]",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/concept2mesh/concept2mesh"
+Repository = "https://github.com/concept2mesh/concept2mesh"
+
+[project.scripts]
+concept2mesh = "concept2mesh.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/concept2mesh"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Always test the working tree: a non-editable `pip install .` in the venv would otherwise shadow src/ and
+# let edits pass or fail against stale installed code.
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

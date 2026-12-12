@@ -1,0 +1,2497 @@
+{
+  "grid_widths": [
+    128,
+    256,
+    512
+  ],
+  "tear_thresholds_pct": [
+    2.5,
+    4.5,
+    9.0
+  ],
+  "angles_deg": [
+    0,
+    -15,
+    15
+  ],
+  "samples": 4,
+  "n_scenes": 10,
+  "runtime_total_s": 212.57,
+  "combinations": {
+    "w128_t2.5": {
+      "grid_w": 128,
+      "tear_threshold_pct": 2.5,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16111,
+          "torn_discontinuity_tris": 2321,
+          "tri_ratio_vs_ours": 14.44,
+          "build_time_s": 0.047,
+          "gap_0": {
+            "total_gap_pct": 12.445,
+            "border_gap_pct": 9.62,
+            "interior_gap_pct": 2.825
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.973,
+            "border_gap_pct": 19.307,
+            "interior_gap_pct": 3.665
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 15877,
+          "torn_discontinuity_tris": 2555,
+          "tri_ratio_vs_ours": 9.97,
+          "build_time_s": 0.046,
+          "gap_0": {
+            "total_gap_pct": 13.753,
+            "border_gap_pct": 13.526,
+            "interior_gap_pct": 0.226
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 24.837,
+            "border_gap_pct": 18.466,
+            "interior_gap_pct": 6.37
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 12717,
+          "torn_discontinuity_tris": 5715,
+          "tri_ratio_vs_ours": 4.39,
+          "build_time_s": 0.038,
+          "gap_0": {
+            "total_gap_pct": 30.855,
+            "border_gap_pct": 28.467,
+            "interior_gap_pct": 2.388
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 38.494,
+            "border_gap_pct": 33.336,
+            "interior_gap_pct": 5.157
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 14679,
+          "torn_discontinuity_tris": 3753,
+          "tri_ratio_vs_ours": 4.54,
+          "build_time_s": 0.042,
+          "gap_0": {
+            "total_gap_pct": 20.227,
+            "border_gap_pct": 17.362,
+            "interior_gap_pct": 2.865
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 29.21,
+            "border_gap_pct": 24.277,
+            "interior_gap_pct": 4.934
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 14230,
+          "torn_discontinuity_tris": 4202,
+          "tri_ratio_vs_ours": 4.42,
+          "build_time_s": 0.036,
+          "gap_0": {
+            "total_gap_pct": 22.669,
+            "border_gap_pct": 21.309,
+            "interior_gap_pct": 1.36
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 32.851,
+            "border_gap_pct": 28.297,
+            "interior_gap_pct": 4.553
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 13811,
+          "torn_discontinuity_tris": 4621,
+          "tri_ratio_vs_ours": 3.36,
+          "build_time_s": 0.036,
+          "gap_0": {
+            "total_gap_pct": 24.915,
+            "border_gap_pct": 23.985,
+            "interior_gap_pct": 0.93
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 34.215,
+            "border_gap_pct": 29.752,
+            "interior_gap_pct": 4.464
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 13320,
+          "torn_discontinuity_tris": 5112,
+          "tri_ratio_vs_ours": 4.02,
+          "build_time_s": 0.04,
+          "gap_0": {
+            "total_gap_pct": 27.65,
+            "border_gap_pct": 26.933,
+            "interior_gap_pct": 0.716
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 39.275,
+            "border_gap_pct": 37.539,
+            "interior_gap_pct": 1.736
+          },
+          "ours_fewer_int_cracks_at_15": false
+        },
+        "coral_reef": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 13828,
+          "torn_discontinuity_tris": 4604,
+          "tri_ratio_vs_ours": 2.86,
+          "build_time_s": 0.038,
+          "gap_0": {
+            "total_gap_pct": 24.838,
+            "border_gap_pct": 23.821,
+            "interior_gap_pct": 1.017
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 34.695,
+            "border_gap_pct": 32.172,
+            "interior_gap_pct": 2.522
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 12509,
+          "torn_discontinuity_tris": 5923,
+          "tri_ratio_vs_ours": 1.91,
+          "build_time_s": 0.049,
+          "gap_0": {
+            "total_gap_pct": 31.849,
+            "border_gap_pct": 25.755,
+            "interior_gap_pct": 6.095
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 38.605,
+            "border_gap_pct": 30.435,
+            "interior_gap_pct": 8.169
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 15857,
+          "torn_discontinuity_tris": 2575,
+          "tri_ratio_vs_ours": 7.35,
+          "build_time_s": 0.037,
+          "gap_0": {
+            "total_gap_pct": 13.879,
+            "border_gap_pct": 12.083,
+            "interior_gap_pct": 1.795
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 26.465,
+            "border_gap_pct": 18.821,
+            "interior_gap_pct": 7.644
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 14029.0,
+          "iqr": 2119.75,
+          "min": 12509.0,
+          "max": 16111.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 4.405,
+          "iqr": 3.123,
+          "min": 1.91,
+          "max": 14.44,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 23.754,
+          "iqr": 11.5,
+          "min": 12.445,
+          "max": 31.849,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 22.565,
+          "iqr": 10.828,
+          "min": 9.62,
+          "max": 28.467,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 1.578,
+          "iqr": 1.764,
+          "min": 0.226,
+          "max": 6.095,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 33.533,
+          "iqr": 10.393,
+          "min": 22.973,
+          "max": 39.275,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 29.024,
+          "iqr": 11.188,
+          "min": 18.466,
+          "max": 37.539,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 4.744,
+          "iqr": 2.202,
+          "min": 1.736,
+          "max": 8.169,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 9
+      }
+    },
+    "w128_t4.5": {
+      "grid_w": 128,
+      "tear_threshold_pct": 4.5,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 17162,
+          "torn_discontinuity_tris": 1270,
+          "tri_ratio_vs_ours": 15.38,
+          "build_time_s": 0.046,
+          "gap_0": {
+            "total_gap_pct": 6.819,
+            "border_gap_pct": 5.16,
+            "interior_gap_pct": 1.659
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 17.922,
+            "border_gap_pct": 15.03,
+            "interior_gap_pct": 2.891
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16896,
+          "torn_discontinuity_tris": 1536,
+          "tri_ratio_vs_ours": 10.61,
+          "build_time_s": 0.05,
+          "gap_0": {
+            "total_gap_pct": 8.247,
+            "border_gap_pct": 6.777,
+            "interior_gap_pct": 1.47
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.023,
+            "border_gap_pct": 14.697,
+            "interior_gap_pct": 5.327
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 15625,
+          "torn_discontinuity_tris": 2807,
+          "tri_ratio_vs_ours": 5.39,
+          "build_time_s": 0.045,
+          "gap_0": {
+            "total_gap_pct": 15.109,
+            "border_gap_pct": 13.583,
+            "interior_gap_pct": 1.526
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 25.325,
+            "border_gap_pct": 17.529,
+            "interior_gap_pct": 7.797
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16065,
+          "torn_discontinuity_tris": 2367,
+          "tri_ratio_vs_ours": 4.96,
+          "build_time_s": 0.046,
+          "gap_0": {
+            "total_gap_pct": 12.751,
+            "border_gap_pct": 9.629,
+            "interior_gap_pct": 3.122
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.822,
+            "border_gap_pct": 19.276,
+            "interior_gap_pct": 3.545
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16125,
+          "torn_discontinuity_tris": 2307,
+          "tri_ratio_vs_ours": 5.01,
+          "build_time_s": 0.046,
+          "gap_0": {
+            "total_gap_pct": 12.417,
+            "border_gap_pct": 7.872,
+            "interior_gap_pct": 4.546
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 24.291,
+            "border_gap_pct": 18.742,
+            "interior_gap_pct": 5.548
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 15258,
+          "torn_discontinuity_tris": 3174,
+          "tri_ratio_vs_ours": 3.71,
+          "build_time_s": 0.041,
+          "gap_0": {
+            "total_gap_pct": 17.072,
+            "border_gap_pct": 11.912,
+            "interior_gap_pct": 5.16
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 27.716,
+            "border_gap_pct": 20.334,
+            "interior_gap_pct": 7.383
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 14360,
+          "torn_discontinuity_tris": 4072,
+          "tri_ratio_vs_ours": 4.33,
+          "build_time_s": 0.038,
+          "gap_0": {
+            "total_gap_pct": 22.0,
+            "border_gap_pct": 19.511,
+            "interior_gap_pct": 2.488
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 35.263,
+            "border_gap_pct": 32.178,
+            "interior_gap_pct": 3.085
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "coral_reef": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 15200,
+          "torn_discontinuity_tris": 3232,
+          "tri_ratio_vs_ours": 3.14,
+          "build_time_s": 0.043,
+          "gap_0": {
+            "total_gap_pct": 17.414,
+            "border_gap_pct": 14.753,
+            "interior_gap_pct": 2.661
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 28.294,
+            "border_gap_pct": 25.599,
+            "interior_gap_pct": 2.694
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 14408,
+          "torn_discontinuity_tris": 4024,
+          "tri_ratio_vs_ours": 2.2,
+          "build_time_s": 0.051,
+          "gap_0": {
+            "total_gap_pct": 21.601,
+            "border_gap_pct": 17.187,
+            "interior_gap_pct": 4.414
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 30.011,
+            "border_gap_pct": 24.067,
+            "interior_gap_pct": 5.944
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16903,
+          "torn_discontinuity_tris": 1529,
+          "tri_ratio_vs_ours": 7.84,
+          "build_time_s": 0.039,
+          "gap_0": {
+            "total_gap_pct": 8.212,
+            "border_gap_pct": 5.663,
+            "interior_gap_pct": 2.549
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 21.783,
+            "border_gap_pct": 14.694,
+            "interior_gap_pct": 7.089
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 15845.0,
+          "iqr": 1488.75,
+          "min": 14360.0,
+          "max": 17162.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 4.985,
+          "iqr": 3.362,
+          "min": 2.2,
+          "max": 15.38,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 13.93,
+          "iqr": 8.039,
+          "min": 6.819,
+          "max": 22.0,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 10.771,
+          "iqr": 7.41,
+          "min": 5.16,
+          "max": 19.511,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 2.605,
+          "iqr": 2.225,
+          "min": 1.47,
+          "max": 5.16,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 24.808,
+          "iqr": 6.107,
+          "min": 17.922,
+          "max": 35.263,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 19.009,
+          "iqr": 7.479,
+          "min": 14.694,
+          "max": 32.178,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 5.438,
+          "iqr": 3.603,
+          "min": 2.694,
+          "max": 7.797,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 10
+      }
+    },
+    "w128_t9.0": {
+      "grid_w": 128,
+      "tear_threshold_pct": 9.0,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 17653,
+          "torn_discontinuity_tris": 779,
+          "tri_ratio_vs_ours": 15.82,
+          "build_time_s": 0.058,
+          "gap_0": {
+            "total_gap_pct": 4.186,
+            "border_gap_pct": 2.693,
+            "interior_gap_pct": 1.493
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 15.494,
+            "border_gap_pct": 13.91,
+            "interior_gap_pct": 1.585
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 17567,
+          "torn_discontinuity_tris": 865,
+          "tri_ratio_vs_ours": 11.03,
+          "build_time_s": 0.049,
+          "gap_0": {
+            "total_gap_pct": 4.633,
+            "border_gap_pct": 3.386,
+            "interior_gap_pct": 1.248
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.793,
+            "border_gap_pct": 13.251,
+            "interior_gap_pct": 3.541
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16931,
+          "torn_discontinuity_tris": 1501,
+          "tri_ratio_vs_ours": 5.84,
+          "build_time_s": 0.043,
+          "gap_0": {
+            "total_gap_pct": 8.076,
+            "border_gap_pct": 3.623,
+            "interior_gap_pct": 4.453
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 19.232,
+            "border_gap_pct": 12.539,
+            "interior_gap_pct": 6.692
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 17125,
+          "torn_discontinuity_tris": 1307,
+          "tri_ratio_vs_ours": 5.29,
+          "build_time_s": 0.048,
+          "gap_0": {
+            "total_gap_pct": 7.037,
+            "border_gap_pct": 6.574,
+            "interior_gap_pct": 0.462
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 17.917,
+            "border_gap_pct": 16.343,
+            "interior_gap_pct": 1.575
+          },
+          "ours_fewer_int_cracks_at_15": false
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 17079,
+          "torn_discontinuity_tris": 1353,
+          "tri_ratio_vs_ours": 5.3,
+          "build_time_s": 0.044,
+          "gap_0": {
+            "total_gap_pct": 7.288,
+            "border_gap_pct": 4.979,
+            "interior_gap_pct": 2.309
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.081,
+            "border_gap_pct": 16.861,
+            "interior_gap_pct": 3.22
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 15978,
+          "torn_discontinuity_tris": 2454,
+          "tri_ratio_vs_ours": 3.89,
+          "build_time_s": 0.043,
+          "gap_0": {
+            "total_gap_pct": 13.183,
+            "border_gap_pct": 9.217,
+            "interior_gap_pct": 3.967
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 24.41,
+            "border_gap_pct": 17.474,
+            "interior_gap_pct": 6.937
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16449,
+          "torn_discontinuity_tris": 1983,
+          "tri_ratio_vs_ours": 4.96,
+          "build_time_s": 0.059,
+          "gap_0": {
+            "total_gap_pct": 10.695,
+            "border_gap_pct": 8.238,
+            "interior_gap_pct": 2.458
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 25.931,
+            "border_gap_pct": 23.236,
+            "interior_gap_pct": 2.694
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "coral_reef": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 16032,
+          "torn_discontinuity_tris": 2400,
+          "tri_ratio_vs_ours": 3.31,
+          "build_time_s": 0.048,
+          "gap_0": {
+            "total_gap_pct": 12.907,
+            "border_gap_pct": 11.26,
+            "interior_gap_pct": 1.647
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 24.284,
+            "border_gap_pct": 22.019,
+            "interior_gap_pct": 2.265
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 15658,
+          "torn_discontinuity_tris": 2774,
+          "tri_ratio_vs_ours": 2.39,
+          "build_time_s": 0.048,
+          "gap_0": {
+            "total_gap_pct": 14.864,
+            "border_gap_pct": 9.714,
+            "interior_gap_pct": 5.15
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 24.508,
+            "border_gap_pct": 18.638,
+            "interior_gap_pct": 5.869
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            128,
+            72
+          ],
+          "total_tris": 17513,
+          "torn_discontinuity_tris": 919,
+          "tri_ratio_vs_ours": 8.12,
+          "build_time_s": 0.047,
+          "gap_0": {
+            "total_gap_pct": 4.941,
+            "border_gap_pct": 3.841,
+            "interior_gap_pct": 1.1
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.88,
+            "border_gap_pct": 14.31,
+            "interior_gap_pct": 4.569
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 17005.0,
+          "iqr": 1279.75,
+          "min": 15658.0,
+          "max": 17653.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 5.295,
+          "iqr": 3.392,
+          "min": 2.39,
+          "max": 15.82,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 7.682,
+          "iqr": 6.889,
+          "min": 4.186,
+          "max": 14.864,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 5.777,
+          "iqr": 5.295,
+          "min": 2.693,
+          "max": 11.26,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 1.978,
+          "iqr": 2.28,
+          "min": 0.462,
+          "max": 5.15,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 19.657,
+          "iqr": 6.221,
+          "min": 15.494,
+          "max": 25.931,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 16.602,
+          "iqr": 4.337,
+          "min": 12.539,
+          "max": 23.236,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 3.381,
+          "iqr": 3.172,
+          "min": 1.575,
+          "max": 6.937,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 9
+      }
+    },
+    "w256_t2.5": {
+      "grid_w": 256,
+      "tear_threshold_pct": 2.5,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            256,
+            143
+          ],
+          "total_tris": 69260,
+          "torn_discontinuity_tris": 3956,
+          "tri_ratio_vs_ours": 62.06,
+          "build_time_s": 0.252,
+          "gap_0": {
+            "total_gap_pct": 5.328,
+            "border_gap_pct": 3.243,
+            "interior_gap_pct": 2.085
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 17.151,
+            "border_gap_pct": 13.663,
+            "interior_gap_pct": 3.488
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            256,
+            143
+          ],
+          "total_tris": 68917,
+          "torn_discontinuity_tris": 4299,
+          "tri_ratio_vs_ours": 43.29,
+          "build_time_s": 0.265,
+          "gap_0": {
+            "total_gap_pct": 5.768,
+            "border_gap_pct": 4.818,
+            "interior_gap_pct": 0.949
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.328,
+            "border_gap_pct": 13.964,
+            "interior_gap_pct": 4.364
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 65521,
+          "torn_discontinuity_tris": 8207,
+          "tri_ratio_vs_ours": 22.59,
+          "build_time_s": 0.184,
+          "gap_0": {
+            "total_gap_pct": 10.984,
+            "border_gap_pct": 9.407,
+            "interior_gap_pct": 1.577
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.431,
+            "border_gap_pct": 15.675,
+            "interior_gap_pct": 6.757
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 64854,
+          "torn_discontinuity_tris": 8874,
+          "tri_ratio_vs_ours": 20.04,
+          "build_time_s": 0.165,
+          "gap_0": {
+            "total_gap_pct": 11.903,
+            "border_gap_pct": 8.536,
+            "interior_gap_pct": 3.367
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.427,
+            "border_gap_pct": 18.347,
+            "interior_gap_pct": 4.08
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 66188,
+          "torn_discontinuity_tris": 7540,
+          "tri_ratio_vs_ours": 20.56,
+          "build_time_s": 0.183,
+          "gap_0": {
+            "total_gap_pct": 10.095,
+            "border_gap_pct": 7.835,
+            "interior_gap_pct": 2.261
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.854,
+            "border_gap_pct": 18.16,
+            "interior_gap_pct": 4.694
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 63591,
+          "torn_discontinuity_tris": 10137,
+          "tri_ratio_vs_ours": 15.48,
+          "build_time_s": 0.219,
+          "gap_0": {
+            "total_gap_pct": 13.558,
+            "border_gap_pct": 10.414,
+            "interior_gap_pct": 3.144
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 25.461,
+            "border_gap_pct": 18.757,
+            "interior_gap_pct": 6.705
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 61720,
+          "torn_discontinuity_tris": 12008,
+          "tri_ratio_vs_ours": 18.61,
+          "build_time_s": 0.191,
+          "gap_0": {
+            "total_gap_pct": 16.17,
+            "border_gap_pct": 12.701,
+            "interior_gap_pct": 3.47
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 31.97,
+            "border_gap_pct": 28.615,
+            "interior_gap_pct": 3.354
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "coral_reef": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 62940,
+          "torn_discontinuity_tris": 10788,
+          "tri_ratio_vs_ours": 13.01,
+          "build_time_s": 0.171,
+          "gap_0": {
+            "total_gap_pct": 14.427,
+            "border_gap_pct": 11.771,
+            "interior_gap_pct": 2.656
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 26.334,
+            "border_gap_pct": 21.194,
+            "interior_gap_pct": 5.139
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 59428,
+          "torn_discontinuity_tris": 14300,
+          "tri_ratio_vs_ours": 9.08,
+          "build_time_s": 0.149,
+          "gap_0": {
+            "total_gap_pct": 19.07,
+            "border_gap_pct": 14.414,
+            "interior_gap_pct": 4.656
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 28.587,
+            "border_gap_pct": 20.856,
+            "interior_gap_pct": 7.731
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 69485,
+          "torn_discontinuity_tris": 4243,
+          "tri_ratio_vs_ours": 32.23,
+          "build_time_s": 0.183,
+          "gap_0": {
+            "total_gap_pct": 5.654,
+            "border_gap_pct": 4.434,
+            "interior_gap_pct": 1.219
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.263,
+            "border_gap_pct": 14.68,
+            "interior_gap_pct": 5.583
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 65187.5,
+          "iqr": 5132.0,
+          "min": 59428.0,
+          "max": 69485.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 20.3,
+          "iqr": 13.557,
+          "min": 9.08,
+          "max": 62.06,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 11.444,
+          "iqr": 7.36,
+          "min": 5.328,
+          "max": 19.07,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 8.971,
+          "iqr": 5.86,
+          "min": 3.243,
+          "max": 14.414,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 2.458,
+          "iqr": 1.607,
+          "min": 0.949,
+          "max": 4.656,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 22.642,
+          "iqr": 5.312,
+          "min": 17.151,
+          "max": 31.97,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 18.254,
+          "iqr": 5.402,
+          "min": 13.663,
+          "max": 28.615,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 4.917,
+          "iqr": 2.274,
+          "min": 3.354,
+          "max": 7.731,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 10
+      }
+    },
+    "w256_t4.5": {
+      "grid_w": 256,
+      "tear_threshold_pct": 4.5,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            256,
+            143
+          ],
+          "total_tris": 70695,
+          "torn_discontinuity_tris": 2521,
+          "tri_ratio_vs_ours": 63.35,
+          "build_time_s": 0.219,
+          "gap_0": {
+            "total_gap_pct": 3.394,
+            "border_gap_pct": 1.762,
+            "interior_gap_pct": 1.632
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 15.481,
+            "border_gap_pct": 13.442,
+            "interior_gap_pct": 2.039
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            256,
+            143
+          ],
+          "total_tris": 70073,
+          "torn_discontinuity_tris": 3143,
+          "tri_ratio_vs_ours": 44.02,
+          "build_time_s": 0.236,
+          "gap_0": {
+            "total_gap_pct": 4.202,
+            "border_gap_pct": 2.711,
+            "interior_gap_pct": 1.491
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.962,
+            "border_gap_pct": 13.308,
+            "interior_gap_pct": 3.654
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 68582,
+          "torn_discontinuity_tris": 5146,
+          "tri_ratio_vs_ours": 23.65,
+          "build_time_s": 0.219,
+          "gap_0": {
+            "total_gap_pct": 6.872,
+            "border_gap_pct": 3.424,
+            "interior_gap_pct": 3.447
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 19.078,
+            "border_gap_pct": 13.264,
+            "interior_gap_pct": 5.815
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 67787,
+          "torn_discontinuity_tris": 5941,
+          "tri_ratio_vs_ours": 20.95,
+          "build_time_s": 0.194,
+          "gap_0": {
+            "total_gap_pct": 7.967,
+            "border_gap_pct": 6.409,
+            "interior_gap_pct": 1.558
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 19.078,
+            "border_gap_pct": 15.615,
+            "interior_gap_pct": 3.462
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 68678,
+          "torn_discontinuity_tris": 5050,
+          "tri_ratio_vs_ours": 21.33,
+          "build_time_s": 0.184,
+          "gap_0": {
+            "total_gap_pct": 6.745,
+            "border_gap_pct": 5.591,
+            "interior_gap_pct": 1.153
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.282,
+            "border_gap_pct": 17.098,
+            "interior_gap_pct": 3.184
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 65539,
+          "torn_discontinuity_tris": 8189,
+          "tri_ratio_vs_ours": 15.95,
+          "build_time_s": 0.214,
+          "gap_0": {
+            "total_gap_pct": 10.935,
+            "border_gap_pct": 7.427,
+            "interior_gap_pct": 3.507
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 23.446,
+            "border_gap_pct": 15.262,
+            "interior_gap_pct": 8.184
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 67751,
+          "torn_discontinuity_tris": 5977,
+          "tri_ratio_vs_ours": 20.43,
+          "build_time_s": 0.181,
+          "gap_0": {
+            "total_gap_pct": 8.019,
+            "border_gap_pct": 4.925,
+            "interior_gap_pct": 3.094
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 25.227,
+            "border_gap_pct": 22.086,
+            "interior_gap_pct": 3.141
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "coral_reef": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 65454,
+          "torn_discontinuity_tris": 8274,
+          "tri_ratio_vs_ours": 13.53,
+          "build_time_s": 0.179,
+          "gap_0": {
+            "total_gap_pct": 11.039,
+            "border_gap_pct": 9.72,
+            "interior_gap_pct": 1.319
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 23.527,
+            "border_gap_pct": 19.89,
+            "interior_gap_pct": 3.636
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 63283,
+          "torn_discontinuity_tris": 10445,
+          "tri_ratio_vs_ours": 9.67,
+          "build_time_s": 0.157,
+          "gap_0": {
+            "total_gap_pct": 13.898,
+            "border_gap_pct": 10.414,
+            "interior_gap_pct": 3.484
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 24.519,
+            "border_gap_pct": 15.537,
+            "interior_gap_pct": 8.982
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 70618,
+          "torn_discontinuity_tris": 3110,
+          "tri_ratio_vs_ours": 32.75,
+          "build_time_s": 0.163,
+          "gap_0": {
+            "total_gap_pct": 4.132,
+            "border_gap_pct": 2.488,
+            "interior_gap_pct": 1.644
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 19.002,
+            "border_gap_pct": 14.079,
+            "interior_gap_pct": 4.923
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 68184.5,
+          "iqr": 3632.25,
+          "min": 63283.0,
+          "max": 70695.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 21.14,
+          "iqr": 13.405,
+          "min": 9.67,
+          "max": 63.35,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 7.419,
+          "iqr": 5.368,
+          "min": 3.394,
+          "max": 13.898,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 5.258,
+          "iqr": 4.283,
+          "min": 1.762,
+          "max": 10.414,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 1.638,
+          "iqr": 1.851,
+          "min": 1.153,
+          "max": 3.507,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 19.68,
+          "iqr": 4.486,
+          "min": 15.481,
+          "max": 25.227,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 15.399,
+          "iqr": 3.126,
+          "min": 13.264,
+          "max": 22.086,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 3.645,
+          "iqr": 2.339,
+          "min": 2.039,
+          "max": 8.982,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 10
+      }
+    },
+    "w256_t9.0": {
+      "grid_w": 256,
+      "tear_threshold_pct": 9.0,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            256,
+            143
+          ],
+          "total_tris": 71725,
+          "torn_discontinuity_tris": 1491,
+          "tri_ratio_vs_ours": 64.27,
+          "build_time_s": 0.231,
+          "gap_0": {
+            "total_gap_pct": 2.002,
+            "border_gap_pct": 1.058,
+            "interior_gap_pct": 0.944
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 14.197,
+            "border_gap_pct": 13.184,
+            "interior_gap_pct": 1.012
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            256,
+            143
+          ],
+          "total_tris": 71489,
+          "torn_discontinuity_tris": 1727,
+          "tri_ratio_vs_ours": 44.91,
+          "build_time_s": 0.244,
+          "gap_0": {
+            "total_gap_pct": 2.301,
+            "border_gap_pct": 1.757,
+            "interior_gap_pct": 0.544
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 15.006,
+            "border_gap_pct": 12.395,
+            "interior_gap_pct": 2.612
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 71024,
+          "torn_discontinuity_tris": 2704,
+          "tri_ratio_vs_ours": 24.49,
+          "build_time_s": 0.24,
+          "gap_0": {
+            "total_gap_pct": 3.611,
+            "border_gap_pct": 1.168,
+            "interior_gap_pct": 2.443
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 15.899,
+            "border_gap_pct": 11.883,
+            "interior_gap_pct": 4.017
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 70101,
+          "torn_discontinuity_tris": 3627,
+          "tri_ratio_vs_ours": 21.66,
+          "build_time_s": 0.264,
+          "gap_0": {
+            "total_gap_pct": 4.871,
+            "border_gap_pct": 3.992,
+            "interior_gap_pct": 0.88
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.157,
+            "border_gap_pct": 14.203,
+            "interior_gap_pct": 1.954
+          },
+          "ours_fewer_int_cracks_at_15": false
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 70280,
+          "torn_discontinuity_tris": 3448,
+          "tri_ratio_vs_ours": 21.83,
+          "build_time_s": 0.18,
+          "gap_0": {
+            "total_gap_pct": 4.608,
+            "border_gap_pct": 3.292,
+            "interior_gap_pct": 1.316
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.41,
+            "border_gap_pct": 15.849,
+            "interior_gap_pct": 2.561
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 67308,
+          "torn_discontinuity_tris": 6420,
+          "tri_ratio_vs_ours": 16.38,
+          "build_time_s": 0.185,
+          "gap_0": {
+            "total_gap_pct": 8.555,
+            "border_gap_pct": 4.487,
+            "interior_gap_pct": 4.068
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 21.366,
+            "border_gap_pct": 14.229,
+            "interior_gap_pct": 7.138
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 69583,
+          "torn_discontinuity_tris": 4145,
+          "tri_ratio_vs_ours": 20.98,
+          "build_time_s": 0.236,
+          "gap_0": {
+            "total_gap_pct": 5.559,
+            "border_gap_pct": 2.804,
+            "interior_gap_pct": 2.755
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 23.081,
+            "border_gap_pct": 21.195,
+            "interior_gap_pct": 1.886
+          },
+          "ours_fewer_int_cracks_at_15": false
+        },
+        "coral_reef": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 67549,
+          "torn_discontinuity_tris": 6179,
+          "tri_ratio_vs_ours": 13.96,
+          "build_time_s": 0.254,
+          "gap_0": {
+            "total_gap_pct": 8.214,
+            "border_gap_pct": 6.957,
+            "interior_gap_pct": 1.257
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 21.019,
+            "border_gap_pct": 16.401,
+            "interior_gap_pct": 4.618
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 66918,
+          "torn_discontinuity_tris": 6810,
+          "tri_ratio_vs_ours": 10.23,
+          "build_time_s": 0.175,
+          "gap_0": {
+            "total_gap_pct": 9.015,
+            "border_gap_pct": 4.507,
+            "interior_gap_pct": 4.508
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.145,
+            "border_gap_pct": 10.689,
+            "interior_gap_pct": 9.457
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            256,
+            144
+          ],
+          "total_tris": 71878,
+          "torn_discontinuity_tris": 1850,
+          "tri_ratio_vs_ours": 33.34,
+          "build_time_s": 0.167,
+          "gap_0": {
+            "total_gap_pct": 2.464,
+            "border_gap_pct": 1.945,
+            "interior_gap_pct": 0.519
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 17.315,
+            "border_gap_pct": 13.714,
+            "interior_gap_pct": 3.601
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 70190.5,
+          "iqr": 3315.25,
+          "min": 66918.0,
+          "max": 71878.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 21.745,
+          "iqr": 13.598,
+          "min": 10.23,
+          "max": 64.27,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 4.739,
+          "iqr": 4.8,
+          "min": 2.002,
+          "max": 9.015,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 3.048,
+          "iqr": 2.559,
+          "min": 1.058,
+          "max": 6.957,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 1.286,
+          "iqr": 1.781,
+          "min": 0.519,
+          "max": 4.508,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 17.863,
+          "iqr": 4.837,
+          "min": 14.197,
+          "max": 23.081,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 13.959,
+          "iqr": 2.852,
+          "min": 10.689,
+          "max": 21.195,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 3.107,
+          "iqr": 2.362,
+          "min": 1.012,
+          "max": 9.457,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 8
+      }
+    },
+    "w512_t2.5": {
+      "grid_w": 512,
+      "tear_threshold_pct": 2.5,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            512,
+            286
+          ],
+          "total_tris": 284797,
+          "torn_discontinuity_tris": 8067,
+          "tri_ratio_vs_ours": 255.19,
+          "build_time_s": 0.856,
+          "gap_0": {
+            "total_gap_pct": 2.675,
+            "border_gap_pct": 1.266,
+            "interior_gap_pct": 1.409
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 15.221,
+            "border_gap_pct": 13.246,
+            "interior_gap_pct": 1.975
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            512,
+            286
+          ],
+          "total_tris": 283363,
+          "torn_discontinuity_tris": 9501,
+          "tri_ratio_vs_ours": 177.99,
+          "build_time_s": 0.799,
+          "gap_0": {
+            "total_gap_pct": 3.134,
+            "border_gap_pct": 2.018,
+            "interior_gap_pct": 1.116
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.347,
+            "border_gap_pct": 13.279,
+            "interior_gap_pct": 3.067
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 278983,
+          "torn_discontinuity_tris": 15929,
+          "tri_ratio_vs_ours": 96.2,
+          "build_time_s": 0.881,
+          "gap_0": {
+            "total_gap_pct": 5.25,
+            "border_gap_pct": 2.194,
+            "interior_gap_pct": 3.056
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.288,
+            "border_gap_pct": 12.162,
+            "interior_gap_pct": 6.126
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 275047,
+          "torn_discontinuity_tris": 19865,
+          "tri_ratio_vs_ours": 85.0,
+          "build_time_s": 0.732,
+          "gap_0": {
+            "total_gap_pct": 6.592,
+            "border_gap_pct": 3.484,
+            "interior_gap_pct": 3.108
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.366,
+            "border_gap_pct": 14.557,
+            "interior_gap_pct": 3.809
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 278340,
+          "torn_discontinuity_tris": 16572,
+          "tri_ratio_vs_ours": 86.44,
+          "build_time_s": 0.855,
+          "gap_0": {
+            "total_gap_pct": 5.48,
+            "border_gap_pct": 4.385,
+            "interior_gap_pct": 1.095
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 19.735,
+            "border_gap_pct": 16.207,
+            "interior_gap_pct": 3.527
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 268981,
+          "torn_discontinuity_tris": 25931,
+          "tri_ratio_vs_ours": 65.48,
+          "build_time_s": 0.78,
+          "gap_0": {
+            "total_gap_pct": 8.578,
+            "border_gap_pct": 6.185,
+            "interior_gap_pct": 2.393
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.146,
+            "border_gap_pct": 15.19,
+            "interior_gap_pct": 6.957
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 276476,
+          "torn_discontinuity_tris": 18436,
+          "tri_ratio_vs_ours": 83.38,
+          "build_time_s": 0.783,
+          "gap_0": {
+            "total_gap_pct": 6.142,
+            "border_gap_pct": 3.554,
+            "interior_gap_pct": 2.588
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 24.547,
+            "border_gap_pct": 21.422,
+            "interior_gap_pct": 3.125
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "coral_reef": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 268608,
+          "torn_discontinuity_tris": 26304,
+          "tri_ratio_vs_ours": 55.52,
+          "build_time_s": 0.802,
+          "gap_0": {
+            "total_gap_pct": 8.676,
+            "border_gap_pct": 7.294,
+            "interior_gap_pct": 1.382
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.233,
+            "border_gap_pct": 16.142,
+            "interior_gap_pct": 6.091
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 260349,
+          "torn_discontinuity_tris": 34563,
+          "tri_ratio_vs_ours": 39.78,
+          "build_time_s": 0.773,
+          "gap_0": {
+            "total_gap_pct": 11.344,
+            "border_gap_pct": 7.59,
+            "interior_gap_pct": 3.755
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 23.232,
+            "border_gap_pct": 12.273,
+            "interior_gap_pct": 10.96
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 285859,
+          "torn_discontinuity_tris": 9053,
+          "tri_ratio_vs_ours": 132.59,
+          "build_time_s": 0.731,
+          "gap_0": {
+            "total_gap_pct": 2.977,
+            "border_gap_pct": 1.865,
+            "interior_gap_pct": 1.112
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.415,
+            "border_gap_pct": 14.171,
+            "interior_gap_pct": 4.244
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 277408.0,
+          "iqr": 11770.5,
+          "min": 260349.0,
+          "max": 285859.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 85.72,
+          "iqr": 53.538,
+          "min": 39.78,
+          "max": 255.19,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 5.811,
+          "iqr": 4.418,
+          "min": 2.675,
+          "max": 11.344,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 3.519,
+          "iqr": 3.673,
+          "min": 1.266,
+          "max": 7.59,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 1.901,
+          "iqr": 1.756,
+          "min": 1.095,
+          "max": 3.755,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 19.075,
+          "iqr": 3.904,
+          "min": 15.221,
+          "max": 24.547,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 14.364,
+          "iqr": 2.65,
+          "min": 12.162,
+          "max": 21.422,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 4.027,
+          "iqr": 2.892,
+          "min": 1.975,
+          "max": 10.96,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 10
+      }
+    },
+    "w512_t4.5": {
+      "grid_w": 512,
+      "tear_threshold_pct": 4.5,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            512,
+            286
+          ],
+          "total_tris": 287731,
+          "torn_discontinuity_tris": 5133,
+          "tri_ratio_vs_ours": 257.82,
+          "build_time_s": 1.114,
+          "gap_0": {
+            "total_gap_pct": 1.699,
+            "border_gap_pct": 0.768,
+            "interior_gap_pct": 0.931
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 14.303,
+            "border_gap_pct": 13.103,
+            "interior_gap_pct": 1.2
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            512,
+            286
+          ],
+          "total_tris": 286532,
+          "torn_discontinuity_tris": 6332,
+          "tri_ratio_vs_ours": 179.98,
+          "build_time_s": 0.818,
+          "gap_0": {
+            "total_gap_pct": 2.068,
+            "border_gap_pct": 1.049,
+            "interior_gap_pct": 1.018
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 15.248,
+            "border_gap_pct": 12.787,
+            "interior_gap_pct": 2.461
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 285198,
+          "torn_discontinuity_tris": 9714,
+          "tri_ratio_vs_ours": 98.34,
+          "build_time_s": 0.794,
+          "gap_0": {
+            "total_gap_pct": 3.19,
+            "border_gap_pct": 1.068,
+            "interior_gap_pct": 2.122
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.288,
+            "border_gap_pct": 11.886,
+            "interior_gap_pct": 4.402
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 281493,
+          "torn_discontinuity_tris": 13419,
+          "tri_ratio_vs_ours": 86.99,
+          "build_time_s": 0.707,
+          "gap_0": {
+            "total_gap_pct": 4.445,
+            "border_gap_pct": 2.438,
+            "interior_gap_pct": 2.007
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.309,
+            "border_gap_pct": 13.749,
+            "interior_gap_pct": 2.559
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 282966,
+          "torn_discontinuity_tris": 11946,
+          "tri_ratio_vs_ours": 87.88,
+          "build_time_s": 0.759,
+          "gap_0": {
+            "total_gap_pct": 3.932,
+            "border_gap_pct": 2.631,
+            "interior_gap_pct": 1.3
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.47,
+            "border_gap_pct": 15.733,
+            "interior_gap_pct": 2.737
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 273934,
+          "torn_discontinuity_tris": 20978,
+          "tri_ratio_vs_ours": 66.68,
+          "build_time_s": 0.739,
+          "gap_0": {
+            "total_gap_pct": 6.909,
+            "border_gap_pct": 3.496,
+            "interior_gap_pct": 3.413
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.849,
+            "border_gap_pct": 14.334,
+            "interior_gap_pct": 6.515
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 282038,
+          "torn_discontinuity_tris": 12874,
+          "tri_ratio_vs_ours": 85.05,
+          "build_time_s": 0.869,
+          "gap_0": {
+            "total_gap_pct": 4.27,
+            "border_gap_pct": 1.941,
+            "interior_gap_pct": 2.329
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 22.884,
+            "border_gap_pct": 20.815,
+            "interior_gap_pct": 2.07
+          },
+          "ours_fewer_int_cracks_at_15": false
+        },
+        "coral_reef": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 274797,
+          "torn_discontinuity_tris": 20115,
+          "tri_ratio_vs_ours": 56.8,
+          "build_time_s": 1.325,
+          "gap_0": {
+            "total_gap_pct": 6.596,
+            "border_gap_pct": 5.403,
+            "interior_gap_pct": 1.194
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.453,
+            "border_gap_pct": 14.64,
+            "interior_gap_pct": 5.812
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 270408,
+          "torn_discontinuity_tris": 24504,
+          "tri_ratio_vs_ours": 41.32,
+          "build_time_s": 0.765,
+          "gap_0": {
+            "total_gap_pct": 8.002,
+            "border_gap_pct": 3.631,
+            "interior_gap_pct": 4.371
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 20.32,
+            "border_gap_pct": 10.573,
+            "interior_gap_pct": 9.746
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 288577,
+          "torn_discontinuity_tris": 6335,
+          "tri_ratio_vs_ours": 133.85,
+          "build_time_s": 0.743,
+          "gap_0": {
+            "total_gap_pct": 2.073,
+            "border_gap_pct": 1.329,
+            "interior_gap_pct": 0.745
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 17.505,
+            "border_gap_pct": 13.78,
+            "interior_gap_pct": 3.725
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 282502.0,
+          "iqr": 9727.5,
+          "min": 270408.0,
+          "max": 288577.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 87.435,
+          "iqr": 53.7,
+          "min": 41.32,
+          "max": 257.82,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 4.101,
+          "iqr": 3.706,
+          "min": 1.699,
+          "max": 8.002,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 2.19,
+          "iqr": 2.146,
+          "min": 0.768,
+          "max": 5.403,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 1.654,
+          "iqr": 1.215,
+          "min": 0.745,
+          "max": 4.371,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 17.987,
+          "iqr": 4.127,
+          "min": 14.303,
+          "max": 22.884,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 13.764,
+          "iqr": 1.698,
+          "min": 10.573,
+          "max": 20.815,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 3.231,
+          "iqr": 2.974,
+          "min": 1.2,
+          "max": 9.746,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 9
+      }
+    },
+    "w512_t9.0": {
+      "grid_w": 512,
+      "tear_threshold_pct": 9.0,
+      "per_scene": {
+        "meadow": {
+          "grid_dims": [
+            512,
+            286
+          ],
+          "total_tris": 289923,
+          "torn_discontinuity_tris": 2941,
+          "tri_ratio_vs_ours": 259.79,
+          "build_time_s": 0.87,
+          "gap_0": {
+            "total_gap_pct": 0.96,
+            "border_gap_pct": 0.103,
+            "interior_gap_pct": 0.857
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 13.438,
+            "border_gap_pct": 12.712,
+            "interior_gap_pct": 0.726
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "storm": {
+          "grid_dims": [
+            512,
+            286
+          ],
+          "total_tris": 289711,
+          "torn_discontinuity_tris": 3153,
+          "tri_ratio_vs_ours": 181.98,
+          "build_time_s": 0.829,
+          "gap_0": {
+            "total_gap_pct": 1.017,
+            "border_gap_pct": 0.023,
+            "interior_gap_pct": 0.994
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 13.747,
+            "border_gap_pct": 11.405,
+            "interior_gap_pct": 2.342
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cave_arch": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 290074,
+          "torn_discontinuity_tris": 4838,
+          "tri_ratio_vs_ours": 100.03,
+          "build_time_s": 0.751,
+          "gap_0": {
+            "total_gap_pct": 1.574,
+            "border_gap_pct": 0.503,
+            "interior_gap_pct": 1.071
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 14.064,
+            "border_gap_pct": 11.438,
+            "interior_gap_pct": 2.626
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "cyber_alley": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 286762,
+          "torn_discontinuity_tris": 8150,
+          "tri_ratio_vs_ours": 88.62,
+          "build_time_s": 0.79,
+          "gap_0": {
+            "total_gap_pct": 2.702,
+            "border_gap_pct": 0.681,
+            "interior_gap_pct": 2.022
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 14.291,
+            "border_gap_pct": 12.634,
+            "interior_gap_pct": 1.657
+          },
+          "ours_fewer_int_cracks_at_15": false
+        },
+        "desert_ruins": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 286871,
+          "torn_discontinuity_tris": 8041,
+          "tri_ratio_vs_ours": 89.09,
+          "build_time_s": 0.749,
+          "gap_0": {
+            "total_gap_pct": 2.64,
+            "border_gap_pct": 1.417,
+            "interior_gap_pct": 1.223
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.954,
+            "border_gap_pct": 13.247,
+            "interior_gap_pct": 3.708
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "snow_bridge": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 279484,
+          "torn_discontinuity_tris": 15428,
+          "tri_ratio_vs_ours": 68.03,
+          "build_time_s": 0.75,
+          "gap_0": {
+            "total_gap_pct": 5.05,
+            "border_gap_pct": 1.929,
+            "interior_gap_pct": 3.122
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.978,
+            "border_gap_pct": 13.63,
+            "interior_gap_pct": 5.348
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "castle_hall": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 286101,
+          "torn_discontinuity_tris": 8811,
+          "tri_ratio_vs_ours": 86.28,
+          "build_time_s": 0.841,
+          "gap_0": {
+            "total_gap_pct": 2.911,
+            "border_gap_pct": 1.329,
+            "interior_gap_pct": 1.582
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 21.3,
+            "border_gap_pct": 19.477,
+            "interior_gap_pct": 1.823
+          },
+          "ours_fewer_int_cracks_at_15": false
+        },
+        "coral_reef": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 280988,
+          "torn_discontinuity_tris": 13924,
+          "tri_ratio_vs_ours": 58.08,
+          "build_time_s": 0.904,
+          "gap_0": {
+            "total_gap_pct": 4.531,
+            "border_gap_pct": 0.697,
+            "interior_gap_pct": 3.834
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 18.255,
+            "border_gap_pct": 14.22,
+            "interior_gap_pct": 4.034
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "autumn_forest": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 280725,
+          "torn_discontinuity_tris": 14187,
+          "tri_ratio_vs_ours": 42.9,
+          "build_time_s": 0.677,
+          "gap_0": {
+            "total_gap_pct": 4.575,
+            "border_gap_pct": 1.439,
+            "interior_gap_pct": 3.136
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.363,
+            "border_gap_pct": 9.964,
+            "interior_gap_pct": 6.399
+          },
+          "ours_fewer_int_cracks_at_15": true
+        },
+        "volcano_citadel": {
+          "grid_dims": [
+            512,
+            288
+          ],
+          "total_tris": 291179,
+          "torn_discontinuity_tris": 3733,
+          "tri_ratio_vs_ours": 135.06,
+          "build_time_s": 0.806,
+          "gap_0": {
+            "total_gap_pct": 1.218,
+            "border_gap_pct": 0.833,
+            "interior_gap_pct": 0.385
+          },
+          "gap_15_avg": {
+            "total_gap_pct": 16.315,
+            "border_gap_pct": 13.276,
+            "interior_gap_pct": 3.04
+          },
+          "ours_fewer_int_cracks_at_15": true
+        }
+      },
+      "aggregate": {
+        "total_tris": {
+          "median": 286816.5,
+          "iqr": 7603.75,
+          "min": 279484.0,
+          "max": 291179.0,
+          "n": 10
+        },
+        "tri_ratio_vs_ours": {
+          "median": 88.855,
+          "iqr": 53.71,
+          "min": 42.9,
+          "max": 259.79,
+          "n": 10
+        },
+        "total_gap_0": {
+          "median": 2.671,
+          "iqr": 2.819,
+          "min": 0.96,
+          "max": 5.05,
+          "n": 10
+        },
+        "border_gap_0": {
+          "median": 0.765,
+          "iqr": 0.848,
+          "min": 0.023,
+          "max": 1.929,
+          "n": 10
+        },
+        "interior_gap_0": {
+          "median": 1.403,
+          "iqr": 1.834,
+          "min": 0.385,
+          "max": 3.834,
+          "n": 10
+        },
+        "total_gap_15": {
+          "median": 16.339,
+          "iqr": 3.809,
+          "min": 13.438,
+          "max": 21.3,
+          "n": 10
+        },
+        "border_gap_15": {
+          "median": 12.979,
+          "iqr": 1.805,
+          "min": 9.964,
+          "max": 19.477,
+          "n": 10
+        },
+        "interior_gap_15": {
+          "median": 2.833,
+          "iqr": 2.0,
+          "min": 0.726,
+          "max": 6.399,
+          "n": 10
+        },
+        "ours_wins_interior_15_count": 8
+      }
+    }
+  }
+}

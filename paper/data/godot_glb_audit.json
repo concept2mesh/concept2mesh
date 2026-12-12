@@ -1,0 +1,121 @@
+{
+  "audit_type": "gltf2_binary_engine_contract_verification",
+  "godot_demo_dir": "out/godot_demo",
+  "assets": {
+    "meadow_scene_godot": {
+      "file": "out/godot_demo/meadow_scene.glb",
+      "gltf_version": 2,
+      "file_size_kb": 2727.64,
+      "sha256": "0187e4b78b6e150c71453f2923f99847d6093f50504bbd6bb9f6ea955daae334",
+      "mesh_count": 5,
+      "material_count": 10,
+      "embedded_image_count": 5,
+      "godot_col_nodes": [
+        "layer_01_playable_terrain-col"
+      ],
+      "nodes": [
+        {
+          "name": "layer_00_foreground_silhouette",
+          "mesh_tris": 428,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_00_foreground_silhouette",
+            "role": "foreground_silhouette",
+            "collider": false,
+            "z_offset": 0.0,
+            "mean_depth": 0.2127,
+            "frustum_scale": 1.0
+          }
+        },
+        {
+          "name": "layer_01_playable_terrain-col",
+          "mesh_tris": 72,
+          "is_godot_col": true,
+          "extras": {
+            "layer_id": "layer_01_playable_terrain",
+            "role": "playable_terrain",
+            "collider": true,
+            "z_offset": 2.9547,
+            "mean_depth": 0.4804,
+            "frustum_scale": 1.3039
+          }
+        },
+        {
+          "name": "layer_02_midground",
+          "mesh_tris": 244,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_02_midground",
+            "role": "midground",
+            "collider": false,
+            "z_offset": 4.1556,
+            "mean_depth": 0.5892,
+            "frustum_scale": 1.4274
+          }
+        },
+        {
+          "name": "layer_03_midground",
+          "mesh_tris": 156,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_03_midground",
+            "role": "midground",
+            "collider": false,
+            "z_offset": 6.4294,
+            "mean_depth": 0.7952,
+            "frustum_scale": 1.6613
+          }
+        },
+        {
+          "name": "layer_04_background",
+          "mesh_tris": 216,
+          "is_godot_col": false,
+          "extras": {
+            "layer_id": "layer_04_background",
+            "role": "background",
+            "collider": false,
+            "z_offset": 8.0,
+            "mean_depth": 0.9375,
+            "frustum_scale": 1.8229
+          }
+        }
+      ]
+    },
+    "lantern_prop_godot": {
+      "file": "out/godot_demo/lantern_prop.glb",
+      "gltf_version": 2,
+      "file_size_kb": 322.93,
+      "sha256": "132ffb15bd010e18ca6ddb0aa50a7e11f5558ca419c3cf7613f356bb551218cb",
+      "mesh_count": 2,
+      "material_count": 1,
+      "embedded_image_count": 1,
+      "godot_col_nodes": [
+        "lantern-col"
+      ],
+      "nodes": [
+        {
+          "name": "lantern-col",
+          "mesh_tris": 128,
+          "is_godot_col": true,
+          "extras": {
+            "collider": true,
+            "role": "prop_collider"
+          }
+        },
+        {
+          "name": "lantern",
+          "mesh_tris": 2500,
+          "is_godot_col": false,
+          "extras": {
+            "role": "prop",
+            "engine": "godot",
+            "target_tris": 2500,
+            "optimized_tris": 2500,
+            "height_m": 2.0,
+            "thickness_m": 0.4008
+          }
+        }
+      ]
+    }
+  }
+}
